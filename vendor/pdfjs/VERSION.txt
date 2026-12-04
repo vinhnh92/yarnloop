@@ -1,0 +1,1 @@
+pdf.js 6.5.438 (pdfjs-dist, legacy build) — Mozilla, Apache-2.0. Loaded only when importing a PDF.

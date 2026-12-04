@@ -4,6 +4,25 @@ Nhật ký đan & móc len — web app chạy offline (PWA), dữ liệu chỉ l
 
 Mở app: xem mục GitHub Pages của repo này.
 
+## Có gì mới ở v1.2.0
+- **File pattern** (📂): nạp pattern của người khác dạng ảnh, PDF, Word (.docx), .txt/.md, hoặc lưu link.
+  - PDF được chuyển thành ảnh từng trang lúc nạp (vẫn lấy được chữ để gửi sang "Mẫu áo tham chiếu"); docx giữ tiêu đề, chữ đậm/màu, danh sách, bảng, ảnh, link.
+  - Trên trang: bút vẽ, bút dạ quang, tẩy, ghim ghi chú, dấu ✓, thước đánh dấu hàng đang đan, gắn số row vào vị trí trên trang; hoàn tác.
+  - Bộ đếm row ngay trong trang xem; bật "Tự nhảy theo row" để thước tự chạy tới đúng chỗ.
+  - Một file dùng chung được cho nhiều dự án. Sao lưu có kèm các trang file pattern.
+- **Kỹ thuật** (🧰): thư viện chung có sẵn 18 kỹ thuật phổ biến (song ngữ), chia theo phần áo; thêm ảnh, link video, ghi chú của bạn.
+  - Tên kỹ thuật trong ghi chú row tự hiện thành nhãn bấm xem giải thích. Pattern Studio tự liệt kê kỹ thuật đã dùng và in kèm phần giải thích khi xuất.
+  - Mẫu áo tham chiếu có tag; trang Tìm kiếm tìm được theo tag, kỹ thuật và file pattern.
+- **Đồng bộ điện thoại ↔ máy tính**:
+  - Cách 1 (không cần cài gì): Cài đặt → "Tạo file chuyển máy" → mở file đó trên máy kia và chọn **Gộp**. Bản nào sửa sau sẽ thắng, không mất dữ liệu riêng của mỗi máy.
+  - Cách 2: **Google Drive** — đăng nhập 1 lần trên mỗi máy, app tự đồng bộ khi mở/đóng app và sau mỗi thay đổi (dữ liệu nằm trong thư mục "YarnLoop" trên Drive của bạn).
+
+### Bật đồng bộ Google Drive (việc của chủ app, làm 1 lần)
+1. Vào https://console.cloud.google.com → tạo project → bật **Google Drive API**.
+2. "OAuth consent screen": loại External, thêm scope `.../auth/drive.file`, thêm email của bạn vào Test users (hoặc Publish app).
+3. "Credentials" → Create OAuth client ID → loại **Web application** → Authorized JavaScript origins: `https://vinhnh92.github.io`.
+4. Dán Client ID (dạng `xxxx.apps.googleusercontent.com`) vào hằng `GDRIVE_CLIENT_ID` trong `index.html`, hoặc dán trong app: Cài đặt → Đồng bộ → "Dành cho chủ app: Google Client ID".
+
 ## Có gì mới ở v1.1.0
 - **Ghi chú row có trường "Số row"**: nhập Từ–Đến thì số row tự tính, hoặc nhập Số row thì Đến tự điền. Số hàng đã đan tự cập nhật theo row lớn nhất đã ghi (nếu bộ đếm đang lớn hơn thì giữ nguyên số của bộ đếm).
 - **Mẫu áo tham chiếu**:

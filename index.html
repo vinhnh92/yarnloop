@@ -260,6 +260,57 @@ details>summary{cursor:pointer;font-weight:600;color:var(--tx2)}
 .chip.pal{display:inline-flex;align-items:center;gap:6px}
 .yph{width:46px;height:46px;border-radius:12px;flex:none;object-fit:cover;border:1px solid var(--bdl)}
 .yph.lg{width:64px;height:64px;border-radius:16px;cursor:zoom-in}
+.ib.warnb{color:var(--err)}
+.tkchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.tag.tk{cursor:pointer;background:#EEF4FF;border-color:#C9D8F5;color:#2D4A7A;font-weight:600}
+.tkgrp{margin:6px 0 0;font-size:15px}
+.tkcard{display:flex;gap:10px;text-decoration:none;color:inherit;align-items:flex-start}
+.tkcard img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none}
+.tkn{margin-top:4px}
+.pfc .pimg{max-height:180px}
+.pv{display:flex;flex-direction:column;gap:8px;min-width:0}
+.pvbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.pvname{min-width:0;max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pvsel{width:auto;max-width:210px;min-height:32px;padding:4px 8px;font-size:13px}
+.pvtools .chip{padding:5px 10px}
+.pvcols{display:inline-flex;gap:4px;align-items:center}
+.pvcol{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--bd);cursor:pointer;padding:0}
+.pvcol.on{box-shadow:0 0 0 2px var(--p)}
+.pvcnt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--soft);border:1px solid var(--bdl);border-radius:12px;padding:6px 10px}
+.pvcb{width:40px;height:40px;border-radius:50%;border:1px solid var(--bd);background:#fff;color:var(--p);font-size:22px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.pvcb.big{width:48px;height:48px;background:var(--p);color:#fff;border-color:var(--p)}
+.pvrow{font-size:18px;min-width:76px;text-align:center}
+.pvnow{flex-basis:100%;max-height:44px;overflow:auto}
+.pvnow:empty{display:none}
+.pvscroll{overflow:auto;background:#EDE3E5;border-radius:12px;border:1px solid var(--bdl);-webkit-overflow-scrolling:touch;position:relative;overscroll-behavior:contain}
+.pvpages{margin:0 auto;padding:8px 0}
+.pvpg{position:relative;background:#fff;margin:0 auto 10px;box-shadow:0 1px 4px rgba(0,0,0,.15);overflow:hidden}
+.pvpg img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;pointer-events:none}
+.pvpg canvas{position:absolute;left:0;top:0;width:100%;height:100%;mix-blend-mode:multiply;pointer-events:none}
+.pvpg.miss{background:#f6f0f1}
+.pvpages.draw .pvpg{touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none}
+.pvpages.tap .pvpg{cursor:copy}
+.pvov{position:absolute;inset:0;pointer-events:none}
+.pvov button{pointer-events:auto}
+.pvno{position:absolute;right:6px;bottom:4px;font-size:11px;color:#777;background:rgba(255,255,255,.85);padding:0 5px;border-radius:5px;pointer-events:none}
+.pvpin{position:absolute;transform:translate(-30%,-90%);border:0;background:none;font-size:20px;padding:0;cursor:pointer;display:flex;align-items:flex-start;line-height:1}
+.pvpin span{font-size:11.5px;line-height:1.3;background:#FFF8C4;border:1px solid #E8D77A;border-radius:6px;padding:1px 6px;max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#4a3b00;margin-left:2px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pvtick{position:absolute;transform:translate(-50%,-50%);color:#2E7D32;font-size:22px;font-weight:900;pointer-events:none;text-shadow:0 0 3px #fff}
+.pvmark{position:absolute;left:0;right:0;border-top:2px dashed rgba(155,35,53,.55);height:0}
+.pvmark button{position:absolute;left:2px;top:-10px;background:var(--p);color:#fff;border:0;border-radius:6px;font-size:11px;font-weight:700;padding:1px 6px;cursor:pointer}
+.pvruler{position:absolute;left:0;right:0;background:rgba(255,224,102,.22);border-top:2px solid rgba(214,160,60,.9);border-bottom:2px solid rgba(214,160,60,.9);box-sizing:border-box}
+.pvruler span{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:flex;gap:3px}
+.pvruler button{width:26px;height:26px;border-radius:7px;border:1px solid rgba(214,160,60,.9);background:#fff;font-size:12px;cursor:pointer;padding:0}
+.docw{position:absolute;left:0;top:0;width:760px;transform-origin:0 0;padding:40px 48px;box-sizing:border-box}
+.docx{font:15px/1.55 Georgia,'Times New Roman',serif;color:#222;overflow-wrap:anywhere}
+.docx h1{font-size:24px;margin:0 0 12px}.docx h2{font-size:20px;margin:16px 0 8px}.docx h3{font-size:17px;margin:14px 0 6px}
+.docx p{margin:0 0 8px}.docx p.li{position:relative;margin-bottom:4px}.docx .bu{position:absolute;margin-left:-18px}
+.docx p.em{height:8px;margin:0}
+.docx img{max-width:100%;height:auto;display:inline-block}
+.docx table{border-collapse:collapse;width:100%;margin:8px 0}.docx td{border:1px solid #bbb;padding:4px 6px;vertical-align:top}.docx td p{margin:0 0 4px}
+.docx .txt{white-space:pre-wrap;font-family:inherit}
+.docx code{background:#f2f2f2;padding:0 3px;border-radius:3px}
+@media (max-width:820px){.pvl{display:none}.pvname{max-width:44vw}}
 @media print{
   body.printing>*:not(#print-area){display:none!important}
   body.printing #print-area{display:block}
@@ -292,13 +343,13 @@ const BRAND = {
   tagVi: 'Nhật ký đan & móc len',
   tagEn: 'Your knit & crochet journal',
   tiktok: 'https://www.tiktok.com/@lenmomam',
-  version: '1.1.0'
+  version: '1.2.0'
 };
 
 /* =====================================================================
    CONSTANTS
    ===================================================================== */
-const DB_VERSION = 4;
+const DB_VERSION = 5;
 const WEIGHTS = [
   { k: 'lace',       name: 'Lace (0)',             g: [33, 40], n: [1.5, 2.25] },
   { k: 'fingering',  name: 'Fingering / 4ply (1)', g: [27, 32], n: [2.25, 3.25] },
@@ -536,6 +587,8 @@ function save() { clearTimeout(saveT); saveT = setTimeout(flush, 250); }
 async function flush() {
   clearTimeout(saveT); saveT = null;
   if (!STORE.mode || !db) return;
+  let ch = false; try { ch = track(); } catch (e) { console.warn(e); }
+  if (ch) syncSoon();
   try {
     const s = JSON.stringify(db);
     if (STORE.mode === 'idb') await idbSet('db', s); else localStorage.setItem(LS_KEY, s);
@@ -552,13 +605,13 @@ const P_DEF = () => ({
   id: uid(), name: '', craft: 'knit', status: 'wip', patternName: '', patternUrl: '', yarnId: '', needle: '', size: '',
   pGaugeSts: '', pGaugeRows: '', myGaugeSts: '', myGaugeRows: '', totalRows: '', gramsUsed: '', startDate: '', endDate: '',
   counter: 0, rows: [], formulas: [], notes: '', patternImgs: [], photos: [], updated: Date.now(),
-  design: false, example: false, pat: null, yarnInfo: null, sharedFrom: '', charts: [], ref: null, autoCount: true
+  design: false, example: false, pat: null, yarnInfo: null, sharedFrom: '', charts: [], ref: null, autoCount: true, pfiles: []
 });
 const Y_DEF = () => ({
   id: uid(), brand: '', name: '', weight: '', fiber: '', color: '', hex: '#E8C5CB', skeins: '', gramsPerSkein: '',
   metersPerSkein: '', gramsLeft: '', gaugeSts: '', needle: '', shop: '', note: '', ideas: [], photos: [], domHex: ''
 });
-const emptyDB = () => ({ v: DB_VERSION, settings: { name: '', lang: null, onboarded: false, lastBackup: null }, log: [], customLib: [], yarns: [], projects: [], refs: [] });
+const emptyDB = () => ({ v: DB_VERSION, settings: { name: '', lang: null, onboarded: false, lastBackup: null, techSeeded: false, gClientId: '', sync: { on: false, last: 0, err: '', need: false, ever: false } }, log: [], customLib: [], yarns: [], projects: [], refs: [], techs: [], pfiles: [], deleted: {} });
 
 function normRow(r) {
   r = Object.assign({ from: '', to: '', sec: '', sts: '', rtype: '', f: '', t: '', done: false, ch: '', ms: '' }, r || {});
@@ -593,6 +646,7 @@ function normProject(p) {
   p.charts = (Array.isArray(p.charts) ? p.charts : []).map(normChart);
   p.ref = p.ref && p.ref.id ? { id: String(p.ref.id), si: parseInt(p.ref.si) || 0 } : null;
   p.autoCount = p.autoCount !== false;
+  p.pfiles = (Array.isArray(p.pfiles) ? p.pfiles : []).filter(x => typeof x === 'string');
   if (!p.updated) p.updated = Date.now();
   return p;
 }
@@ -613,6 +667,10 @@ function normalize(d) {
   d.yarns = (Array.isArray(d.yarns) ? d.yarns : []).map(normYarn);
   d.projects = (Array.isArray(d.projects) ? d.projects : []).map(normProject);
   d.refs = (Array.isArray(d.refs) ? d.refs : []).map(normRef);
+  d.techs = (Array.isArray(d.techs) ? d.techs : []).map(normTech);
+  d.pfiles = (Array.isArray(d.pfiles) ? d.pfiles : []).map(normPf);
+  const dl = d.deleted && typeof d.deleted === 'object' && !Array.isArray(d.deleted) ? d.deleted : {}; d.deleted = {}; Object.keys(dl).forEach(k => { if (+dl[k] > 0) d.deleted[k] = +dl[k]; });
+  d.settings.sync = Object.assign({}, base.settings.sync, d.settings.sync && typeof d.settings.sync === 'object' ? d.settings.sync : {});
   return d;
 }
 
@@ -837,8 +895,9 @@ function ask(o) {
   });
 }
 /* Thực hiện thao tác xoá kèm bản chụp → thanh "↩ Hoàn tác" 10 giây */
-let undoSnap = null, undoT = null;
-function doWithUndo(msg, fn) {
+let undoSnap = null, undoT = null, undoReset = false;
+function doWithUndo(msg, fn, opts) {
+  undoReset = !!(opts && opts.reset);
   const snap = JSON.stringify(db);
   fn();
   save(); render();
@@ -855,6 +914,7 @@ $('#undoBtn').onclick = () => {
   if (!undoSnap) return;
   const oldLang = db.settings.lang, oldOn = db.settings.onboarded;
   db = normalize(JSON.parse(undoSnap));
+  if (undoReset) resetTrack();
   hideUndo(); clearTimeout(undoT); save();
   if (db.settings.lang !== oldLang || db.settings.onboarded !== oldOn) { if (db.settings.lang) L = db.settings.lang; shell(); }
   render(); toast(t('Đã khôi phục ✓', 'Restored ✓'));
@@ -886,6 +946,8 @@ const NAV = () => [
   { grp: t('Công cụ', 'Tools'), items: [
     { r: 'gauge', ic: '📐', l: 'Gauge Converter' },
     { r: 'refs', ic: '📏', l: t('Mẫu áo tham chiếu', 'Reference patterns') },
+    { r: 'pfiles', ic: '📂', l: t('File pattern', 'Pattern files') },
+    { r: 'techs', ic: '🧰', l: t('Kỹ thuật', 'Techniques') },
     { act: 'design', ic: '✏️', l: t('Tự thiết kế pattern', 'Design a pattern') }] }
 ];
 function langSw() { return `<div class="langsw"><button type="button" class="${L === 'vi' ? 'on' : ''}" data-a="setLang" data-l="vi">Tiếng Việt</button><button type="button" class="${L === 'en' ? 'on' : ''}" data-a="setLang" data-l="en">English</button></div>`; }
@@ -911,6 +973,7 @@ function shell() {
       <input class="inp search desk" id="topSearch" type="search" placeholder="🔍 ${t('Tìm dự án, len, ghi chú…', 'Search projects, yarn, notes…')}" autocomplete="off">
       <a class="ib mob" href="#/search" aria-label="search">🔍</a>
       <button class="ib mob" type="button" data-a="toggleLang" style="font-weight:700;font-size:13px">${L === 'vi' ? 'EN' : 'VI'}</button>
+      <button class="ib" type="button" id="syncBtn" data-a="syncTap" style="display:none" aria-label="sync">☁️</button>
       <button class="ib mob" type="button" data-a="settings" aria-label="settings">⚙️</button>
       <button class="btn p" type="button" data-a="newMenu">+ ${t('Mới', 'New')}</button>
     </header>
@@ -926,7 +989,7 @@ function shell() {
   const s = $('#topSearch');
   s.value = state.q;
   s.addEventListener('input', () => { state.q = s.value; if (state.route.name !== 'search') { if (state.q.trim()) go('search'); } else renderView(); });
-  updateInstallBtn();
+  updateInstallBtn(); syncUI();
 }
 function updateInstallBtn() { const b = $('#installBtn'); if (b) b.style.display = state.deferredPrompt ? '' : 'none'; const b2 = $('#installBtn2'); if (b2) b2.style.display = state.deferredPrompt ? '' : 'none'; }
 
@@ -1081,7 +1144,7 @@ function nowBox(p) {
     return `<div class="cn-i"><div class="small"><b>${rowLabel(r)}</b>${r.sec ? ` · ${esc(lbl(SECTIONS, r.sec))}` : ''}${r.rtype ? ` · ${esc(lbl(RTYPES, r.rtype))}` : ''}${r.sts ? ` · → ${r.sts} sts` : ''}</div>
       ${fp ? `<div class="posl">▶ <b>Row ${X}</b> = ${t('dòng', 'line')} ${fp.line}/${fp.k} ${t('của công thức', 'of stitch pattern')} ${esc(fp.f.name)} · ${t('lượt', 'repeat')} ${fp.rep}/${fp.total}<div>${esc(fp.text)}</div></div>` : ''}
       ${chartPosLine(p, r, X)}
-      ${r.t ? `<div class="rn-t">${nl2br(r.t)}</div>` : ''}</div>`;
+      ${r.t ? `<div class="rn-t">${nl2br(r.t)}</div>${techChips(techsIn(r.t))}` : ''}</div>`;
   }).join('') : `<div class="mut small">${t('Chưa có ghi chú cho row này. Thêm ở mục "Ghi chú từng row".', 'No note for this row yet. Add one under "Row notes".')}</div>`;
   return `<div class="cnow"><h4>📌 Row ${X} ${t('làm gì', '— what to do')}</h4>${body}</div>`;
 }
@@ -1139,7 +1202,7 @@ function rowNotes(p) {
       <div class="rn-b">
         <div class="rn-h"><b>${rowLabel(r)}</b>${r.sec ? `<span class="tag">${esc(lbl(SECTIONS, r.sec))}</span>` : ''}${r.rtype ? `<span class="tag">${esc(lbl(RTYPES, r.rtype))}</span>` : ''}<span class="mut">${n} row${n > 1 ? 's' : ''}</span>${r.sts ? `<span class="b">→ ${r.sts} sts</span>` : ''}${f ? `<span class="tag dk">🔁 ${esc(f.name)}</span>` : ''}${rowExtraTags(p, r)}</div>
         ${fp ? `<div class="posl">▶ <b>Row ${X}</b> = ${t('dòng', 'line')} ${fp.line}/${fp.k} ${t('của công thức', 'of stitch pattern')} ${esc(fp.f.name)} · ${t('lượt', 'repeat')} ${fp.rep}/${fp.total}<div>${esc(fp.text)}</div></div>` : ''}
-        ${r.t ? `<div class="rn-t">${nl2br(r.t)}</div>` : ''}
+        ${r.t ? `<div class="rn-t">${nl2br(r.t)}</div>${techChips(techsIn(r.t))}` : ''}
       </div>
       <div class="rn-a"><button class="ib" type="button" data-a="rowEdit" data-i="${i}" data-id="${p.id}" aria-label="edit">✏️</button><button class="ib" type="button" data-a="rowDel" data-i="${i}" data-id="${p.id}" aria-label="delete">✕</button></div>
     </div>`;
@@ -1178,6 +1241,7 @@ VIEWS.project = id => {
         ${projRefCard(p)}
       </div>
     </div>
+    ${pfProjCard(p)}
     ${chartsCard(p)}
     <div class="card"><div class="sec-h"><h3>📝 ${t('Ghi chú từng row', 'Row notes')}</h3><button class="btn sm p" type="button" data-a="rowNew" data-id="${p.id}">+ ${t('Ghi chú row', 'Row note')}</button></div>${rowNotes(p)}</div>
     <div class="g2">
@@ -1199,6 +1263,7 @@ VIEWS.counter = id => {
   const opts = cands.slice(); if (!opts.includes(p)) opts.unshift(p);
   return { title: 'Row Counter', nav: 'counter', html: `<div class="stack" style="max-width:620px;margin:0 auto">
     <div class="row">${opts.length > 1 ? `<select class="inp" data-c="cntPick" style="flex:1">${opts.map(o => `<option value="${o.id}" ${o === p ? 'selected' : ''}>${stIc(o.status)} ${esc(o.name)}</option>`).join('')}</select>` : `<b style="flex:1">${esc(p.name)}</b>`}<a class="btn sm" href="#/project/${p.id}">${t('Mở dự án', 'Open project')} →</a></div>
+    ${pfQuick(p)}
     ${counterBox(p, false)}
   </div>` };
 };
@@ -1395,8 +1460,10 @@ VIEWS.search = () => {
   if (q) {
     const ps = db.projects.filter(p => has(p.name) || has(p.patternName) || has(p.notes) || p.rows.some(r => has(r.t)) || p.formulas.some(f => has(f.text) || has(f.name)) || (p.pat && (has(p.pat.title) || has(p.pat.intro) || has(p.pat.notes) || (p.pat.sections || []).some(s => has(s.title) || has(s.body)))));
     const ys = db.yarns.filter(y => has(y.brand) || has(y.name) || has(y.color) || has(y.fiber ? lbl(FIBERS, y.fiber) : '') || has(y.note) || y.ideas.some(i => has(i.t)));
-    const rfs = (db.refs || []).filter(r => has(r.name) || has(r.source) || has(r.yarn) || has(r.notes) || has(lbl(GARMENTS, r.garment)) || has(lb(consOf(r.cons))) || has(consOf(r.cons).k) || r.ms.some(m => has(m.label) || has(m.note)));
-    res = (rfs.length ? `<div class="card"><h3>📏 ${t('Mẫu áo tham chiếu', 'Reference patterns')} (${rfs.length})</h3><div class="grid">${rfs.map(refCardHTML).join('')}</div></div>` : '') + `<div class="card"><h3>🧶 ${t('Dự án', 'Projects')} (${ps.length})</h3>${ps.length ? `<div class="grid">${ps.map(projCard).join('')}</div>` : `<p class="mut">—</p>`}</div>
+    const rfs = (db.refs || []).filter(r => has(r.tags) || has(r.name) || has(r.source) || has(r.yarn) || has(r.notes) || has(lbl(GARMENTS, r.garment)) || has(lb(consOf(r.cons))) || has(consOf(r.cons).k) || r.ms.some(m => has(m.label) || has(m.note)));
+    const tks = (db.techs || []).filter(x => has(x.name) || has(x.en) || has(x.aka) || has(x.note) || has(x.noteEn) || has(lbl(PARTS, x.part)));
+    const pfs = (db.pfiles || []).filter(f => has(f.name) || has(f.note) || has(f.src) || f.pins.some(x => has(x.t)));
+    res = (tks.length ? `<div class="card"><h3>🧰 ${t('Kỹ thuật', 'Techniques')} (${tks.length})</h3><div class="grid">${tks.map(techCard).join('')}</div></div>` : '') + (pfs.length ? `<div class="card"><h3>📂 ${t('File pattern', 'Pattern files')} (${pfs.length})</h3><div class="grid">${pfs.map(f => pfCard(f)).join('')}</div></div>` : '') + (rfs.length ? `<div class="card"><h3>📏 ${t('Mẫu áo tham chiếu', 'Reference patterns')} (${rfs.length})</h3><div class="grid">${rfs.map(refCardHTML).join('')}</div></div>` : '') + `<div class="card"><h3>🧶 ${t('Dự án', 'Projects')} (${ps.length})</h3>${ps.length ? `<div class="grid">${ps.map(projCard).join('')}</div>` : `<p class="mut">—</p>`}</div>
       <div class="card"><h3>🧺 ${t('Len', 'Yarn')} (${ys.length})</h3>${ys.length ? `<div class="grid">${ys.map(yarnCard).join('')}</div>` : `<p class="mut">—</p>`}</div>`;
   }
   return { title: t('Tìm kiếm', 'Search'), html: `<div class="stack">
@@ -1446,7 +1513,8 @@ async function openSettings() {
       <label class="btn filebtn">⬆️ ${t('Nhập file', 'Import file')}<input type="file" accept=".json,application/json" data-c="importFile"></label>
       ${hasEx ? '' : `<button class="btn" type="button" data-a="addExample">🧥 ${t('Thêm dự án ví dụ', 'Add example project')}</button>`}
     </div>
-    <p class="small mut">${t('Nhập file tự nhận ra: file sao lưu (thay toàn bộ dữ liệu) hoặc file dự án bạn bè chia sẻ (thêm vào).', 'Import detects: a backup file (replaces all data) or a shared project file (adds it).')}</p>
+    <p class="small mut">${t('Nhập file tự nhận ra: file sao lưu / chuyển máy (chọn gộp hoặc thay toàn bộ) hoặc file dự án bạn bè chia sẻ (thêm vào).', 'Import detects: a backup / transfer file (merge or replace everything) or a shared project file (adds it).')}</p>
+    ${syncSettingsHTML()}
     <div class="hr"></div>
     <details><summary>📲 ${t('Cài app lên máy', 'Install the app')}</summary>${installGuide()}<button class="btn sm" type="button" data-a="install" style="display:${state.deferredPrompt ? '' : 'none'}">📲 ${t('Cài app', 'Install app')}</button></details>
     <div class="hr"></div>
@@ -1611,6 +1679,7 @@ function rowForm(p, i) {
       <div class="f2">${fld(t('Loại row', 'Row type'), sel('rtype', RTYPES, d.rtype))}${fld(t('Lặp công thức', 'Repeat formula'), sel('f', fOpts, d.f))}</div>
       ${(p.charts || []).length ? fld('🎨 ' + t('Đan theo chart', 'Follow chart'), sel('ch', cOpts, d.ch)) : ''}
       ${fld(t('Ghi chú', 'Note'), `<textarea class="inp" name="t" rows="4" placeholder="${t('VD: K2, *P2, K2; rep from * — hoặc mô tả bằng lời', 'e.g. K2, *P2, K2; rep from * — or describe in words')}">${esc(d.t)}</textarea>`)}
+      ${rowTechSelect()}
       ${p.formulas.length ? '' : `<p class="small mut">${t('Chưa có công thức lặp — tạo ở mục "Công thức lặp" của dự án.', 'No repeat formulas yet — create one under "Repeat formulas".')}</p>`}
       <label class="chk"><input type="checkbox" name="auto" ${p.autoCount !== false ? 'checked' : ''}> ${t('Tự cập nhật số hàng đã đan theo ghi chú (lấy row lớn nhất)', 'Update rows knitted from notes (largest noted row)')}</label>
       <div class="errm" id="rErr"></div>
@@ -1630,6 +1699,7 @@ function rowForm(p, i) {
     const u = box.querySelector('#rUse'); if (u) u.onclick = () => { F.elements.sts.value = o.sts; toast(t('Đã điền số mũi gợi ý — sửa tuỳ ý', 'Suggested count filled — adjust freely')); };
   };
   if (msSel) { msSel.onchange = showSug; showSug(); }
+  const rTk = ov.querySelector('#rTk'); if (rTk) rTk.onchange = () => { const x = TK(rTk.value); if (x) { const ta = F.elements.t; ta.value = (ta.value.trim() ? ta.value.replace(/\s*$/, ' ') : '') + tName(x); ta.focus(); } rTk.value = ''; };
   F.onsubmit = e => {
     e.preventDefault();
     const f = formData(e.target);
@@ -1680,6 +1750,7 @@ function newMenu() {
     <button type="button" data-a="newProject"><span class="mi">🧶</span><span>${t('Dự án mới', 'New project')}<small>${t('Bắt đầu đan / móc và đếm row', 'Start knitting / crocheting and count rows')}</small></span></button>
     <button type="button" data-a="newYarn"><span class="mi">🧺</span><span>${t('Thêm len vào kho', 'Add yarn to stash')}<small>${t('Lưu len bạn đang có', 'Keep track of yarn you own')}</small></span></button>
     <button type="button" data-a="design"><span class="mi">✏️</span><span>${t('Tự thiết kế pattern', 'Design a pattern')}<small>Pattern Studio</small></span></button>
+    <button type="button" data-a="pfNew"><span class="mi">📂</span><span>${t('Nạp file pattern', 'Import a pattern file')}<small>PDF, ${t('ảnh', 'images')}, Word, txt, link</small></span></button>
     <a href="#/refs"><span class="mi">📏</span><span>${t('Mẫu áo tham chiếu', 'Reference patterns')}<small>${t('Số mũi, số đo theo size, gauge của mẫu', 'Stitch counts, sizes and gauge of patterns')}</small></span></a>
     <label class="filebtn" style="display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--bdl);border-radius:12px;background:#fff;font-weight:600;cursor:pointer"><span class="mi">📂</span><span>${t('Mở file dự án bạn bè gửi', 'Open a project file from a friend')}<small style="display:block;font-weight:400;color:var(--mu)">.json</small></span><input type="file" accept=".json,application/json" data-c="importFile"></label>
   </div>`, { cls: 'sm' });
@@ -1709,12 +1780,6 @@ async function copyText(txt) {
     let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} ta.remove(); return ok;
   }
 }
-async function backupNow(withImg) {
-  const data = withImg === false ? stripImages(db) : db;
-  const blob = new Blob([JSON.stringify({ type: 'yarnloop-backup', v: DB_VERSION, app: BRAND.display, exported: new Date().toISOString(), images: withImg !== false, db: data })], { type: 'application/json' });
-  const ok = await shareOrDownload(blob, `yarnloop-backup-${today()}${withImg === false ? '-no-images' : ''}.json`, 'YarnLoop backup');
-  if (ok) { db.settings.lastBackup = Date.now(); save(); render(); toast(t('Đã xuất file sao lưu ✓', 'Backup exported ✓')); }
-}
 function shareForm(p) {
   const ov = modal(`${mHead('📤 ' + t('Chia sẻ dự án', 'Share project'))}
     <p class="sub">${t('Tạo file', 'Creates file')} <b>yarnloop-${esc(slug(p.name))}.json</b> ${t('— bạn bè mở bằng "+ Mới → Mở file dự án bạn bè gửi".', '— friends open it via "+ New → Open a project file from a friend".')}</p>
@@ -1739,37 +1804,6 @@ function shareForm(p) {
     if (ok) { ov._close(); toast(t('Đã tạo file chia sẻ ✓', 'Share file created ✓')); }
   };
 }
-async function importFile(file) {
-  let data;
-  try { data = JSON.parse(await file.text()); } catch (e) { toast(t('File không hợp lệ', 'Invalid file')); return; }
-  const type = data && data.type;
-  if (['yarnloop-project', 'looplog-project', 'lenNote-project'].includes(type) && data.project) {
-    const p = normProject(Object.assign({}, data.project, { id: uid() }));
-    p.counter = 0; p.status = 'idea'; p.rows.forEach(r => { r.done = false; }); p.yarnId = '';
-    p.yarnInfo = data.yarn || data.project.yarnInfo || null;
-    p.sharedFrom = data.from || data.sender || t('bạn bè', 'a friend');
-    p.example = false; p.updated = Date.now(); p.startDate = ''; p.endDate = '';
-    db.projects.push(p);
-    addLog('🎁', t('Nhận dự án: ', 'Received project: ') + p.name);
-    save(); closeAll(); go('project/' + p.id);
-    toast(t('Đã thêm dự án được chia sẻ ✓', 'Shared project added ✓'));
-    return;
-  }
-  const incoming = type === 'yarnloop-backup' || type === 'looplog-backup' ? data.db : (data && Array.isArray(data.projects) && Array.isArray(data.yarns) ? data : null);
-  if (!incoming) { toast(t('Không nhận ra file này', 'Unrecognised file')); return; }
-  const n = (incoming.projects || []).length, m = (incoming.yarns || []).length;
-  const word = t('THAY', 'REPLACE');
-  const ok = await ask({ ic: '♻️', title: t('Thay toàn bộ dữ liệu?', 'Replace all data?'), desc: t(`File sao lưu có ${n} dự án, ${m} len. Dữ liệu hiện tại (${db.projects.length} dự án, ${db.yarns.length} len) sẽ bị thay thế.`, `The backup has ${n} projects, ${m} yarns. Your current data (${db.projects.length} projects, ${db.yarns.length} yarns) will be replaced.`), ok: t('Thay dữ liệu', 'Replace data'), word });
-  if (!ok) return;
-  closeAll();
-  doWithUndo(t('Đã nạp file sao lưu', 'Backup imported'), () => {
-    const keepLang = L;
-    db = normalize(clone(incoming));
-    db.settings.onboarded = true;
-    if (!db.settings.lang) db.settings.lang = keepLang;
-    L = db.settings.lang; shell();
-  });
-}
 
 /* =====================================================================
    PATTERN STUDIO
@@ -1783,7 +1817,7 @@ function patDefaults(p) {
     origName: p.patternName || '', origUrl: p.patternUrl || '', intro: '',
     sizes: sz, gSts: p.myGaugeSts || p.pGaugeSts || '', gRows: p.myGaugeRows || p.pGaugeRows || '', gStitch: 'Stockinette',
     measure: '', notions: '', sections: [], inclFormulas: true, abbrOff: [], abbrCustom: '', notes: p.notes || '', inclPhotos: true,
-    tool: { w: '', mult: '', edge: '' }
+    tool: { w: '', mult: '', edge: '' }, techs: [], techOff: [], inclTechs: true
   };
 }
 function ensurePat(p) {
@@ -1899,6 +1933,7 @@ function patternHTML(p) {
   if (mats.length) h += `<h2>${tp('Nguyên liệu', 'Materials')}</h2><ul>${mats.map(m => `<li>${esc(m)}</li>`).join('')}</ul>`;
   if (a.gSts) h += `<h2>Gauge</h2><p>${esc(a.gSts)} sts${a.gRows ? ' × ' + esc(a.gRows) + ' rows' : ''} = 10 × 10 cm${a.gStitch ? tp(' trên ', ' in ') + esc(a.gStitch) : ''}${p.needle ? tp(', que ', ', on ') + esc(p.needle) + ' mm' : ''}.</p><p><i>${tp('Hãy đan swatch và đổi cỡ que nếu cần để đạt đúng gauge.', 'Knit a swatch and change needle size if necessary to obtain the correct gauge.')}</i></p>`;
   if (abbr.length || cab.length) h += `<h2>${tp('Viết tắt', 'Abbreviations')}</h2><table>${abbr.map(x => `<tr><td>${esc(x.k)}</td><td>${esc(lang === 'vi' ? x.vi : x.en)}</td></tr>`).join('')}${cab.map(x => `<tr><td>${esc(x.k)}</td><td>${esc(x.v)}</td></tr>`).join('')}</table>`;
+  h += techSection(p, lang);
   if (forms.length) h += `<h2>Stitch patterns</h2>${forms.map(f => { const ls = formulaLines(f); return `<h3>Stitch pattern ${esc(f.name)}</h3><p><i>${tp(`(lặp mỗi ${ls.length} rows)`, `(repeat every ${ls.length} rows)`)}</i></p><ol>${ls.map(l => `<li>${esc(l)}</li>`).join('')}</ol>`; }).join('')}`;
   const charts = (p.charts || []).filter(c => c.cells.replace(/0/g, '').length);
   if (charts.length) h += `<h2>Charts</h2>${charts.map(c => `<h3>${esc(c.name)} <small>(${c.w} × ${c.h})</small></h3><img class="chartimg" src="${esc(chartPNG(p, c))}" alt=""><p class="note">${chartLegend(c, decCells(c)).filter(l => l.n).map(l => `■ ${esc(l.name)}`).join(' · ')} — ${tp('hàng 1 ở dưới, mũi 1 bên phải; ô trống = K, • = P', 'row 1 at the bottom, stitch 1 on the right; blank = K, • = P')}${c.flat ? '' : tp(' · đan vòng: đọc mọi hàng từ phải sang trái', ' · in the round: read every row right to left')}</p>${c.notes ? `<p>${esc(c.notes)}</p>` : ''}`).join('')}`;
@@ -1925,6 +1960,7 @@ function patternTXT(p) {
   if (a.gSts) o += H('Gauge') + `${a.gSts} sts${a.gRows ? ' x ' + a.gRows + ' rows' : ''} = 10 x 10 cm${a.gStitch ? tp(' trên ', ' in ') + a.gStitch : ''}.\n${tp('Hãy đan swatch để kiểm tra gauge.', 'Knit a swatch to check your gauge.')}`;
   if (abbr.length || cab.length) o += H(tp('Viết tắt', 'Abbreviations')) + abbr.map(x => `${x.k} = ${lang === 'vi' ? x.vi : x.en}`).concat(cab.map(x => `${x.k} = ${x.v}`)).join('\n');
   const forms = a.inclFormulas ? p.formulas.filter(f => formulaLines(f).length) : [];
+  o += techTXT(p, lang, H);
   if (forms.length) o += H('Stitch patterns') + forms.map(f => { const ls = formulaLines(f); return `Stitch pattern ${f.name} (${tp('lặp mỗi', 'repeat every')} ${ls.length} rows)\n` + ls.map((l, i) => `  ${i + 1}. ${l}`).join('\n'); }).join('\n\n');
   if (a.sections.length) o += H(tp('Hướng dẫn', 'Instructions')) + a.sections.map(s => (s.title ? `-- ${s.title} --\n` : '') + s.body.trim()).join('\n\n');
   if (a.notes) o += H(tp('Ghi chú & mẹo', 'Notes & tips')) + a.notes;
@@ -2017,6 +2053,7 @@ VIEWS.studio = id => {
         ${a.sections.map((s, i) => `<div class="secd"><div class="row"><input class="inp" data-i="secT" data-s="${i}" value="${esc(s.title)}" placeholder="${t('Tên phần', 'Section title')}"><button class="ib" type="button" data-a="secMove" data-s="${i}" data-d="-1" ${i === 0 ? 'disabled' : ''}>↑</button><button class="ib" type="button" data-a="secMove" data-s="${i}" data-d="1" ${i === a.sections.length - 1 ? 'disabled' : ''}>↓</button><button class="ib" type="button" data-a="secDel" data-s="${i}">✕</button></div><textarea class="inp" rows="6" data-i="secB" data-s="${i}">${esc(s.body)}</textarea></div>`).join('')}
         <button class="btn sm" type="button" data-a="secAdd" style="margin-top:10px">+ ${t('Thêm phần', 'Add section')}</button>
       </div>
+      ${studioTechCard(p)}
       <div class="card"><h3>🔤 ${t('Viết tắt', 'Abbreviations')}</h3>
         <p class="small mut">${t('Tự nhận ra trong nội dung. Bấm để bật/tắt.', 'Detected automatically. Tap to toggle.')}</p>
         <div class="chips" id="abbrChips" style="margin-bottom:10px">${abbrChips(p)}</div>
@@ -2168,7 +2205,7 @@ const A = {
     const ok = await ask({ ic: '⚠️', title: t('Xoá HẾT dữ liệu?', 'Delete ALL data?'), desc: t(`Mất ${db.projects.length} dự án, ${db.yarns.length} len và mọi ảnh, ghi chú. Hãy xuất file sao lưu trước!`, `Removes ${db.projects.length} projects, ${db.yarns.length} yarns and all images and notes. Export a backup first!`), ok: t('Xoá hết', 'Delete everything'), word });
     if (!ok) return;
     closeAll();
-    doWithUndo(t('Đã xoá toàn bộ dữ liệu', 'All data deleted'), () => { const lang = db.settings.lang || L; db = emptyDB(); db.settings.lang = lang; shell(); });
+    doWithUndo(t('Đã xoá toàn bộ dữ liệu', 'All data deleted'), () => { const lang = db.settings.lang || L; db = emptyDB(); db.settings.lang = lang; seedTechs(); resetTrack(); shell(); }, { reset: true });
   },
   startSample: async () => {
     const n = $('#wName'); if (n) db.settings.name = n.value.trim();
@@ -2181,6 +2218,7 @@ const A = {
     db.projects = db.projects.filter(p => !p.example).concat(s.projects);
     if (!db.refs.some(r => r.example)) db.refs = db.refs.concat(s.refs);
     db.log = s.log.concat(db.log).slice(0, 30);
+    await addExamplePf(db.projects.find(p => p.example) || s.projects[0]);
     db.settings.onboarded = true; db.settings.lang = L;
     save(); shell(); go('home'); toast(t('Đã nạp dữ liệu mẫu 🧶', 'Sample data loaded 🧶'));
   },
@@ -2314,7 +2352,7 @@ function parseSeq(s) {
 const seqStr = a => (Array.isArray(a) ? a.map(x => (x === '' || x == null ? '?' : fmt(x, 2))).join('-') : '');
 function refSizes(r) { return String(r.sizes || '').split(/[,;\s]+/).map(s => s.trim()).filter(Boolean); }
 
-const R_DEF = () => ({ id: uid(), name: '', source: '', url: '', garment: 'pullover', cons: 'raglan', sizes: 'S, M, L', gSts: '', gRows: '', yarn: '', weight: '', needles: '', notes: '', diagram: [], meas: [], ms: [], updated: Date.now() });
+const R_DEF = () => ({ id: uid(), name: '', source: '', url: '', garment: 'pullover', cons: 'raglan', sizes: 'S, M, L', gSts: '', gRows: '', yarn: '', weight: '', needles: '', notes: '', tags: '', diagram: [], meas: [], ms: [], updated: Date.now() });
 function msPreset(cons) { return consOf(cons).ms.map(m => ({ id: uid(), k: m[0], label: L === 'vi' ? m[1] : m[2], sts: [], cm: [], fixed: '', note: '' })); }
 function normRef(r) {
   r = Object.assign(R_DEF(), r || {});
@@ -2368,6 +2406,7 @@ function refCardHTML(r) {
     <div class="pbody"><b>${esc(r.name || t('(chưa đặt tên)', '(untitled)'))}</b>
     <div class="meta"><span>${esc(lbl(GARMENTS, r.garment))}</span><span>${esc(lb(consOf(r.cons)))}</span></div>
     <div class="meta"><span>Size ${esc(refSizes(r).join(' / ') || '—')}</span>${r.gSts ? `<span>📐 ${esc(r.gSts)}${r.gRows ? '×' + esc(r.gRows) : ''}</span>` : ''}</div>
+    ${r.tags ? `<div class="meta">${String(r.tags).split(',').map(x => x.trim()).filter(Boolean).slice(0, 6).map(x => `<span class="tag">#${esc(x)}</span>`).join(' ')}</div>` : ''}
     <div class="small mut">${filled} ${t('mốc có số liệu', 'milestones filled')}${used ? ' · ' + used + ' ' + t('dự án dùng', 'projects') : ''}</div></div></a>`;
 }
 VIEWS.ref = id => {
@@ -2397,6 +2436,7 @@ VIEWS.ref = id => {
         <div class="f2">${fld(t('Gauge mẫu: mũi / 10 cm', 'Pattern gauge: sts / 10 cm'), fi('gSts', '16', 'type="number" inputmode="decimal" step="0.5"'))}${fld(t('Hàng / 10 cm', 'Rows / 10 cm'), fi('gRows', '21', 'type="number" inputmode="decimal" step="0.5"'))}</div>
         <div class="f2">${fld(t('Len (có thể chập nhiều sợi)', 'Yarn (may be held double)'), fi('yarn', 'Fabel + Brushed Alpaca Silk'))}${fld('Weight', fs('weight', [{ k: '', l: '—' }].concat(WEIGHTS.map(w => ({ k: w.k, l: w.name })))))}</div>
         ${fld(t('Kim / que', 'Needles'), fi('needles', t('3.5 mm bo, 5 mm thân', '3.5 mm rib, 5 mm body')))}
+        ${fld(t('Tag / từ khoá (cách nhau dấu phẩy)', 'Tags / keywords (comma separated)'), fi('tags', 'top-down, european yoke, cổ V'))}
         ${fld(t('Ghi chú', 'Notes'), `<textarea class="inp" data-c="refF" data-f="notes" rows="3">${esc(r.notes)}</textarea>`)}
         ${used.length ? `<div class="small sub">🧶 ${t('Dùng ở', 'Used in')}: ${used.map(p => `<a href="#/project/${p.id}">${esc(p.name)}</a>`).join(', ')}</div>` : ''}
       </div>
@@ -2801,16 +2841,8 @@ function stripImages(d) {
   (d.projects || []).forEach(p => { p.photos = []; p.patternImgs = []; });
   (d.yarns || []).forEach(y => { y.photos = []; (y.ideas || []).forEach(i => { i.img = ''; }); });
   (d.refs || []).forEach(r => { r.diagram = []; });
+  (d.techs || []).forEach(x => { x.imgs = []; });
   return d;
-}
-function backupForm() {
-  const full = JSON.stringify(db).length, lite = JSON.stringify(stripImages(db)).length;
-  const mb = b => fmt(b / 1048576, 2) + ' MB';
-  const ov = modal(`${mHead('💾 ' + t('Xuất file sao lưu', 'Export backup'))}
-    <label class="chk"><input type="checkbox" id="bkImg" checked> ${t('Kèm ảnh', 'Include images')} <span class="mut small">(${mb(full)} · ${t('không ảnh', 'without')}: ${mb(lite)})</span></label>
-    <p class="small mut">${t('Bỏ ảnh giúp file nhẹ, nhưng khi nạp lại sẽ mất ảnh dự án, ảnh len, ảnh sơ đồ.', 'Without images the file is small, but restoring it loses project, yarn and schematic images.')}</p>
-    <div class="acts"><button class="btn" type="button" data-a="close">${t('Huỷ', 'Cancel')}</button><button class="btn p" type="button" id="bkGo">⬇️ ${t('Xuất file', 'Export')}</button></div>`, { cls: 'sm' });
-  ov.querySelector('#bkGo').onclick = async () => { const withImg = ov.querySelector('#bkImg').checked; ov._close(); await backupNow(withImg); };
 }
 
 /* =====================================================================
@@ -2972,6 +3004,1346 @@ function exampleRef() {
 }
 
 
+/* =====================================================================
+   v1.2 — FILE PATTERN · ĐỒNG BỘ ĐT ↔ MÁY TÍNH · THƯ VIỆN KỸ THUẬT
+   ===================================================================== */
+
+/* ---------- Kho blob: trang file pattern lưu theo từng khoá, không nằm trong db ---------- */
+const BLOB_LS = 'yarnloop-blob:';
+function idbDel(k) { return new Promise((res, rej) => { const tx = STORE.idb.transaction('kv', 'readwrite'); tx.objectStore('kv').delete(k); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); }); }
+function idbKeys() { return new Promise((res, rej) => { const q = STORE.idb.transaction('kv', 'readonly').objectStore('kv').getAllKeys(); q.onsuccess = () => res(q.result || []); q.onerror = () => rej(q.error); }); }
+async function blobGet(k) {
+  try { if (STORE.mode === 'idb') return (await idbGet('b:' + k)) || null; if (STORE.mode === 'ls') return localStorage.getItem(BLOB_LS + k); } catch (e) { console.warn(e); }
+  return null;
+}
+async function blobSet(k, v) {
+  if (STORE.mode === 'idb') return idbSet('b:' + k, v);
+  if (STORE.mode === 'ls') return localStorage.setItem(BLOB_LS + k, v);
+  throw new Error('no storage');
+}
+async function blobDel(k) { try { if (STORE.mode === 'idb') await idbDel('b:' + k); else if (STORE.mode === 'ls') localStorage.removeItem(BLOB_LS + k); } catch (e) { console.warn(e); } }
+async function blobKeys() {
+  try {
+    if (STORE.mode === 'idb') return (await idbKeys()).filter(k => typeof k === 'string' && k.startsWith('b:')).map(k => k.slice(2));
+    if (STORE.mode === 'ls') { const a = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(BLOB_LS)) a.push(k.slice(BLOB_LS.length)); } return a; }
+  } catch (e) { console.warn(e); }
+  return [];
+}
+const pfKeys = f => (f.kind === 'doc' ? [`pf:${f.id}:html`] : f.kind === 'link' ? [] : f.pages.map((_, i) => `pf:${f.id}:p${i}`));
+async function pfBlobsOf(f) { const o = {}; for (const k of pfKeys(f).concat([`pf:${f.id}:txt`])) { const v = await blobGet(k); if (v) o[k] = v; } return o; }
+async function allPfBlobs() { const o = {}; for (const f of db.pfiles) Object.assign(o, await pfBlobsOf(f)); return o; }
+async function putBlobs(o) {
+  for (const k of Object.keys(o || {})) if (/^pf:[^:]+:(p\d+|html|txt)$/.test(k) && typeof o[k] === 'string') { await blobSet(k, o[k]); const id = k.split(':')[1]; delete PFC[id]; }
+}
+/* xoá trang của file pattern không còn trong db (chạy lúc mở app, sau khi hết thời gian hoàn tác) */
+async function gcBlobs() {
+  const ids = new Set(db.pfiles.map(f => f.id));
+  for (const k of await blobKeys()) { const m = k.match(/^pf:([^:]+):/); if (m && !ids.has(m[1])) await blobDel(k); }
+}
+
+/* ---------- Theo dõi thay đổi: tự gắn thời gian sửa + ghi nhận mục đã xoá (để gộp / đồng bộ) ---------- */
+const TRACK = ['projects', 'yarns', 'refs', 'techs', 'pfiles', 'customLib'];
+let trackMap = null;
+function hashStr(s) { let h = 5381, i = s.length; while (i) h = (h * 33) ^ s.charCodeAt(--i); return (h >>> 0).toString(36) + ':' + s.length; }
+function itemSig(x) { const u = x.updated; delete x.updated; const s = JSON.stringify(x); if (u !== undefined) x.updated = u; return hashStr(s); }
+function track(reset) {
+  if (!db) return false;
+  if (!db.deleted || typeof db.deleted !== 'object') db.deleted = {};
+  const now = Date.now(), nm = {}; let changed = false;
+  TRACK.forEach(k => (db[k] || []).forEach(x => {
+    if (!x || !x.id) return;
+    const h = itemSig(x); nm[x.id] = h;
+    if (reset || !trackMap) return;
+    if (trackMap[x.id] === undefined) { x.updated = now; changed = true; delete db.deleted[x.id]; }
+    else if (trackMap[x.id] !== h) { x.updated = now; changed = true; }
+  }));
+  if (trackMap && !reset) Object.keys(trackMap).forEach(id => { if (!(id in nm)) { db.deleted[id] = now; changed = true; } });
+  trackMap = nm;
+  const old = now - 120 * 864e5;
+  Object.keys(db.deleted).forEach(id => { if (!(db.deleted[id] > old)) delete db.deleted[id]; });
+  return changed;
+}
+const resetTrack = () => track(true);
+
+/* Gộp dữ liệu: theo từng dự án / len / mẫu / kỹ thuật / file — bản sửa sau thắng; mục đã xoá thì xoá */
+function mergeInto(local, inc) {
+  inc = normalize(clone(inc));
+  const del = Object.assign({}, inc.deleted || {});
+  Object.keys(local.deleted || {}).forEach(id => { del[id] = Math.max(del[id] || 0, local.deleted[id] || 0); });
+  const st = { add: 0, upd: 0, del: 0 };
+  TRACK.forEach(k => {
+    const map = new Map((local[k] || []).map(x => [x.id, x]));
+    (inc[k] || []).forEach(x => {
+      if (!x || !x.id) return;
+      const a = map.get(x.id);
+      if (!a) { if (!(del[x.id] >= (x.updated || 0))) { map.set(x.id, x); st.add++; } }
+      else if ((x.updated || 0) > (a.updated || 0)) { map.set(x.id, x); st.upd++; }
+    });
+    const arr = [];
+    map.forEach(x => { if (del[x.id] && del[x.id] >= (x.updated || 0)) st.del++; else arr.push(x); });
+    local[k] = arr;
+  });
+  local.deleted = del;
+  const seen = new Set(local.log.map(l => l.ts + '|' + l.t));
+  local.log = local.log.concat((inc.log || []).filter(l => !seen.has(l.ts + '|' + l.t))).sort((a, b) => b.ts - a.ts).slice(0, 30);
+  if (inc.settings && inc.settings.techSeeded) local.settings.techSeeded = true;
+  return st;
+}
+const mergeMsg = st => (st.add + st.upd + st.del
+  ? t(`+${st.add} mới · ${st.upd} cập nhật · ${st.del} đã xoá`, `+${st.add} new · ${st.upd} updated · ${st.del} removed`)
+  : t('không có gì thay đổi', 'nothing changed'));
+
+/* ---------- Nạp file (.json): dự án bạn bè gửi → thêm; file sao lưu → hỏi Gộp hay Thay ---------- */
+function importChoice(n, m, data) {
+  return new Promise(res => {
+    const when = data && data.exported ? new Date(data.exported).toLocaleString(L === 'vi' ? 'vi-VN' : 'en-US') : '';
+    const ov = modal(`${mHead('📥 ' + t('Nạp file sao lưu', 'Import backup'))}
+      <p class="sub">${t(`File có ${n} dự án, ${m} len`, `The file has ${n} projects, ${m} yarns`)}${when ? ' · ' + esc(when) : ''}.</p>
+      <div class="menu">
+        <button type="button" data-x="merge"><span class="mi">🔀</span><span>${t('Gộp vào dữ liệu hiện có', 'Merge into current data')} <span class="tag dk">${t('Khuyên dùng', 'Recommended')}</span><small>${t('Giữ dữ liệu cả hai bên; mục nào sửa sau sẽ được giữ. Dùng khi chuyển giữa điện thoại và máy tính.', 'Keeps both sides; whichever item was edited last wins. Use this when moving between phone and computer.')}</small></span></button>
+        <button type="button" data-x="replace"><span class="mi">♻️</span><span>${t('Thay toàn bộ', 'Replace everything')}<small>${t(`Bỏ dữ liệu hiện tại (${db.projects.length} dự án, ${db.yarns.length} len) rồi nạp file.`, `Discards current data (${db.projects.length} projects, ${db.yarns.length} yarns) and loads the file.`)}</small></span></button>
+      </div>
+      <div class="acts"><button class="btn" type="button" data-x="no">${t('Huỷ', 'Cancel')}</button></div>`, { cls: 'sm', onClose: v => res(v || null) });
+    ov.querySelectorAll('[data-x]').forEach(b => { b.onclick = () => ov._close(b.dataset.x === 'no' ? null : b.dataset.x); });
+  });
+}
+async function importFile(file) {
+  let data;
+  try { data = JSON.parse(await file.text()); } catch (e) { toast(t('File không hợp lệ', 'Invalid file')); return; }
+  const type = data && data.type;
+  if (['yarnloop-project', 'looplog-project', 'lenNote-project'].includes(type) && data.project) {
+    const p = normProject(Object.assign({}, data.project, { id: uid() }));
+    p.counter = 0; p.status = 'idea'; p.rows.forEach(r => { r.done = false; }); p.yarnId = ''; p.pfiles = [];
+    p.yarnInfo = data.yarn || data.project.yarnInfo || null;
+    p.sharedFrom = data.from || data.sender || t('bạn bè', 'a friend');
+    p.example = false; p.updated = Date.now(); p.startDate = ''; p.endDate = '';
+    db.projects.push(p);
+    addLog('🎁', t('Nhận dự án: ', 'Received project: ') + p.name);
+    save(); closeAll(); go('project/' + p.id);
+    toast(t('Đã thêm dự án được chia sẻ ✓', 'Shared project added ✓'));
+    return;
+  }
+  const incoming = type === 'yarnloop-backup' || type === 'looplog-backup' || type === 'yarnloop-sync' ? data.db : (data && Array.isArray(data.projects) && Array.isArray(data.yarns) ? data : null);
+  if (!incoming) { toast(t('Không nhận ra file này', 'Unrecognised file')); return; }
+  const n = (incoming.projects || []).length, m = (incoming.yarns || []).length;
+  const choice = await importChoice(n, m, data);
+  if (!choice) return;
+  if (choice === 'replace') {
+    const word = t('THAY', 'REPLACE');
+    const ok = await ask({ ic: '♻️', title: t('Thay toàn bộ dữ liệu?', 'Replace all data?'), desc: t(`File sao lưu có ${n} dự án, ${m} len. Dữ liệu hiện tại (${db.projects.length} dự án, ${db.yarns.length} len) sẽ bị thay thế.`, `The backup has ${n} projects, ${m} yarns. Your current data (${db.projects.length} projects, ${db.yarns.length} yarns) will be replaced.`), ok: t('Thay dữ liệu', 'Replace data'), word });
+    if (!ok) return;
+  }
+  closeAll();
+  try { if (data.blobs) await putBlobs(data.blobs); } catch (e) { console.warn(e); toast(t('⚠️ Không lưu được trang file pattern — bộ nhớ có thể đã đầy', '⚠️ Could not store pattern pages — storage may be full')); }
+  if (choice === 'merge') {
+    const st = mergeInto(db, incoming); resetTrack();
+    addLog('🔀', t('Gộp dữ liệu: ', 'Merged data: ') + mergeMsg(st));
+    save(); render(); syncSoon(1500);
+    toast('🔀 ' + t('Đã gộp: ', 'Merged: ') + mergeMsg(st));
+    return;
+  }
+  const keepSync = db.settings.sync, keepCid = db.settings.gClientId;
+  doWithUndo(t('Đã nạp file sao lưu', 'Backup imported'), () => {
+    const keepLang = L;
+    db = normalize(clone(incoming));
+    db.settings.onboarded = true; db.settings.sync = keepSync; db.settings.gClientId = keepCid;
+    if (!db.settings.lang) db.settings.lang = keepLang;
+    seedTechs(); resetTrack();
+    L = db.settings.lang; shell();
+  }, { reset: true });
+}
+
+/* ---------- Sao lưu / chuyển máy (kèm ảnh + trang file pattern) ---------- */
+async function backupNow(withImg, kind) {
+  await flush();
+  const data = withImg === false ? stripImages(db) : db;
+  let blobs = {};
+  if (withImg !== false) { try { blobs = await allPfBlobs(); } catch (e) { console.warn(e); } }
+  const blob = new Blob([JSON.stringify({ type: 'yarnloop-backup', v: DB_VERSION, app: BRAND.display, exported: new Date().toISOString(), images: withImg !== false, db: data, blobs })], { type: 'application/json' });
+  const name = `yarnloop-${kind === 'transfer' ? 'chuyen-may' : 'backup'}-${today()}${withImg === false ? '-no-images' : ''}.json`;
+  const ok = await shareOrDownload(blob, name, 'YarnLoop');
+  if (ok) {
+    db.settings.lastBackup = Date.now(); save(); render();
+    toast(kind === 'transfer' ? t('Đã tạo file ✓ — ở máy kia: ⚙️ Cài đặt → Nhập file → Gộp', 'File created ✓ — on the other device: ⚙️ Settings → Import file → Merge') : t('Đã xuất file sao lưu ✓', 'Backup exported ✓'));
+  }
+}
+function backupForm(kind) {
+  const tr = kind === 'transfer';
+  const ov = modal(`${mHead(tr ? '📲 ' + t('Chuyển sang máy khác', 'Move to another device') : '💾 ' + t('Xuất file sao lưu', 'Export backup'))}
+    ${tr ? `<ol class="small sub" style="padding-left:18px;margin:0 0 10px">
+      <li>${t('Bấm "Tạo file" → gửi file qua Zalo, Messenger, Google Drive, AirDrop hoặc email cho chính bạn.', 'Tap "Create file" → send it to yourself via Messenger, Google Drive, AirDrop or email.')}</li>
+      <li>${t('Trên máy kia mở YarnLoop → ⚙️ Cài đặt → ⬆️ Nhập file → chọn file vừa gửi.', 'On the other device open YarnLoop → ⚙️ Settings → ⬆️ Import file → pick that file.')}</li>
+      <li>${t('Chọn "🔀 Gộp": giữ dữ liệu cả hai máy, mục nào sửa sau sẽ được giữ.', 'Choose "🔀 Merge": both devices keep their data; the latest edit of each item wins.')}</li></ol>` : ''}
+    <label class="chk"><input type="checkbox" id="bkImg" checked> ${t('Kèm ảnh và file pattern', 'Include images and pattern files')} <span class="mut small" id="bkSz">…</span></label>
+    <p class="small mut">${t('Bỏ ảnh giúp file nhẹ, nhưng khi nạp lại sẽ mất ảnh dự án, ảnh len, ảnh sơ đồ và các trang file pattern.', 'Without images the file is small, but restoring it loses project, yarn and schematic images and pattern file pages.')}</p>
+    <div class="acts"><button class="btn" type="button" data-a="close">${t('Huỷ', 'Cancel')}</button><button class="btn p" type="button" id="bkGo">⬇️ ${tr ? t('Tạo file', 'Create file') : t('Xuất file', 'Export')}</button></div>`, { cls: 'sm' });
+  ov.querySelector('#bkGo').onclick = async () => { const w = ov.querySelector('#bkImg').checked; ov._close(); await backupNow(w, kind); };
+  (async () => {
+    try {
+      const mb = b => fmt(b / 1048576, 2) + ' MB';
+      const full = JSON.stringify(db).length, lite = JSON.stringify(stripImages(db)).length;
+      const bs = Object.values(await allPfBlobs()).reduce((s, v) => s + v.length, 0);
+      const el = ov.querySelector('#bkSz'); if (el) el.textContent = `(${mb(full + bs)} · ${t('không ảnh', 'without')}: ${mb(lite)})`;
+    } catch (e) { console.warn(e); }
+  })();
+}
+
+/* =====================================================================
+   ĐỒNG BỘ GOOGLE DRIVE (Drive của chính người dùng, quyền drive.file)
+   ===================================================================== */
+/* OAuth Client ID (loại "Web application") — chủ app tạo 1 lần trên Google Cloud Console.
+   Authorized JavaScript origins: https://vinhnh92.github.io  (và http://localhost:… khi thử) */
+const GDRIVE_CLIENT_ID = '';
+const GD = { token: '', exp: 0, busy: false, t: null, folder: '' };
+const GAPI = 'https://www.googleapis.com/drive/v3/files', GUP = 'https://www.googleapis.com/upload/drive/v3/files';
+const gdClientId = () => String((db && db.settings.gClientId) || GDRIVE_CLIENT_ID || '').trim();
+const syncS = () => db.settings.sync;
+function gdLoadToken() { try { const o = JSON.parse(localStorage.getItem('yl-gd-tok') || 'null'); if (o && o.exp > Date.now() + 60000) { GD.token = o.token; GD.exp = o.exp; } } catch (e) {} }
+function gdSaveToken() { try { if (GD.token) localStorage.setItem('yl-gd-tok', JSON.stringify({ token: GD.token, exp: GD.exp })); else localStorage.removeItem('yl-gd-tok'); } catch (e) {} }
+const gdValid = () => !!GD.token && GD.exp > Date.now() + 60000;
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.async = true; s.onload = res; s.onerror = () => { s.remove(); rej(new Error(t('Không tải được Google (kiểm tra mạng)', 'Could not load Google (check your connection)'))); }; document.head.appendChild(s); }); }
+const gisReady = () => !!(window.google && google.accounts && google.accounts.oauth2);
+let _gisP = null;
+function gdPreload() { if (!gdClientId() || gisReady() || !navigator.onLine) return; if (!_gisP) _gisP = loadScript('https://accounts.google.com/gsi/client').catch(e => { _gisP = null; console.warn(e); }); }
+async function gdAuth(interactive) {
+  if (gdValid()) return true;
+  if (!interactive) return false;
+  const cid = gdClientId(); if (!cid) throw new Error(t('Chưa có Google Client ID', 'No Google Client ID'));
+  if (!gisReady()) { gdPreload(); await _gisP; if (!gisReady()) await loadScript('https://accounts.google.com/gsi/client'); }
+  return new Promise((res, rej) => {
+    const tc = google.accounts.oauth2.initTokenClient({
+      client_id: cid, scope: 'https://www.googleapis.com/auth/drive.file',
+      callback: r => { if (r && r.access_token) { GD.token = r.access_token; GD.exp = Date.now() + (parseInt(r.expires_in) || 3600) * 1000; gdSaveToken(); res(true); } else rej(new Error((r && (r.error_description || r.error)) || 'auth')); },
+      error_callback: e => rej(new Error(e && e.type === 'popup_closed' ? t('Đã đóng cửa sổ đăng nhập', 'Sign-in window closed') : (e && (e.message || e.type)) || 'auth'))
+    });
+    tc.requestAccessToken({ prompt: syncS().ever ? '' : 'consent' });
+  });
+}
+async function gdFetch(url, opts) {
+  opts = Object.assign({}, opts || {});
+  opts.headers = Object.assign({ Authorization: 'Bearer ' + GD.token }, opts.headers || {});
+  const r = await fetch(url, opts);
+  if (r.status === 401) { GD.token = ''; GD.exp = 0; gdSaveToken(); throw Object.assign(new Error('auth'), { auth: true }); }
+  if (!r.ok) { let m = ''; try { m = (await r.text()).slice(0, 160); } catch (e) {} throw new Error('Google Drive ' + r.status + (m ? ': ' + m : '')); }
+  return r;
+}
+async function gdList(q) {
+  const out = []; let pt = '';
+  do {
+    const ps = new URLSearchParams({ q, spaces: 'drive', fields: 'nextPageToken,files(id,name,modifiedTime)', pageSize: '1000' }); if (pt) ps.set('pageToken', pt);
+    const j = await (await gdFetch(GAPI + '?' + ps)).json(); out.push(...(j.files || [])); pt = j.nextPageToken || '';
+  } while (pt);
+  return out;
+}
+async function gdFolder() {
+  if (GD.folder) return GD.folder;
+  const f = (await gdList("name='YarnLoop' and mimeType='application/vnd.google-apps.folder' and trashed=false"))[0];
+  if (f) return (GD.folder = f.id);
+  const r = await gdFetch(GAPI + '?fields=id', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'YarnLoop', mimeType: 'application/vnd.google-apps.folder' }) });
+  return (GD.folder = (await r.json()).id);
+}
+async function gdUpload(name, body, id) {
+  if (id) { await gdFetch(GUP + '/' + encodeURIComponent(id) + '?uploadType=media&fields=id', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body }); return id; }
+  const folder = await gdFolder();
+  const bd = 'yl' + Math.random().toString(36).slice(2);
+  const meta = JSON.stringify({ name, mimeType: 'application/json', parents: [folder] });
+  const payload = new Blob([`--${bd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${bd}\r\nContent-Type: application/json\r\n\r\n`, body, `\r\n--${bd}--`]);
+  const r = await gdFetch(GUP + '?uploadType=multipart&fields=id', { method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + bd }, body: payload });
+  return (await r.json()).id;
+}
+async function gdDownload(id) { return (await gdFetch(GAPI + '/' + encodeURIComponent(id) + '?alt=media')).text(); }
+async function gdDelete(id) { try { await gdFetch(GAPI + '/' + encodeURIComponent(id), { method: 'DELETE' }); } catch (e) { console.warn(e); } }
+function syncPayload() { const d = Object.assign({}, db); delete d.settings; d.settings = { techSeeded: !!db.settings.techSeeded }; return d; }
+
+async function syncNow(interactive) {
+  const S = syncS();
+  if (!S || !S.on || GD.busy) return null;
+  if (!navigator.onLine) { S.err = t('Đang offline — sẽ đồng bộ khi có mạng', 'Offline — will sync when back online'); syncUI(); return null; }
+  if (!(await gdAuth(interactive))) { S.need = true; syncUI(); return null; }
+  GD.busy = true; S.err = ''; S.need = false; syncUI();
+  try {
+    clearTimeout(GD.t); GD.t = null;
+    await flush();
+    const files = await gdList("name contains 'yarnloop-' and trashed=false");
+    const main = files.find(f => f.name === 'yarnloop-sync.json');
+    let st = { add: 0, upd: 0, del: 0 }, gotFiles = 0;
+    if (main) {
+      let remote = null;
+      try { remote = JSON.parse(await gdDownload(main.id)); } catch (e) { if (e.auth) throw e; console.warn('remote parse', e); }
+      if (remote && remote.db) { st = mergeInto(db, remote.db); resetTrack(); }
+    }
+    await gdUpload('yarnloop-sync.json', JSON.stringify({ type: 'yarnloop-sync', v: DB_VERSION, app: BRAND.display, at: new Date().toISOString(), db: syncPayload() }), main && main.id);
+    const have = new Map(files.filter(f => /^yarnloop-pf-.+\.json$/.test(f.name)).map(f => [f.name.slice(12, -5), f.id]));
+    for (const f of db.pfiles) {
+      if (f.kind === 'link') continue;
+      const local = await pfBlobsOf(f), complete = pfKeys(f).every(k => local[k]);
+      if (complete && !have.has(f.id)) await gdUpload('yarnloop-pf-' + f.id + '.json', JSON.stringify(local));
+      else if (!complete && have.has(f.id)) { await putBlobs(JSON.parse(await gdDownload(have.get(f.id)))); gotFiles++; }
+    }
+    for (const [id, gid] of have) if (!db.pfiles.some(f => f.id === id) && db.deleted[id]) await gdDelete(gid);
+    S.last = Date.now(); S.ever = true; save();
+    if (st.add + st.upd + st.del + gotFiles) { if (state.route.name === 'pf' && !gotFiles) pvRefreshMeta(); else softRender(); }
+    st.files = gotFiles;
+    return st;
+  } catch (e) {
+    console.warn('sync', e);
+    if (e.auth) S.need = true; else S.err = String(e.message || e).slice(0, 200);
+    throw e;
+  } finally { GD.busy = false; save(); syncUI(); }
+}
+function syncSoon(ms) {
+  const S = db && db.settings.sync; if (!S || !S.on) return;
+  clearTimeout(GD.t); GD.t = setTimeout(() => { GD.t = null; syncNow(false).catch(() => {}); }, ms || 12000);
+}
+function syncUI() {
+  const S = db && db.settings.sync, b = $('#syncBtn'); if (!b) return;
+  const on = !!(S && S.on);
+  b.style.display = on ? '' : 'none';
+  if (!on) return;
+  const bad = !!(S.err || S.need);
+  b.textContent = GD.busy ? '⏳' : bad ? '☁️!' : '☁️';
+  b.classList.toggle('warnb', bad && !GD.busy);
+  b.title = GD.busy ? t('Đang đồng bộ…', 'Syncing…') : S.need ? t('Chạm để đăng nhập Google và đồng bộ', 'Tap to sign in to Google and sync') : S.err ? S.err : t('Đã đồng bộ ', 'Synced ') + (S.last ? ago(S.last) : '');
+}
+function syncBoot() {
+  const S = syncS();
+  if (!S.on) { syncUI(); return; }
+  gdLoadToken(); gdPreload();
+  if (gdValid()) setTimeout(() => syncNow(false).catch(() => {}), 900); else S.need = true;
+  syncUI();
+}
+window.addEventListener('online', () => { if (db && syncS().on) syncSoon(2000); });
+document.addEventListener('visibilitychange', () => {
+  if (!db || !syncS().on) return;
+  if (document.visibilityState === 'hidden') { if (GD.t) { clearTimeout(GD.t); GD.t = null; syncNow(false).catch(() => {}); } }
+  else if (gdValid() && !GD.busy && Date.now() - (syncS().last || 0) > 20000) syncSoon(1200);
+});
+function syncSettingsHTML() {
+  const S = syncS(), cid = gdClientId();
+  let g;
+  if (!cid) g = `<p class="small mut" style="margin:0">${t('Chưa bật: app cần Google Client ID (chủ app tạo 1 lần trên Google Cloud, miễn phí). Trong lúc chờ, dùng Cách 1.', 'Not available yet: the app needs a Google Client ID (created once by the app owner on Google Cloud, free). Meanwhile use option 1.')}</p>`;
+  else if (!S.on) g = `<button class="btn sm p" type="button" data-a="gdOn">☁️ ${t('Kết nối Google Drive', 'Connect Google Drive')}</button><p class="small mut">${t('Dữ liệu lưu vào thư mục "YarnLoop" trong Google Drive của chính bạn. Đăng nhập cùng tài khoản Google trên điện thoại và máy tính là tự đồng bộ. App chỉ thấy file do nó tạo.', 'Data is stored in a "YarnLoop" folder in your own Google Drive. Sign in with the same Google account on phone and computer to sync automatically. The app only sees files it created.')}</p>`;
+  else g = `<div class="small sub">${S.err ? '⚠️ ' + esc(S.err) : S.need ? '🔑 ' + t('Cần đăng nhập lại Google (mỗi phiên dùng được khoảng 1 giờ) — bấm "Đồng bộ ngay".', 'Google sign-in needed again (each session lasts about 1 hour) — tap "Sync now".') : '✅ ' + t('Đang bật · tự đồng bộ khi mở app và sau khi sửa', 'On · syncs when the app opens and after edits')}</div>
+      <div class="small sub">🕒 ${t('Lần cuối', 'Last sync')}: <b>${S.last ? ago(S.last) : t('chưa có', 'never')}</b></div>
+      <div class="row" style="margin-top:8px"><button class="btn p sm" type="button" data-a="gdSync">🔄 ${t('Đồng bộ ngay', 'Sync now')}</button><button class="btn sm" type="button" data-a="gdOff">${t('Ngắt kết nối', 'Disconnect')}</button></div>`;
+  return `<div class="hr"></div><h3 style="margin:0 0 4px">🔄 ${t('Đồng bộ điện thoại ↔ máy tính', 'Sync phone ↔ computer')}</h3>
+    <div class="secd"><b>📲 ${t('Cách 1 · Chuyển bằng file', 'Option 1 · Move with a file')}</b><p class="small mut" style="margin:4px 0 8px">${t('Không cần tài khoản. Gửi file sang máy kia, mở bằng "Nhập file" và chọn "Gộp".', 'No account needed. Send the file to the other device, open it with "Import file" and choose "Merge".')}</p><button class="btn sm" type="button" data-a="transfer">📲 ${t('Chuyển sang máy khác', 'Move to another device')}</button></div>
+    <div class="secd"><b>☁️ ${t('Cách 2 · Google Drive (tự động)', 'Option 2 · Google Drive (automatic)')}</b><div style="margin-top:6px">${g}</div>
+      <details style="margin-top:8px"><summary class="small">${t('Dành cho chủ app: Google Client ID', 'For the app owner: Google Client ID')}</summary><input class="inp" data-c="gCid" value="${esc(db.settings.gClientId || '')}" placeholder="${esc(GDRIVE_CLIENT_ID || 'xxxx.apps.googleusercontent.com')}" style="margin-top:6px" autocomplete="off" spellcheck="false"><p class="small mut">${t('Để trống để dùng ID có sẵn trong app.', 'Leave empty to use the built-in ID.')}</p></details></div>`;
+}
+const reopenSettings = () => { if ($('#setName')) { closeAll(); openSettings(); } };
+
+/* =====================================================================
+   FILE PATTERN — nạp PDF / ảnh / Word / txt / link, xem + vẽ + ghim + gắn row
+   ===================================================================== */
+const PF_IC = { img: '🖼', pdf: '📕', doc: '📝', link: '🔗' };
+const pfKind = k => ({ img: t('Ảnh', 'Images'), pdf: 'PDF', doc: t('Văn bản', 'Document'), link: 'Link' }[k] || k);
+const PF_DEF = () => ({ id: uid(), name: '', kind: 'img', src: '', url: '', pages: [], thumb: '', ink: {}, pins: [], marks: [], ruler: null, note: '', created: Date.now(), updated: Date.now() });
+const r4 = v => Math.round(v * 10000) / 10000;
+function normPf(f) {
+  f = Object.assign(PF_DEF(), f || {});
+  if (!['img', 'pdf', 'doc', 'link'].includes(f.kind)) f.kind = 'img';
+  f.name = String(f.name || '');
+  f.pages = (Array.isArray(f.pages) ? f.pages : []).map(g => ({ w: +(g && g.w) || 1000, h: +(g && g.h) || 1400 }));
+  if (f.kind === 'doc' && !f.pages.length) f.pages = [{ w: DOC_W, h: DOC_W * 1.4 }];
+  if (!f.ink || typeof f.ink !== 'object' || Array.isArray(f.ink)) f.ink = {};
+  Object.keys(f.ink).forEach(k => { if (!Array.isArray(f.ink[k])) delete f.ink[k]; else f.ink[k] = f.ink[k].filter(s => s && Array.isArray(s.p)).map(s => ({ t: s.t === 'hl' ? 'hl' : 'pen', c: safeHex(s.c), w: +s.w || 0.003, p: s.p.map(Number) })); });
+  f.pins = (Array.isArray(f.pins) ? f.pins : []).map(p => Object.assign({ id: uid(), pg: 0, x: 0.5, y: 0.1, t: '', k: 'note' }, p));
+  f.marks = (Array.isArray(f.marks) ? f.marks : []).map(m => Object.assign({ id: uid(), pg: 0, y: 0.1, row: 1 }, m)).map(m => (m.row = Math.max(1, parseInt(m.row) || 1), m));
+  f.ruler = f.ruler && typeof f.ruler === 'object' ? { pg: +f.ruler.pg || 0, y: +f.ruler.y || 0, h: +f.ruler.h || 0.035 } : null;
+  f.thumb = isImg(f.thumb) ? f.thumb : '';
+  f.url = safeUrl(f.url);
+  return f;
+}
+const PF = id => (db.pfiles || []).find(f => f.id === id);
+const PFC = {};
+async function pfLoad(f) {
+  if (PFC[f.id]) return PFC[f.id];
+  const o = { pages: [], html: '', txt: [] };
+  if (f.kind === 'doc') o.html = (await blobGet(`pf:${f.id}:html`)) || '';
+  else if (f.kind !== 'link') for (let i = 0; i < f.pages.length; i++) o.pages.push(await blobGet(`pf:${f.id}:p${i}`));
+  try { o.txt = JSON.parse((await blobGet(`pf:${f.id}:txt`)) || '[]'); } catch (e) { o.txt = []; }
+  o.ok = f.kind === 'link' || (f.kind === 'doc' ? !!o.html : o.pages.length > 0 && o.pages.every(Boolean));
+  if (o.ok) PFC[f.id] = o;
+  return o;
+}
+const baseName = n => String(n || '').replace(/\.[^.]+$/, '').replace(/[_]+/g, ' ').trim() || 'Pattern';
+function dataImg(src) { return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('decode')); im.src = src; }); }
+async function scaleDataUrl(src, max, q) {
+  const im = await dataImg(src);
+  let w = im.naturalWidth, h = im.naturalHeight; const sc = Math.min(1, max / Math.max(w, h));
+  w = Math.max(1, Math.round(w * sc)); h = Math.max(1, Math.round(h * sc));
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(im, 0, 0, w, h);
+  return { d: c.toDataURL('image/jpeg', q || 0.8), w, h };
+}
+const blobToDataUrl = b => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => rej(fr.error); fr.readAsDataURL(b); });
+
+async function pfMakeImages(files, prog) {
+  files = files.slice().sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+  const f = normPf({ kind: 'img', name: baseName(files[0].name) + (files.length > 1 ? ` (${files.length} ${t('trang', 'pages')})` : ''), src: files.map(x => x.name).join(', ').slice(0, 300) });
+  const data = [];
+  for (let i = 0; i < files.length; i++) {
+    prog(`🖼 ${t('Đang đọc ảnh', 'Reading image')} ${i + 1}/${files.length}…`);
+    try { const s = await scaleDataUrl(await blobToDataUrl(files[i]), 2000, 0.8); data.push(s.d); f.pages.push({ w: s.w, h: s.h }); }
+    catch (e) { console.warn(e); toast(t('Không đọc được ảnh: ', 'Could not read image: ') + files[i].name + (/heic|heif/i.test(files[i].name) ? t(' (HEIC: hãy chuyển sang JPG)', ' (HEIC: convert to JPG)') : '')); }
+  }
+  if (!data.length) return null;
+  for (let i = 0; i < data.length; i++) await blobSet(`pf:${f.id}:p${i}`, data[i]);
+  f.thumb = (await scaleDataUrl(data[0], 260, 0.7)).d;
+  PFC[f.id] = { pages: data, html: '', txt: [], ok: true };
+  return f;
+}
+let _pdfjs = null;
+async function loadPdfjs() {
+  if (_pdfjs) return _pdfjs;
+  const base = new URL('vendor/pdfjs/', location.href).href;
+  let m;
+  try { m = await import(base + 'pdf.min.mjs'); }
+  catch (e) { console.warn(e); throw new Error(navigator.onLine ? t('Không tải được bộ đọc PDF', 'Could not load the PDF reader') : t('Cần mạng ở lần đầu để tải bộ đọc PDF', 'An internet connection is needed the first time to load the PDF reader')); }
+  m.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.mjs';
+  _pdfjs = { m, base };
+  return _pdfjs;
+}
+async function pfMakePdf(file, prog) {
+  prog('📕 ' + t('Đang mở PDF…', 'Opening PDF…'));
+  const { m, base } = await loadPdfjs();
+  let doc, task;
+  const kill = () => { try { (task && task.destroy ? task : doc).destroy(); } catch (e) {} };
+  try { task = m.getDocument({ data: new Uint8Array(await file.arrayBuffer()), cMapUrl: base + 'cmaps/', cMapPacked: true, standardFontDataUrl: base + 'standard_fonts/', wasmUrl: base + 'wasm/', isEvalSupported: false, enableXfa: false }); doc = await task.promise; }
+  catch (e) { throw new Error(e && e.name === 'PasswordException' ? t('PDF có mật khẩu — hãy bỏ mật khẩu rồi nạp lại', 'This PDF is password protected — remove the password and try again') : t('Không đọc được PDF: ', 'Could not read PDF: ') + (e && e.message || e)); }
+  const n = doc.numPages;
+  if (n > 60) { const ok = await ask({ ic: '📕', title: t(`PDF có ${n} trang`, `The PDF has ${n} pages`), desc: t('File nhiều trang sẽ chiếm nhiều bộ nhớ. Vẫn nạp?', 'Many pages use a lot of storage. Import anyway?'), ok: t('Nạp', 'Import'), safe: true }); if (!ok) { kill(); return null; } }
+  const f = normPf({ kind: 'pdf', name: baseName(file.name), src: file.name });
+  const data = [], txt = [];
+  for (let i = 1; i <= n; i++) {
+    prog(`📕 ${t('Đang chuyển trang', 'Converting page')} ${i}/${n}…`);
+    const pg = await doc.getPage(i);
+    const v1 = pg.getViewport({ scale: 1 });
+    const vp = pg.getViewport({ scale: Math.min(3, 1600 / v1.width) });
+    const c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+    await pg.render({ canvasContext: x, canvas: c, viewport: vp }).promise;
+    data.push(c.toDataURL('image/jpeg', 0.82)); f.pages.push({ w: c.width, h: c.height });
+    try { const tc = await pg.getTextContent(); txt.push(tc.items.map(it => (it.str || '') + (it.hasEOL ? '\n' : ' ')).join('').replace(/[ \t]+\n/g, '\n').trim()); } catch (e) { txt.push(''); }
+    c.width = c.height = 0; pg.cleanup();
+  }
+  kill();
+  for (let i = 0; i < data.length; i++) await blobSet(`pf:${f.id}:p${i}`, data[i]);
+  if (txt.some(Boolean)) await blobSet(`pf:${f.id}:txt`, JSON.stringify(txt));
+  f.thumb = (await scaleDataUrl(data[0], 260, 0.7)).d;
+  PFC[f.id] = { pages: data, html: '', txt, ok: true };
+  return f;
+}
+
+/* ---------- .docx: giải nén bằng DecompressionStream, chuyển XML → HTML (chữ, định dạng, bảng, ảnh) ---------- */
+const DOC_W = 760;
+async function unzip(buf) {
+  const dv = new DataView(buf), u8 = new Uint8Array(buf);
+  let e = buf.byteLength - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Error(t('File Word bị lỗi', 'The Word file is damaged'));
+  const cnt = dv.getUint16(e + 10, true); let off = dv.getUint32(e + 16, true);
+  const files = {};
+  for (let i = 0; i < cnt && off + 46 <= buf.byteLength; i++) {
+    if (dv.getUint32(off, true) !== 0x02014b50) break;
+    const method = dv.getUint16(off + 10, true), csize = dv.getUint32(off + 20, true), nlen = dv.getUint16(off + 28, true), xlen = dv.getUint16(off + 30, true), clen = dv.getUint16(off + 32, true), lho = dv.getUint32(off + 42, true);
+    files[new TextDecoder().decode(u8.subarray(off + 46, off + 46 + nlen))] = { method, csize, lho };
+    off += 46 + nlen + xlen + clen;
+  }
+  const read = async name => {
+    const f = files[name]; if (!f) return null;
+    const st = f.lho + 30 + dv.getUint16(f.lho + 26, true) + dv.getUint16(f.lho + 28, true);
+    const data = u8.subarray(st, st + f.csize);
+    if (f.method === 0) return data;
+    if (f.method !== 8) throw new Error('zip method ' + f.method);
+    if (typeof DecompressionStream === 'undefined') throw new Error(t('Trình duyệt quá cũ để đọc .docx — hãy cập nhật hoặc lưu file thành PDF', 'Browser too old to read .docx — update it or save the file as PDF'));
+    const ds = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return new Uint8Array(await new Response(ds).arrayBuffer());
+  };
+  return { names: Object.keys(files), read, text: async n => { const b = await read(n); return b ? new TextDecoder().decode(b) : null; } };
+}
+const WNS = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main', RNS = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+const HLC = { yellow: '#FFF176', green: '#B9F6CA', cyan: '#B2EBF2', magenta: '#F8BBD0', blue: '#BBDEFB', red: '#FFCDD2', darkYellow: '#E6CF6A', lightGray: '#E0E0E0', darkGray: '#BDBDBD' };
+async function docxToHtml(buf, prog) {
+  const z = await unzip(buf);
+  const xml = await z.text('word/document.xml');
+  if (!xml) throw new Error(t('Không đọc được file Word (.docx)', 'Could not read the Word file (.docx)'));
+  const DP = new DOMParser(), X = s => DP.parseFromString(s, 'application/xml');
+  const kids = (el, n) => (el ? Array.from(el.childNodes).filter(c => c.nodeType === 1 && (!n || c.localName === n)) : []);
+  const kid = (el, n) => kids(el, n)[0] || null;
+  const wa = (el, a) => (el ? el.getAttributeNS(WNS, a) || el.getAttribute('w:' + a) || '' : '');
+  const rels = {};
+  const rx = await z.text('word/_rels/document.xml.rels');
+  if (rx) Array.from(X(rx).getElementsByTagName('*')).filter(n => n.localName === 'Relationship').forEach(r => { rels[r.getAttribute('Id')] = { t: r.getAttribute('Target') || '', ext: r.getAttribute('TargetMode') === 'External' }; });
+  const heads = {};
+  const sx = await z.text('word/styles.xml');
+  if (sx) Array.from(X(sx).getElementsByTagNameNS(WNS, 'style')).forEach(s => {
+    const id = wa(s, 'styleId'), nm = wa(kid(s, 'name'), 'val').toLowerCase();
+    const m = nm.match(/^heading\s*(\d)/) || id.match(/^heading(\d)/i);
+    if (m) heads[id] = Math.min(3, +m[1]); else if (nm === 'title') heads[id] = 1; else if (nm === 'subtitle') heads[id] = 2;
+  });
+  const numFmt = {};
+  const nx = await z.text('word/numbering.xml');
+  if (nx) {
+    const nd = X(nx), abs = {};
+    Array.from(nd.getElementsByTagNameNS(WNS, 'abstractNum')).forEach(a => { abs[wa(a, 'abstractNumId')] = {}; kids(a, 'lvl').forEach(l => { abs[wa(a, 'abstractNumId')][wa(l, 'ilvl')] = wa(kid(l, 'numFmt'), 'val'); }); });
+    Array.from(nd.getElementsByTagNameNS(WNS, 'num')).forEach(n => { numFmt[wa(n, 'numId')] = abs[wa(kid(n, 'abstractNumId'), 'val')] || {}; });
+  }
+  const cnt = {};
+  let nImg = 0;
+  const imgOf = async rid => {
+    const r = rels[rid]; if (!r || r.ext) return '';
+    let p = r.t.replace(/^\//, ''); if (!p.startsWith('word/')) p = 'word/' + p;
+    const parts = []; p.split('/').forEach(s => { if (s === '..') parts.pop(); else if (s && s !== '.') parts.push(s); }); p = parts.join('/');
+    const mt = p.match(/\.(png|jpe?g|gif|bmp|webp)$/i); if (!mt) return '';
+    const b = await z.read(p); if (!b) return '';
+    prog && prog(`📝 ${t('Đang đọc ảnh trong file', 'Reading embedded image')} ${++nImg}…`);
+    try { return (await scaleDataUrl(await blobToDataUrl(new Blob([b], { type: 'image/' + mt[1].toLowerCase().replace('jpg', 'jpeg') })), 1400, 0.8)).d; } catch (e) { return ''; }
+  };
+  const run = async r => {
+    const pr = kid(r, 'rPr'); let h = '';
+    for (const n of kids(r)) {
+      const ln = n.localName;
+      if (ln === 't') h += esc(n.textContent);
+      else if (ln === 'tab') h += '&emsp;';
+      else if (ln === 'br' || ln === 'cr') h += '<br>';
+      else if (ln === 'noBreakHyphen') h += '-';
+      else if (ln === 'drawing' || ln === 'pict' || ln === 'object') {
+        const bl = n.getElementsByTagNameNS('*', 'blip')[0] || n.getElementsByTagNameNS('*', 'imagedata')[0];
+        const rid = bl && (bl.getAttributeNS(RNS, 'embed') || bl.getAttribute('r:embed') || bl.getAttributeNS(RNS, 'id') || bl.getAttribute('r:id'));
+        if (rid) { const d = await imgOf(rid); if (d) h += `<img src="${d}" alt="">`; }
+      }
+    }
+    if (!h || !pr) return h;
+    const on = n => { const e = kid(pr, n); return !!e && !/^(0|false|none)$/i.test(wa(e, 'val')); };
+    const css = [];
+    const col = wa(kid(pr, 'color'), 'val'); if (/^[0-9a-f]{6}$/i.test(col) && col !== '000000') css.push('color:#' + col);
+    const hl = wa(kid(pr, 'highlight'), 'val'); if (HLC[hl]) css.push('background:' + HLC[hl]);
+    else { const fill = wa(kid(pr, 'shd'), 'fill'); if (/^[0-9a-f]{6}$/i.test(fill) && fill.toUpperCase() !== 'FFFFFF') css.push('background:#' + fill); }
+    const sz = parseInt(wa(kid(pr, 'sz'), 'val')); if (sz && sz !== 22 && sz !== 24) css.push(`font-size:${Math.max(8, Math.min(36, sz / 2))}pt`);
+    if (on('b')) h = `<b>${h}</b>`;
+    if (on('i')) h = `<i>${h}</i>`;
+    if (kid(pr, 'u') && wa(kid(pr, 'u'), 'val') !== 'none') h = `<u>${h}</u>`;
+    if (on('strike') || on('dstrike')) h = `<s>${h}</s>`;
+    const va = wa(kid(pr, 'vertAlign'), 'val'); if (va === 'superscript') h = `<sup>${h}</sup>`; else if (va === 'subscript') h = `<sub>${h}</sub>`;
+    return css.length ? `<span style="${css.join(';')}">${h}</span>` : h;
+  };
+  const inline = async el => {
+    let h = '';
+    for (const n of kids(el)) {
+      const ln = n.localName;
+      if (ln === 'r') h += await run(n);
+      else if (ln === 'hyperlink') {
+        const rid = n.getAttributeNS(RNS, 'id') || n.getAttribute('r:id'), u = rid && rels[rid] ? safeUrl(rels[rid].t) : '';
+        const inner = await inline(n); h += u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${inner}</a>` : inner;
+      } else if (['ins', 'smartTag', 'sdt', 'sdtContent', 'fldSimple', 'customXml', 'moveTo'].includes(ln)) h += await inline(n);
+    }
+    return h;
+  };
+  const para = async p => {
+    const pPr = kid(p, 'pPr');
+    const lvl = heads[wa(kid(pPr, 'pStyle'), 'val')] || 0;
+    const jc = wa(kid(pPr, 'jc'), 'val');
+    const al = jc === 'center' ? 'center' : jc === 'right' || jc === 'end' ? 'right' : jc === 'both' ? 'justify' : '';
+    const st = al ? ` style="text-align:${al}"` : '';
+    const inner = await inline(p);
+    const np = kid(pPr, 'numPr');
+    if (np && inner.trim()) {
+      const il = parseInt(wa(kid(np, 'ilvl'), 'val')) || 0, nid = wa(kid(np, 'numId'), 'val');
+      const fm = (numFmt[nid] || {})[il] || 'bullet';
+      Object.keys(cnt).forEach(k => { const [a, b] = k.split(':'); if (a === nid && +b > il) delete cnt[k]; });
+      const k = nid + ':' + il; cnt[k] = (cnt[k] || 0) + 1;
+      const mark = fm === 'bullet' || fm === 'none' ? '•' : fm === 'lowerLetter' ? String.fromCharCode(96 + ((cnt[k] - 1) % 26) + 1) + '.' : fm === 'upperLetter' ? String.fromCharCode(64 + ((cnt[k] - 1) % 26) + 1) + '.' : cnt[k] + '.';
+      return `<p class="li" style="padding-left:${22 + il * 22}px"><span class="bu">${mark}</span>${inner}</p>`;
+    }
+    if (!inner.replace(/<br>/g, '').trim()) return '<p class="em"></p>';
+    return lvl ? `<h${lvl}${st}>${inner}</h${lvl}>` : `<p${st}>${inner}</p>`;
+  };
+  const blocks = async el => {
+    let h = '';
+    for (const n of kids(el)) {
+      const ln = n.localName;
+      if (ln === 'p') h += await para(n);
+      else if (ln === 'tbl') {
+        h += '<table>';
+        for (const tr of kids(n, 'tr')) {
+          h += '<tr>';
+          for (const tc of kids(tr, 'tc')) {
+            const pr = kid(tc, 'tcPr'), span = parseInt(wa(kid(pr, 'gridSpan'), 'val')) || 1, fill = wa(kid(pr, 'shd'), 'fill');
+            h += `<td${span > 1 ? ` colspan="${span}"` : ''}${/^[0-9a-f]{6}$/i.test(fill) && fill.toUpperCase() !== 'FFFFFF' ? ` style="background:#${fill}"` : ''}>${await blocks(tc)}</td>`;
+          }
+          h += '</tr>';
+        }
+        h += '</table>';
+      } else if (ln === 'sdt' || ln === 'sdtContent' || ln === 'customXml') h += await blocks(n);
+    }
+    return h;
+  };
+  const body = Array.from(X(xml).getElementsByTagNameNS(WNS, 'body'))[0];
+  const html = await blocks(body);
+  if (!html.replace(/<p class="em"><\/p>/g, '').trim()) throw new Error(t('File Word không có nội dung đọc được', 'The Word file has no readable content'));
+  return html;
+}
+function mdInline(s) {
+  return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*?)\*/g, '$1<i>$2</i>').replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (m, a, u) => `<a href="${u}" target="_blank" rel="noopener">${a}</a>`);
+}
+function textToHtml(s, md) {
+  if (!md) return `<div class="txt">${esc(s)}</div>`;
+  return String(s).split(/\r?\n/).map(l => {
+    let m;
+    if ((m = l.match(/^(#{1,3})\s+(.*)$/))) return `<h${m[1].length}>${mdInline(m[2])}</h${m[1].length}>`;
+    if ((m = l.match(/^(\s*)[-*+]\s+(.*)$/))) return `<p class="li" style="padding-left:${22 + Math.min(4, m[1].length >> 1) * 22}px"><span class="bu">•</span>${mdInline(m[2])}</p>`;
+    if ((m = l.match(/^(\s*)(\d+)[.)]\s+(.*)$/))) return `<p class="li" style="padding-left:${22 + Math.min(4, m[1].length >> 1) * 22}px"><span class="bu">${m[2]}.</span>${mdInline(m[3])}</p>`;
+    if (!l.trim()) return '<p class="em"></p>';
+    return `<p>${mdInline(l)}</p>`;
+  }).join('');
+}
+async function readText(file) {
+  const b = new Uint8Array(await file.arrayBuffer());
+  if (b[0] === 0xFF && b[1] === 0xFE) return new TextDecoder('utf-16le').decode(b.subarray(2));
+  if (b[0] === 0xFE && b[1] === 0xFF) return new TextDecoder('utf-16be').decode(b.subarray(2));
+  return new TextDecoder('utf-8').decode(b);
+}
+async function pfMakeDoc(file, prog) {
+  const ext = (file.name.split('.').pop() || '').toLowerCase();
+  let html;
+  if (ext === 'docx') { prog('📝 ' + t('Đang đọc file Word…', 'Reading Word file…')); html = await docxToHtml(await file.arrayBuffer(), prog); }
+  else html = textToHtml(await readText(file), ext === 'md' || ext === 'markdown');
+  const f = normPf({ kind: 'doc', name: baseName(file.name), src: file.name, pages: [{ w: DOC_W, h: DOC_W * 1.4 }] });
+  await blobSet(`pf:${f.id}:html`, html);
+  PFC[f.id] = { pages: [], html, txt: [], ok: true };
+  return f;
+}
+async function pfImport(files, pid, ov) {
+  files = Array.from(files || []); if (!files.length) return;
+  const prog = m => { const el = ov && ov.querySelector('#pfProg'); if (el) el.innerHTML = m; };
+  const ext = f => (f.name.split('.').pop() || '').toLowerCase();
+  const imgs = files.filter(f => /^image\//.test(f.type) || /^(jpe?g|png|webp|gif|bmp|heic|heif)$/.test(ext(f)));
+  const rest = files.filter(f => !imgs.includes(f));
+  let made = [];
+  if (ov) ov.querySelectorAll('input,button').forEach(b => { b.disabled = true; });
+  try {
+    if (imgs.length) made.push(await pfMakeImages(imgs, prog));
+    for (const f of rest) {
+      const e = ext(f);
+      if (e === 'pdf' || f.type === 'application/pdf') made.push(await pfMakePdf(f, prog));
+      else if (['docx', 'txt', 'md', 'markdown', 'text'].includes(e) || /^text\//.test(f.type)) made.push(await pfMakeDoc(f, prog));
+      else if (e === 'doc') toast(t('File .doc kiểu cũ: hãy mở bằng Word và lưu thành .docx hoặc PDF.', 'Old .doc file: open it in Word and save as .docx or PDF.'));
+      else toast(t('Chưa hỗ trợ loại file: ', 'Unsupported file type: ') + f.name);
+    }
+  } catch (err) {
+    console.error(err); prog('');
+    if (ov) ov.querySelectorAll('input,button').forEach(b => { b.disabled = false; });
+    toast('⚠️ ' + (err.message || err)); return;
+  }
+  made = made.filter(Boolean);
+  if (ov) ov.querySelectorAll('input,button').forEach(b => { b.disabled = false; });
+  prog('');
+  if (!made.length) return;
+  const p = pid ? P(pid) : null;
+  made.forEach(f => { db.pfiles.push(f); if (p && !p.pfiles.includes(f.id)) p.pfiles.push(f.id); });
+  if (p) touch(p);
+  addLog('📂', t('Nạp file pattern: ', 'Imported pattern file: ') + made.map(f => f.name).join(', '));
+  save(); if (ov) ov._close();
+  go('pf/' + made[0].id + (p ? '.' + p.id : ''));
+  toast('📂 ' + t(`Đã nạp ${made.length} file ✓`, `${made.length} file(s) imported ✓`));
+}
+function pfNewForm(pid) {
+  const p = pid ? P(pid) : null;
+  const others = (db.pfiles || []).filter(f => !p || !p.pfiles.includes(f.id));
+  const ov = modal(`${mHead('📂 ' + t('Nạp file pattern', 'Import a pattern file'))}
+    ${p ? `<p class="small sub" style="margin-top:0">🧶 ${t('Gắn vào dự án', 'Attach to project')}: <b>${esc(p.name)}</b></p>` : ''}
+    <label class="btn p w filebtn" style="justify-content:center">📄 ${t('Chọn file: PDF, ảnh, Word, txt', 'Choose: PDF, images, Word, txt')}<input type="file" id="pfIn" multiple accept=".pdf,application/pdf,image/*,.heic,.heif,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.txt,.md,.markdown,text/plain"></label>
+    <p class="small mut">${t('Chọn nhiều ảnh cùng lúc = các trang của 1 file. PDF được chuyển thành ảnh từng trang. File chỉ lưu trên máy bạn (và Google Drive của bạn nếu bật đồng bộ), không đi kèm khi chia sẻ dự án.', 'Several images at once = pages of one file. PDFs are converted to one image per page. Files stay on your device (and your Google Drive if sync is on) and are never included when sharing a project.')}</p>
+    <div id="pfProg" class="b sub" style="min-height:20px"></div>
+    <div class="hr"></div>
+    <b class="small">🔗 ${t('Hoặc lưu link pattern', 'Or save a pattern link')}</b>
+    <div class="row" style="margin-top:6px"><input class="inp" id="pfUrl" type="url" inputmode="url" placeholder="https://…" style="flex:2;min-width:160px"><input class="inp" id="pfUrlName" placeholder="${t('Tên', 'Name')}" style="flex:1;min-width:110px"><button class="btn sm" type="button" id="pfUrlGo">${t('Lưu', 'Save')}</button></div>
+    ${p && others.length ? `<div class="hr"></div><b class="small">📚 ${t('Hoặc dùng file đã có (dùng chung nhiều dự án)', 'Or use an existing file (shared between projects)')}</b><div class="menu" style="margin-top:6px">${others.map(f => `<button type="button" data-x="${f.id}"><span class="mi">${PF_IC[f.kind]}</span><span>${esc(f.name || '…')}<small>${esc(pfKind(f.kind))}${f.kind === 'img' || f.kind === 'pdf' ? ' · ' + f.pages.length + ' ' + t('trang', 'pages') : ''}</small></span></button>`).join('')}</div>` : ''}`);
+  ov.querySelector('#pfIn').onchange = e => { const fs = Array.from(e.target.files || []); e.target.value = ''; pfImport(fs, pid, ov); };
+  ov.querySelector('#pfUrlGo').onclick = () => {
+    const u = safeUrl(ov.querySelector('#pfUrl').value);
+    if (!u) { toast(t('Link phải bắt đầu bằng https://', 'The link must start with https://')); return; }
+    let host = ''; try { host = new URL(u).hostname.replace(/^www\./, ''); } catch (e) {}
+    const f = normPf({ kind: 'link', url: u, name: ov.querySelector('#pfUrlName').value.trim() || host || 'Link' });
+    db.pfiles.push(f); if (p && !p.pfiles.includes(f.id)) { p.pfiles.push(f.id); touch(p); }
+    save(); ov._close(); go('pf/' + f.id + (p ? '.' + p.id : '')); toast(t('Đã lưu link ✓', 'Link saved ✓'));
+  };
+  ov.querySelectorAll('[data-x]').forEach(b => { b.onclick = () => { if (!p.pfiles.includes(b.dataset.x)) p.pfiles.push(b.dataset.x); touch(p); save(); ov._close(); renderView(); toast(t('Đã gắn file vào dự án ✓', 'File attached ✓')); }; });
+}
+function pfCard(f, pid) {
+  const used = db.projects.filter(p => p.pfiles.includes(f.id));
+  const href = `#/pf/${f.id}${pid ? '.' + pid : ''}`;
+  const ink = Object.values(f.ink).reduce((s, a) => s + a.length, 0);
+  return `<div class="card pcard pfc"><a href="${href}" style="text-decoration:none;color:inherit">${f.thumb ? `<img class="pimg" src="${esc(f.thumb)}" alt="" loading="lazy" style="object-fit:cover;object-position:top">` : `<div class="pimg">${PF_IC[f.kind]}</div>`}</a>
+    <div class="pbody"><a href="${href}" style="color:inherit;text-decoration:none"><b>${esc(f.name || '…')}</b></a>
+      <div class="meta"><span>${PF_IC[f.kind]} ${esc(pfKind(f.kind))}</span>${f.kind === 'img' || f.kind === 'pdf' ? `<span>${f.pages.length} ${t('trang', 'pages')}</span>` : ''}${f.pins.filter(x => x.k !== 'tick').length ? `<span>📌 ${f.pins.filter(x => x.k !== 'tick').length}</span>` : ''}${f.marks.length ? `<span>🔗 ${f.marks.length} row</span>` : ''}${ink ? `<span>✏️ ${ink}</span>` : ''}</div>
+      ${!pid && used.length ? `<div class="small mut">🧶 ${used.map(p => esc(p.name)).join(', ')}</div>` : ''}
+      <div class="row" style="margin-top:6px">${pid ? `<button class="btn sm" type="button" data-a="pfUnlink" data-f="${f.id}" data-id="${pid}">${t('Bỏ khỏi dự án', 'Detach')}</button>` : `<button class="btn sm" type="button" data-a="pfRename" data-f="${f.id}">✏️ ${t('Đổi tên', 'Rename')}</button><button class="btn sm" type="button" data-a="pfDel" data-f="${f.id}">🗑</button>`}</div>
+    </div></div>`;
+}
+VIEWS.pfiles = () => {
+  const fs = (db.pfiles || []).slice().sort((a, b) => b.updated - a.updated);
+  return { title: t('File pattern', 'Pattern files'), nav: 'pfiles', html: `<div class="stack">
+    <div class="alert soft small">📂 ${t('Nạp pattern bạn mua / tải về (PDF, ảnh, Word, txt hoặc link) để đọc ngay trong app: vẽ, tô, ghim ghi chú lên trang, thước đánh dấu dòng đang đan, và gắn vị trí với Row Counter để tự nhảy tới đúng chỗ. Một file dùng chung được cho nhiều dự án.', 'Import patterns you bought or downloaded (PDF, images, Word, txt or a link) and read them in the app: draw, highlight, pin notes on the page, use a line ruler, and link positions to the Row Counter so the viewer jumps to the right spot. One file can be shared by several projects.')}</div>
+    <div class="row between"><b>${fs.length} file</b><button class="btn sm p" type="button" data-a="pfNew">+ ${t('Nạp file', 'Import file')}</button></div>
+    ${fs.length ? `<div class="grid">${fs.map(f => pfCard(f)).join('')}</div>` : `<div class="card">${emptyBox('📂', t('Chưa có file pattern nào.', 'No pattern files yet.'), `<button class="btn p" type="button" data-a="pfNew">+ ${t('Nạp file', 'Import file')}</button>`)}</div>`}
+  </div>` };
+};
+function pfProjCard(p) {
+  const fs = p.pfiles.map(PF).filter(Boolean);
+  return `<div class="card"><div class="sec-h"><h3>📂 ${t('File pattern', 'Pattern files')}</h3><button class="btn sm p" type="button" data-a="pfNew" data-id="${p.id}">+ File</button></div>
+    ${fs.length ? `<div class="grid">${fs.map(f => pfCard(f, p.id)).join('')}</div>` : `<p class="small mut">${t('Nạp PDF / ảnh / Word của pattern để đọc khi đan, vẽ ghi chú lên trang và tự nhảy tới đúng chỗ theo Row Counter.', 'Import the pattern PDF / images / Word file to read while knitting, mark up pages and jump to the right spot with the Row Counter.')}</p>`}</div>`;
+}
+function pfQuick(p) {
+  const fs = p.pfiles.map(PF).filter(Boolean);
+  return fs.length ? `<div class="row">${fs.map(f => `<a class="btn sm" href="#/pf/${f.id}.${p.id}">${PF_IC[f.kind]} ${esc(f.name)}</a>`).join('')}</div>` : '';
+}
+
+/* ---------- Trình xem ---------- */
+let PV = null;
+const PV_COLS = { pen: ['#C62828', '#1565C0', '#2E7D32', '#212121'], hl: ['#FFE066', '#FF9EC4', '#9BE7A0', '#9CD3FF'] };
+const PV_TOOLS = () => [['hand', '✋', t('Cuộn', 'Scroll')], ['pen', '✏️', t('Bút', 'Pen')], ['hl', '🖍', t('Tô sáng', 'Highlight')], ['erase', '🧽', t('Tẩy', 'Eraser')], ['pin', '📌', t('Ghim note', 'Pin note')], ['tick', '✔️', 'Tick'], ['ruler', '📏', t('Thước dòng', 'Line ruler')], ['mark', '🔗', t('Gắn row', 'Link row')]];
+function pvHint(tool) {
+  return {
+    hand: t('Cuộn / chọn chữ. Chọn công cụ để vẽ, tô, ghim ghi chú…', 'Scroll / select text. Pick a tool to draw, highlight, pin notes…'),
+    pen: t('Kéo để vẽ lên trang.', 'Drag to draw on the page.'),
+    hl: t('Kéo để tô sáng dòng chữ.', 'Drag across text to highlight it.'),
+    erase: t('Kéo qua nét vẽ hoặc dấu ✔ để xoá.', 'Drag over strokes or ✔ marks to erase.'),
+    pin: t('Chạm vào trang để ghim một ghi chú.', 'Tap the page to pin a note.'),
+    tick: t('Chạm để đánh dấu ✔ bước đã xong (chạm lại để bỏ).', 'Tap to tick ✔ a finished step (tap again to remove).'),
+    ruler: t('Chạm vào dòng đang đan để đặt thước; ▲▼ để dời từng dòng.', 'Tap the line you are on to place the ruler; ▲▼ moves it line by line.'),
+    mark: t('Chạm vào chỗ bắt đầu một row trên trang → nhập số row. Khi đếm row, trình xem tự nhảy tới đó.', 'Tap where a row starts on the page → enter its row number. While counting, the viewer jumps there.')
+  }[tool] || '';
+}
+function pvNowLine(p) {
+  const X = Math.max(1, p.counter), rs = rowsAt(p, X);
+  if (!rs.length) return '';
+  return rs.map(r => { const fp = formulaPos(p, r, X); return `${rowLabel(r)}${fp ? ` · ${esc(fp.f.name)} ${fp.line}/${fp.k}: ${esc(fp.text)}` : ''}${r.t ? ' · ' + esc(r.t.split('\n')[0].slice(0, 120)) : ''}`; }).join(' <br>');
+}
+VIEWS.pf = id => {
+  const [fid, pid] = String(id || '').split('.');
+  const f = PF(fid), p = pid ? P(pid) : null;
+  if (!f) return { title: t('Không tìm thấy', 'Not found'), nav: 'pfiles', html: `<div class="card">${emptyBox('🔍', t('File không tồn tại hoặc đã bị xoá.', 'This file does not exist or was deleted.'), '<a class="btn" href="#/pfiles">←</a>')}</div>` };
+  if (!PV || PV.fid !== f.id) PV = { fid: f.id, tool: 'hand', col: { pen: PV_COLS.pen[0], hl: PV_COLS.hl[0] }, zoom: 1, undo: [], follow: true };
+  PV.pid = p ? p.id : '';
+  const back = p ? `#/project/${p.id}` : '#/pfiles';
+  const used = db.projects.filter(x => x.pfiles.includes(f.id));
+  if (f.kind === 'link') return { title: f.name, nav: 'pfiles', html: `<div class="stack" style="max-width:760px">
+    <div class="row between"><a class="btn sm" href="${back}">← ${p ? esc(p.name) : t('File pattern', 'Pattern files')}</a><button class="btn sm" type="button" data-a="pfRename" data-f="${f.id}">✏️ ${t('Đổi tên', 'Rename')}</button></div>
+    <div class="card"><h3>🔗 ${esc(f.name)}</h3><a class="btn p" href="${esc(f.url)}" target="_blank" rel="noopener">${t('Mở link', 'Open link')} ↗</a><div class="small mut" style="word-break:break-all;margin-top:6px">${esc(f.url)}</div>
+      ${fld(t('Ghi chú khi đan', 'Knitting notes'), `<textarea class="inp" rows="8" data-i="pfNote" data-f="${f.id}">${esc(f.note)}</textarea>`)}
+      <p class="small mut">💡 ${t('Muốn vẽ, ghim ghi chú và gắn với Row Counter: chụp màn hình các trang pattern rồi nạp dạng ảnh.', 'To draw, pin notes and link to the Row Counter: screenshot the pattern pages and import them as images.')}</p></div>
+    ${p ? counterBox(p) : ''}</div>` };
+  const pages = f.kind === 'doc'
+    ? `<div class="pvpg doc" data-pg="0"><div class="docw" id="pvDoc"><div class="mut">⏳</div></div><canvas></canvas><div class="pvov"></div></div>`
+    : f.pages.map((g, i) => `<div class="pvpg" data-pg="${i}"><img alt="" draggable="false" decoding="async"><canvas></canvas><div class="pvov"></div><span class="pvno">${i + 1}/${f.pages.length}</span></div>`).join('');
+  return { title: f.name, nav: 'pfiles', html: `<div class="pv">
+    <div class="pvbar">
+      <a class="btn sm" href="${back}" title="${t('Quay lại', 'Back')}">←</a><b class="pvname" title="${esc(f.name)}">${PF_IC[f.kind]} ${esc(f.name)}</b>
+      ${!p && used.length ? `<select class="inp pvsel" data-c="pvProj"><option value="">🔢 ${t('Mở cùng Row Counter…', 'Open with Row Counter…')}</option>${used.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select>` : ''}
+      <span class="grow"></span>
+      <button class="btn sm" type="button" data-a="pvText">📋 ${t('Lấy chữ', 'Get text')}</button>
+      <button class="btn sm" type="button" data-a="pfRename" data-f="${f.id}" aria-label="rename">✏️</button>
+    </div>
+    <div class="pvbar pvtools"><div class="chips" id="pvTools">${PV_TOOLS().map(([k, ic, l]) => `<button class="chip ${PV.tool === k ? 'on' : ''}" type="button" data-a="pvTool" data-t="${k}" title="${esc(l)}">${ic}<span class="pvl"> ${esc(l)}</span></button>`).join('')}</div>
+      <span class="pvcols" id="pvCols"></span><span class="grow"></span>
+      <button class="ib" type="button" data-a="pvUndo" title="${t('Hoàn tác', 'Undo')}">↩</button><button class="ib" type="button" data-a="pvZoom" data-d="-1" aria-label="zoom out">−</button><span class="small mut" id="pvZ">${Math.round(PV.zoom * 100)}%</span><button class="ib" type="button" data-a="pvZoom" data-d="1" aria-label="zoom in">+</button></div>
+    ${p ? `<div class="pvcnt"><span class="small b">🔢 ${esc(p.name)}</span><button class="pvcb" type="button" data-a="pvCnt" data-d="-1" aria-label="minus">−</button><b id="pvRow" class="pvrow">Row ${p.counter}</b><button class="pvcb big" type="button" data-a="pvCnt" data-d="1" aria-label="plus">+</button>
+      <label class="chk small" style="margin:0"><input type="checkbox" data-c="pvFollow" ${PV.follow ? 'checked' : ''}> ${t('Tự nhảy theo row', 'Follow the row')}</label>${f.marks.length ? '' : `<span class="small mut">· ${t('dùng 🔗 để gắn row với vị trí trên trang', 'use 🔗 to link rows to page positions')}</span>`}
+      <div class="small sub pvnow" id="pvNow">${pvNowLine(p)}</div></div>` : ''}
+    <div class="small mut" id="pvHint">${esc(pvHint(PV.tool))}</div>
+    <div class="pvscroll" id="pvScroll"><div class="pvpages" id="pvPages">${pages}</div></div>
+  </div>`, after: () => pvMount(f) };
+};
+function pvToolsUI() {
+  $$('#pvTools .chip').forEach(b => b.classList.toggle('on', b.dataset.t === PV.tool));
+  const cols = $('#pvCols'); if (cols) cols.innerHTML = PV_COLS[PV.tool] ? PV_COLS[PV.tool].map(c => `<button class="pvcol ${PV.col[PV.tool] === c ? 'on' : ''}" type="button" data-a="pvCol" data-col="${c}" style="background:${c}" aria-label="${c}"></button>`).join('') : '';
+  const h = $('#pvHint'); if (h) h.textContent = pvHint(PV.tool);
+  const w = $('#pvPages'); if (w) { w.classList.toggle('draw', ['pen', 'hl', 'erase'].includes(PV.tool)); w.classList.toggle('tap', ['pin', 'tick', 'ruler', 'mark'].includes(PV.tool)); }
+}
+function pvFit() {
+  const sc = $('#pvScroll'); if (!sc) return;
+  const top = sc.getBoundingClientRect().top + window.scrollY, mob = innerWidth <= 820;
+  sc.style.height = Math.max(280, Math.round(innerHeight - Math.min(top, innerHeight * 0.5) - (mob ? 96 : 18))) + 'px';
+}
+function pvLayout(f) {
+  const sc = $('#pvScroll'), wrap = $('#pvPages'); if (!sc || !wrap) return;
+  const W = Math.max(220, Math.round(Math.min(sc.clientWidth - 14, 1000) * PV.zoom));
+  wrap.style.width = W + 'px'; PV.W = W;
+  $$('.pvpg', wrap).forEach((pg, i) => {
+    if (f.kind === 'doc') { const d = pg.querySelector('.docw'); const s = W / DOC_W; d.style.transform = `scale(${s})`; pg.style.height = Math.max(120, Math.ceil(d.offsetHeight * s)) + 'px'; }
+    else { const g = f.pages[i] || { w: 1000, h: 1400 }; pg.style.height = Math.round(W * g.h / g.w) + 'px'; }
+  });
+  pvInkAll(f); pvOverlays(f);
+}
+const pvPageEl = i => $(`#pvPages .pvpg[data-pg="${i}"]`);
+const pvRatio = pg => (pg && pg.clientWidth ? pg.clientHeight / pg.clientWidth : 1.4);
+function pvStroke(x, s) {
+  const p = s.p; if (p.length < 2) return;
+  x.globalAlpha = s.t === 'hl' ? 0.5 : 1; x.strokeStyle = s.c; x.lineWidth = s.w;
+  x.beginPath(); x.moveTo(p[0], p[1]); if (p.length === 2) x.lineTo(p[0] + 0.0005, p[1]);
+  for (let i = 2; i < p.length; i += 2) x.lineTo(p[i], p[i + 1]);
+  x.stroke(); x.globalAlpha = 1;
+}
+function pvInk(f, pg) {
+  if (!pg) return;
+  const c = pg.querySelector('canvas'), i = +pg.dataset.pg, list = f.ink[i] || [], cur = PV.cur && PV.cur.pg === i ? PV.cur.s : null;
+  if (!list.length && !cur) { if (c.width) { c.width = 0; c.height = 0; } return; }
+  const W = pg.clientWidth, H = pg.clientHeight; if (!W || !H) return;
+  const dpr = Math.min(1.5, window.devicePixelRatio || 1), cw = Math.round(W * dpr), chh = Math.round(H * dpr);
+  if (c.width !== cw || c.height !== chh) { c.width = cw; c.height = chh; }
+  const x = c.getContext('2d');
+  x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cw, chh);
+  x.setTransform(W * dpr, 0, 0, W * dpr, 0, 0); x.lineCap = 'round'; x.lineJoin = 'round';
+  list.forEach(s => pvStroke(x, s)); if (cur) pvStroke(x, cur);
+}
+function pvInkAll(f) { $$('#pvPages .pvpg').forEach(pg => pvInk(f, pg)); }
+function pvOverlays(f) {
+  $$('#pvPages .pvpg').forEach(pg => {
+    const i = +pg.dataset.pg, ov = pg.querySelector('.pvov'), R = pvRatio(pg);
+    const top = y => (y / R * 100).toFixed(3) + '%';
+    let h = '';
+    f.marks.filter(m => m.pg === i).sort((a, b) => a.y - b.y).forEach(m => { h += `<div class="pvmark" style="top:${top(m.y)}"><button type="button" data-a="pvMark" data-m="${m.id}">R${m.row}</button></div>`; });
+    if (f.ruler && f.ruler.pg === i) { const rh = f.ruler.h || 0.035; h += `<div class="pvruler" style="top:${top(f.ruler.y - rh / 2)};height:${(rh / R * 100).toFixed(3)}%"><span><button type="button" data-a="pvRuler" data-d="-1" aria-label="up">▲</button><button type="button" data-a="pvRuler" data-d="1" aria-label="down">▼</button><button type="button" data-a="pvRuler" data-d="0" aria-label="remove">✕</button></span></div>`; }
+    f.pins.filter(p => p.pg === i).forEach(p => {
+      h += p.k === 'tick' ? `<span class="pvtick" style="left:${(p.x * 100).toFixed(3)}%;top:${top(p.y)}">✔</span>`
+        : `<button type="button" class="pvpin" data-a="pvPin" data-m="${p.id}" style="left:${(p.x * 100).toFixed(3)}%;top:${top(p.y)}">📌${p.t ? `<span>${esc(p.t.slice(0, 60))}</span>` : ''}</button>`;
+    });
+    ov.innerHTML = h;
+  });
+}
+function pvRefreshMeta() { const f = PF(PV && PV.fid); if (f && $('#pvPages')) { pvInkAll(f); pvOverlays(f); } }
+async function pvMount(f) {
+  const sc = $('#pvScroll'); if (!sc) return;
+  pvToolsUI(); pvFit(); pvLayout(f);
+  const o = await pfLoad(f);
+  if (!$('#pvScroll') || !PV || PV.fid !== f.id) return;
+  const miss = `<div class="alert amber small" style="margin:10px">⏳ ${t('Nội dung file chưa có trên máy này. Bật đồng bộ Google Drive hoặc nạp file sao lưu / file chuyển máy có kèm ảnh.', 'The file content is not on this device yet. Turn on Google Drive sync or import a backup / transfer file that includes images.')}</div>`;
+  if (f.kind === 'doc') {
+    const d = $('#pvDoc');
+    d.innerHTML = o.html ? `<div class="docx">${o.html}</div>` : miss;
+    $$('img', d).forEach(im => { if (!im.complete) im.addEventListener('load', () => pvLayout(f), { once: true }); });
+    pvLayout(f);
+  } else {
+    $$('#pvPages .pvpg').forEach((pg, i) => { const im = pg.querySelector('img'); if (o.pages[i]) im.src = o.pages[i]; else pg.classList.add('miss'); });
+    if (!o.ok) $('#pvHint').innerHTML = miss;
+  }
+  pvBind(f);
+  const p = PV.pid ? P(PV.pid) : null;
+  if (p && PV.follow && f.marks.length) pvFollow(f, p, true);
+  else { let fr = 0; try { fr = +localStorage.getItem('yl-pfpos:' + f.id) || 0; } catch (e) {} if (fr) sc.scrollTop = fr * sc.scrollHeight; }
+  let st = null;
+  sc.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => { try { localStorage.setItem('yl-pfpos:' + f.id, String(sc.scrollTop / Math.max(1, sc.scrollHeight))); } catch (e) {} }, 400); }, { passive: true });
+}
+let _pvRs = null;
+window.addEventListener('resize', () => { if (state.route.name !== 'pf') return; clearTimeout(_pvRs); _pvRs = setTimeout(() => { const f = PF(PV && PV.fid); if (f && $('#pvScroll')) { pvFit(); pvLayout(f); } }, 150); });
+function pvPush(f) { PV.undo.push(JSON.stringify({ ink: f.ink, pins: f.pins, marks: f.marks, ruler: f.ruler })); if (PV.undo.length > 40) PV.undo.shift(); }
+function pvLoc(pg, e) { const r = pg.getBoundingClientRect(), W = r.width || 1; return { pg, i: +pg.dataset.pg, x: (e.clientX - r.left) / W, y: (e.clientY - r.top) / W, R: r.height / W }; }
+function pvErase(f, Lc) {
+  const list = f.ink[Lc.i] || [], rr = 0.018; let n = 0;
+  f.ink[Lc.i] = list.filter(s => { for (let k = 0; k < s.p.length; k += 2) if (Math.hypot(s.p[k] - Lc.x, s.p[k + 1] - Lc.y) < rr + s.w / 2) { n++; return false; } return true; });
+  if (!f.ink[Lc.i].length) delete f.ink[Lc.i];
+  const before = f.pins.length; f.pins = f.pins.filter(p => !(p.k === 'tick' && p.pg === Lc.i && Math.hypot(p.x - Lc.x, p.y - Lc.y) < 0.03));
+  n += before - f.pins.length;
+  if (n) { pvInk(f, Lc.pg); if (before !== f.pins.length) pvOverlays(f); }
+  return n;
+}
+function pvBind(f) {
+  const wrap = $('#pvPages'); if (!wrap || wrap._b) return; wrap._b = true;
+  let st = null, raf = 0;
+  wrap.addEventListener('pointerdown', e => {
+    if (PV.tool === 'hand' || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    if (e.target.closest('button')) return;
+    const pg = e.target.closest('.pvpg'); if (!pg) return;
+    const Lc = pvLoc(pg, e);
+    if (PV.tool === 'pen' || PV.tool === 'hl') {
+      e.preventDefault(); pvPush(f);
+      st = { k: 'draw', i: Lc.i, pg, s: { t: PV.tool, c: PV.col[PV.tool], w: PV.tool === 'hl' ? 0.022 : 0.0032, p: [r4(Lc.x), r4(Lc.y)] } };
+      PV.cur = { pg: Lc.i, s: st.s };
+    } else if (PV.tool === 'erase') { e.preventDefault(); pvPush(f); st = { k: 'erase', n: pvErase(f, Lc) }; }
+    else { st = { k: 'tap', Lc, x: e.clientX, y: e.clientY, id: e.pointerId }; return; }
+    try { wrap.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  wrap.addEventListener('pointermove', e => {
+    if (!st) return;
+    if (st.k === 'draw') {
+      e.preventDefault();
+      const Lc = pvLoc(st.pg, e), p = st.s.p, lx = p[p.length - 2], ly = p[p.length - 1];
+      if (Math.hypot(Lc.x - lx, Lc.y - ly) < 0.0025) return;
+      p.push(r4(Math.max(0, Math.min(1, Lc.x))), r4(Math.max(0, Math.min(Lc.R, Lc.y))));
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; pvInk(f, st && st.pg); });
+    } else if (st.k === 'erase') {
+      e.preventDefault();
+      const el = document.elementFromPoint(e.clientX, e.clientY), pg = el && el.closest && el.closest('#pvPages .pvpg');
+      if (pg) st.n += pvErase(f, pvLoc(pg, e));
+    } else if (st.k === 'tap' && Math.hypot(e.clientX - st.x, e.clientY - st.y) > 10) st = null;
+  });
+  const end = e => {
+    if (!st) return;
+    const s = st; st = null;
+    if (s.k === 'draw') { PV.cur = null; if (s.s.p.length >= 2) (f.ink[s.i] = f.ink[s.i] || []).push(s.s); pvInk(f, s.pg); save(); }
+    else if (s.k === 'erase') { if (!s.n) PV.undo.pop(); else save(); }
+    else if (s.k === 'tap' && e.type === 'pointerup' && Math.hypot(e.clientX - s.x, e.clientY - s.y) <= 10) pvTap(f, s.Lc);
+  };
+  wrap.addEventListener('pointerup', end); wrap.addEventListener('pointercancel', end);
+}
+async function pvTap(f, Lc) {
+  const x = r4(Lc.x), y = r4(Lc.y);
+  if (PV.tool === 'pin') {
+    const r = await promptBox({ title: '📌 ' + t('Ghim ghi chú', 'Pin a note'), multi: true, value: '' });
+    if (!r || r.v == null || !r.v.trim()) return;
+    pvPush(f); f.pins.push({ id: uid(), pg: Lc.i, x, y, t: r.v.trim(), k: 'note' });
+  } else if (PV.tool === 'tick') {
+    pvPush(f);
+    const near = f.pins.find(p => p.k === 'tick' && p.pg === Lc.i && Math.hypot(p.x - x, p.y - y) < 0.03);
+    if (near) f.pins = f.pins.filter(p => p !== near); else f.pins.push({ id: uid(), pg: Lc.i, x, y, t: '', k: 'tick' });
+  } else if (PV.tool === 'ruler') {
+    pvPush(f); f.ruler = { pg: Lc.i, y, h: f.ruler ? f.ruler.h : 0.035 };
+  } else if (PV.tool === 'mark') {
+    const p = PV.pid ? P(PV.pid) : null;
+    const next = f.marks.length ? Math.max.apply(null, f.marks.map(m => m.row)) + 1 : 1;
+    const r = await promptBox({ title: '🔗 ' + t('Row bắt đầu ở đây', 'Row that starts here'), type: 'number', value: p ? Math.max(1, p.counter) : next, hint: t('Khi Row Counter tới số này, trình xem tự nhảy tới vị trí vừa chạm. Giữa 2 mốc cùng trang, thước tự dời theo tỉ lệ.', 'When the Row Counter reaches this number the viewer jumps here. Between two marks on the same page the ruler moves proportionally.') });
+    const row = r && parseInt(r.v); if (!(row >= 1)) return;
+    pvPush(f); f.marks = f.marks.filter(m => m.row !== row); f.marks.push({ id: uid(), pg: Lc.i, y, row });
+  } else return;
+  save(); pvOverlays(f);
+}
+/* vị trí của row hiện tại: mốc gần nhất ≤ row; giữa 2 mốc cùng trang thì nội suy */
+function pvRowPos(f, row) {
+  const ms = f.marks.slice().sort((a, b) => a.row - b.row);
+  let a = null, b = null;
+  ms.forEach(m => { if (m.row <= row) a = m; else if (!b) b = m; });
+  if (!a) return null;
+  if (b && b.pg === a.pg && b.row > a.row) return { pg: a.pg, y: a.y + (b.y - a.y) * (row - a.row) / (b.row - a.row) };
+  return { pg: a.pg, y: a.y };
+}
+function pvScrollTo(pg, y, smooth) {
+  const sc = $('#pvScroll'), el = pvPageEl(pg); if (!sc || !el) return;
+  const top = el.offsetTop + y * el.clientWidth - sc.clientHeight * 0.33;
+  try { sc.scrollTo({ top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto' }); } catch (e) { sc.scrollTop = Math.max(0, top); }
+}
+function pvFollow(f, p, instant) {
+  const pos = pvRowPos(f, Math.max(1, p.counter)); if (!pos) return;
+  f.ruler = { pg: pos.pg, y: r4(pos.y + (f.ruler ? f.ruler.h || 0.035 : 0.035) * 0.35), h: f.ruler ? f.ruler.h || 0.035 : 0.035 };
+  save(); pvOverlays(f); pvScrollTo(pos.pg, pos.y, !instant);
+}
+function pvCurPage() {
+  const sc = $('#pvScroll'); if (!sc) return 0;
+  const mid = sc.scrollTop + sc.clientHeight / 2; let best = 0;
+  $$('#pvPages .pvpg').forEach(pg => { if (pg.offsetTop <= mid) best = +pg.dataset.pg; });
+  return best;
+}
+function promptBox(o) {
+  return new Promise(res => {
+    const ov = modal(`${mHead(o.title)}<form novalidate>
+      ${o.multi ? `<textarea class="inp" name="v" rows="4">${esc(o.value || '')}</textarea>` : `<input class="inp" name="v" value="${esc(o.value == null ? '' : o.value)}" ${o.type === 'number' ? 'type="number" inputmode="numeric" min="1"' : ''} autocomplete="off">`}
+      ${o.hint ? `<p class="small mut">${esc(o.hint)}</p>` : ''}
+      <div class="acts">${o.del ? `<button class="btn danger" type="button" data-x="del">🗑 ${t('Xoá', 'Delete')}</button><span class="grow"></span>` : ''}<button class="btn" type="button" data-x="no">${t('Huỷ', 'Cancel')}</button><button class="btn p" type="submit">OK</button></div></form>`, { cls: 'sm', onClose: v => res(v || null) });
+    const F = ov.querySelector('form');
+    F.onsubmit = e => { e.preventDefault(); ov._close({ v: F.elements.v.value }); };
+    ov.querySelector('[data-x=no]').onclick = () => ov._close(null);
+    const d = ov.querySelector('[data-x=del]'); if (d) d.onclick = () => ov._close({ del: true });
+    setTimeout(() => { try { F.elements.v.focus(); if (F.elements.v.select && o.type === 'number') F.elements.v.select(); } catch (e) {} }, 60);
+  });
+}
+function pvTextForm(text, label) {
+  const ov = modal(`${mHead('📋 ' + t('Chữ trong file', 'Text from the file'))}<p class="small mut" style="margin-top:0">${esc(label)}</p>
+    <textarea class="inp" id="pvTxt" rows="10">${esc(text)}</textarea>
+    <div class="row" style="margin-top:8px"><button class="btn sm" type="button" id="pvCopy">📋 Copy</button></div>
+    <div class="hr"></div><b class="small">➡️ ${t('Gửi sang "Dán text pattern" của Mẫu áo tham chiếu để tách số theo size', 'Send to "Paste pattern text" of a reference pattern to extract per-size numbers')}</b>
+    <div class="row" style="margin-top:6px"><select class="inp" id="pvRef" style="flex:1;min-width:160px"><option value="">+ ${t('Mẫu tham chiếu mới', 'New reference pattern')}</option>${(db.refs || []).map(r => `<option value="${r.id}">${esc(r.name || '…')} · ${esc(refSizes(r).join('/'))}</option>`).join('')}</select><button class="btn sm p" type="button" id="pvSend">${t('Gửi', 'Send')} →</button></div>`, { cls: 'lg' });
+  ov.querySelector('#pvCopy').onclick = async () => { const ok = await copyText(ov.querySelector('#pvTxt').value); toast(ok ? t('Đã copy ✓', 'Copied ✓') : t('Không copy được', 'Could not copy')); };
+  ov.querySelector('#pvSend').onclick = () => {
+    let rid = ov.querySelector('#pvRef').value;
+    if (!rid) { const f = PF(PV.fid); const r = normRef({ name: f ? f.name : '', ms: msPreset('raglan') }); db.refs.push(r); save(); rid = r.id; }
+    state.refPasteFor = rid; state.refPasteTxt = ov.querySelector('#pvTxt').value; state.refDone = []; state.refAutoParse = true;
+    ov._close(); go('ref/' + rid);
+    toast(t('Kiểm tra danh sách size của mẫu để tách số đúng theo size', 'Check the pattern size list so numbers split correctly by size'));
+  };
+}
+const _refView = VIEWS.ref;
+VIEWS.ref = id => {
+  const o = _refView(id);
+  if (o && state.refAutoParse) { const af = o.after; o.after = () => { if (af) af(); state.refAutoParse = false; A.refParse(); const el = $('#refPaste'); if (el) el.scrollIntoView({ block: 'center' }); }; }
+  return o;
+};
+
+/* =====================================================================
+   THƯ VIỆN KỸ THUẬT — trong ghi chú row chỉ cần ghi tên, app tự nhận ra
+   ===================================================================== */
+const PARTS = [
+  { k: 'neck', vi: 'Cổ / nẹp cổ', en: 'Neck / neckband' }, { k: 'yoke', vi: 'Yoke / vai', en: 'Yoke / shoulders' },
+  { k: 'body', vi: 'Thân', en: 'Body' }, { k: 'sleeve', vi: 'Tay', en: 'Sleeves' }, { k: 'hem', vi: 'Gấu / bo', en: 'Hem / ribbing' },
+  { k: 'band', vi: 'Nẹp / khuy', en: 'Bands / buttonholes' }, { k: 'finish', vi: 'Hoàn thiện', en: 'Finishing' }, { k: 'gen', vi: 'Chung', en: 'General' }
+];
+/* Kỹ thuật có sẵn — id cố định để 2 máy cùng tạo không bị trùng khi đồng bộ */
+const TECH_SEED = [
+  ['tk-gsr', 'yoke', 'German short rows', 'German short rows', 'GSR, short rows, hàng rút, nâng cổ sau, double stitch, DS',
+    'Hàng rút kiểu Đức: quay đan giữa hàng, ở mũi đầu tiên sau khi quay thì kéo sợi lên tạo "mũi đôi" (DS). Khi đan qua, đan mũi đôi như 1 mũi. Dùng để nâng cổ sau, tạo dáng vai, ngực.',
+    'Turn mid-row; on the first stitch after turning pull the yarn up to make a "double stitch" (DS). Later work the DS as one stitch. Used to raise the back neck and shape shoulders or bust.'],
+  ['tk-wt', 'yoke', 'Wrap & turn', 'Wrap & turn short rows', 'w&t, wrap and turn, quấn mũi',
+    'Hàng rút quấn mũi: chuyển mũi kế tiếp sang que phải, đưa sợi ra mặt kia, trả mũi về và quay. Khi đan qua, nhặt vòng quấn đan chung với mũi để không bị lỗ.',
+    'Slip the next stitch, bring the yarn to the other side, slip it back and turn. When you reach it later, pick up the wrap and work it together with the stitch so no hole shows.'],
+  ['tk-tubco', 'hem', 'Bắt mũi ống (tubular)', 'Tubular cast-on', 'tubular cast on, italian cast-on, bắt mũi ống',
+    'Cách bắt mũi tạo mép tròn, co giãn cho bo gân 1x1 / 2x2: đan vài hàng ống (đan mũi lên, trượt mũi xuống) rồi mới vào gân. Mép đẹp như máy.',
+    'A rounded, stretchy edge for 1x1 / 2x2 ribbing: work a few tubular rows (knit the knits, slip the purls) before starting the rib. Looks machine-finished.'],
+  ['tk-ltco', 'gen', 'Bắt mũi đuôi dài', 'Long-tail cast-on', 'long tail cast on, LTCO',
+    'Bắt mũi bằng 2 sợi (đuôi + sợi cuộn) trên ngón cái và ngón trỏ. Chắc, đều, hơi co giãn — dùng được cho hầu hết pattern. Ước lượng đuôi ≈ 3–4 lần chiều rộng.',
+    'Cast on with two strands (tail + ball yarn) over thumb and index finger. Firm, even and slightly elastic — fits most patterns. Allow a tail about 3–4 × the width.'],
+  ['tk-m1', 'gen', 'Tăng mũi M1L / M1R', 'M1L / M1R increase', 'M1L, M1R, make one, tăng mũi, nhặt sợi ngang',
+    'Nhặt sợi ngang giữa 2 mũi rồi đan xoắn: M1L nghiêng trái (nhặt từ trước ra sau, đan vòng sau), M1R nghiêng phải (nhặt từ sau ra trước, đan vòng trước). Gần như không lỗ.',
+    'Lift the bar between two stitches and knit it twisted: M1L leans left (lift front to back, knit through the back loop), M1R leans right (lift back to front, knit through the front loop). Almost invisible.'],
+  ['tk-kfb', 'gen', 'Tăng mũi KFB', 'KFB increase', 'kfb, knit front and back',
+    'Đan vào vòng trước rồi vòng sau của cùng 1 mũi = thêm 1 mũi. Để lại 1 gạch ngang nhỏ ở mặt phải.',
+    'Knit into the front and then the back loop of the same stitch = one extra stitch. Leaves a small purl bump on the right side.'],
+  ['tk-dec', 'gen', 'Giảm mũi K2tog / SSK', 'K2tog / SSK decrease', 'k2tog, ssk, giảm mũi, decrease, skp',
+    'K2tog: đan chung 2 mũi, nghiêng phải. SSK: trượt từng mũi như đan, trả về que trái rồi đan chung qua vòng sau, nghiêng trái. Dùng thành cặp đối xứng.',
+    'K2tog: knit two together, leans right. SSK: slip, slip knitwise, knit them together through the back loops, leans left. Use them as a mirrored pair.'],
+  ['tk-raglan', 'yoke', 'Tăng raglan', 'Raglan increases', 'raglan, tăng raglan, top-down raglan',
+    'Đặt 4 marker ở 4 đường raglan; mỗi hàng tăng: tăng 1 mũi trước và sau mỗi marker (8 mũi/hàng) cho đến khi đủ độ sâu yoke.',
+    'Place 4 markers at the raglan lines; on each increase round add one stitch before and after every marker (8 sts per round) until the yoke is deep enough.'],
+  ['tk-pickup', 'band', 'Nhặt mũi', 'Picking up stitches', 'pick up, pick up and knit, PU, nhặt mũi nẹp',
+    'Dùng que đâm qua mép, kéo sợi mới lên thành mũi. Mép dọc thường nhặt 3 mũi mỗi 4 hàng; mép bắt / chốt mũi nhặt 1 mũi mỗi mũi.',
+    'Insert the needle through the edge and pull up a loop of new yarn. On vertical edges pick up about 3 sts for every 4 rows; on cast-on/bound-off edges 1 st per stitch.'],
+  ['tk-icord', 'band', 'Chốt mũi i-cord', 'I-cord bind-off', 'i-cord, icord, applied i-cord, viền i-cord',
+    'Bắt thêm 2–3 mũi, *đan đến mũi cuối của i-cord, SSK với mũi kế, trả 3 mũi về que trái*, lặp lại. Tạo viền ống tròn, gọn.',
+    'Cast on 2–3 extra stitches, *knit to the last i-cord stitch, SSK it with the next stitch, slip 3 back to the left needle*, repeat. Gives a neat rolled edge.'],
+  ['tk-jssbo', 'hem', 'Chốt mũi co giãn (JSSBO)', 'Stretchy bind-off (JSSBO)', "jssbo, jeny's surprisingly stretchy, stretchy bind off, chốt mũi co giãn",
+    'Trước mỗi mũi cần chốt thì quấn 1 vòng sợi (yo) quanh que rồi chốt cả yo. Mép rất co giãn — hợp cổ áo top-down, cổ tay, gấu bo gân.',
+    'Wrap a yarn-over before each stitch you bind off and pass it over together with the stitch. Very elastic — great for top-down necklines, cuffs and ribbed hems.'],
+  ['tk-kitch', 'finish', 'Ghép mũi Kitchener', 'Kitchener stitch', 'kitchener, grafting, ghép mũi, ghép vai',
+    'Ghép 2 hàng mũi sống bằng kim khâu len, tạo đường nối vô hình theo mũi đan. Hay dùng cho mũi tất, vai, nách.',
+    'Graft two rows of live stitches with a tapestry needle for an invisible, knit-looking seam. Common for sock toes, shoulders and underarms.'],
+  ['tk-mattress', 'finish', 'May ghép mattress', 'Mattress stitch', 'mattress stitch, may ghép, may sườn',
+    'May mặt phải lên trên, luồn kim dưới sợi ngang giữa mũi biên và mũi kế ở từng bên, kéo khít lại thì đường may biến mất.',
+    'Seam with the right side facing: pass the needle under the bar between the edge stitch and the next one on each side, then pull snug and the seam disappears.'],
+  ['tk-3nbo', 'finish', 'Chốt mũi 3 que', 'Three-needle bind-off', '3-needle bind off, 3nbo, chốt 3 que',
+    'Đặt 2 que mặt phải úp vào nhau, que thứ 3 đan chung từng cặp mũi rồi chốt. Nối vai nhanh, chắc.',
+    'Hold the two needles right sides together, knit each pair together with a third needle and bind off. A quick, sturdy shoulder join.'],
+  ['tk-block', 'finish', 'Blocking (định hình)', 'Blocking', 'blocking, wet blocking, steam blocking, giặt định hình, hấp',
+    'Ngâm hoặc hấp nhẹ rồi trải phẳng, ghim theo số đo cho khô. Mũi đều hơn, ren mở ra; đo gauge cũng nên đo sau blocking.',
+    'Soak or steam lightly, lay flat and pin to the measurements until dry. Evens out stitches and opens lace; measure gauge after blocking too.'],
+  ['tk-bh', 'band', 'Khuy áo 1 hàng / YO', 'Buttonholes (one-row / YO)', 'buttonhole, khuy, yo buttonhole, one-row buttonhole',
+    'Khuy nhỏ: k2tog, yo. Khuy 1 hàng: chốt vài mũi rồi bắt lại bằng cable cast-on trong cùng hàng — gọn và chắc.',
+    'Small hole: k2tog, yo. One-row buttonhole: bind off a few stitches and cast them back on with the cable cast-on in the same row — tidy and strong.'],
+  ['tk-tbl', 'hem', 'Bo gân xoắn', 'Twisted rib', 'twisted rib, k1tbl, ktbl, gân xoắn',
+    'Đan các mũi lên qua vòng sau (k1 tbl) trong bo gân — gân nổi rõ, đứng dáng, ít bai.',
+    'Knit the knit stitches through the back loop (k1 tbl) in the rib — crisp, defined ribs that hold their shape.'],
+  ['tk-ml', 'gen', 'Magic loop', 'Magic loop', 'magic loop, đan vòng nhỏ, que vòng dài',
+    'Đan vòng chu vi nhỏ (tay, cổ tay, tất) bằng 1 que vòng dài: chia mũi làm 2 nửa, kéo dây ra ở 2 chỗ chia.',
+    'Knit small circumferences (sleeves, cuffs, socks) on one long circular needle: split the stitches in two halves and pull the cable out at both splits.']
+];
+const TK_DEF = () => ({ id: uid(), name: '', en: '', aka: '', part: 'gen', note: '', noteEn: '', links: '', imgs: [], builtin: false, updated: Date.now() });
+function normTech(x) {
+  x = Object.assign(TK_DEF(), x || {});
+  ['name', 'en', 'aka', 'note', 'noteEn', 'links'].forEach(k => { x[k] = String(x[k] == null ? '' : x[k]); });
+  x.imgs = (Array.isArray(x.imgs) ? x.imgs : []).filter(isImg).slice(0, 4);
+  if (!findK(PARTS, x.part)) x.part = 'gen';
+  x.builtin = !!x.builtin;
+  return x;
+}
+function seedTechs() {
+  if (!db || db.settings.techSeeded) return;
+  if (!Array.isArray(db.techs)) db.techs = [];
+  TECH_SEED.forEach(s => {
+    if (db.techs.some(x => x.id === s[0]) || (db.deleted && db.deleted[s[0]])) return;
+    db.techs.push(normTech({ id: s[0], part: s[1], name: s[2], en: s[3], aka: s[4], note: s[5], noteEn: s[6], builtin: true, updated: 1 }));
+  });
+  db.settings.techSeeded = true;
+}
+const TK = id => (db.techs || []).find(x => x.id === id);
+const tName = x => (L === 'en' && x.en ? x.en : x.name || x.en || '…');
+const tNote = x => (L === 'en' && x.noteEn ? x.noteEn : x.note);
+const noteField = x => (L === 'en' && x.builtin ? 'noteEn' : 'note');
+function techLinks(x) {
+  return String(x.links || '').split('\n').map(s => s.trim()).filter(Boolean).map(s => { const m = s.match(/https?:\/\/\S+/); if (!m) return null; const u = safeUrl(m[0]); return u ? { u, t: s.replace(m[0], '').replace(/^[\s\-–:|]+|[\s\-–:|]+$/g, '') || u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 48) } : null; }).filter(Boolean);
+}
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+let _tkIdx = null, _tkKey = '';
+function techIndex() {
+  const key = (db.techs || []).map(x => x.id + ':' + x.updated + ':' + x.name.length + x.en.length + x.aka.length).join();
+  if (key === _tkKey && _tkIdx) return _tkIdx;
+  _tkKey = key;
+  _tkIdx = (db.techs || []).map(x => {
+    const terms = [x.name, x.en].concat(String(x.aka || '').split(',')).map(s => stripVN(String(s).trim().toLowerCase())).filter(s => s.length >= 3);
+    return terms.length ? { x, re: new RegExp('(^|[^a-z0-9])(' + Array.from(new Set(terms)).sort((a, b) => b.length - a.length).map(reEsc).join('|') + ')(?=$|[^a-z0-9])') } : null;
+  }).filter(Boolean);
+  return _tkIdx;
+}
+function techsIn(text) { const s = stripVN(String(text || '').toLowerCase()); if (!s.trim()) return []; return techIndex().filter(o => o.re.test(s)).map(o => o.x); }
+const techChips = list => (list.length ? `<div class="tkchips">${list.map(x => `<button class="tag tk" type="button" data-a="techShow" data-id="${x.id}">🧰 ${esc(tName(x))}</button>`).join('')}</div>` : '');
+function techModal(x) {
+  if (!x) return;
+  const lk = techLinks(x), note = tNote(x);
+  modal(`${mHead('🧰 ' + esc(tName(x)))}
+    <div class="row">${L === 'vi' && x.en && x.en !== x.name ? `<span class="tag">${esc(x.en)}</span>` : ''}<span class="tag">${esc(lbl(PARTS, x.part))}</span></div>
+    ${note ? `<div class="rn-t" style="margin-top:10px">${nl2br(note)}</div>` : `<p class="mut small">${t('Chưa có giải thích.', 'No explanation yet.')}</p>`}
+    ${x.imgs.length ? `<div class="imgs" style="margin-top:10px">${x.imgs.map(s => `<div class="im"><img src="${esc(s)}" alt="" data-a="zoom"></div>`).join('')}</div>` : ''}
+    ${lk.length ? `<ul class="small" style="padding-left:18px">${lk.map(l => `<li><a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)} ↗</a></li>`).join('')}</ul>` : ''}
+    ${x.aka ? `<p class="small mut">🔎 ${esc(x.aka)}</p>` : ''}
+    <div class="acts"><a class="btn" href="#/tech/${x.id}">✏️ ${t('Sửa / thêm ảnh, link', 'Edit / add images, links')}</a><button class="btn p" type="button" data-a="close">OK</button></div>`);
+}
+function techCard(x) {
+  const n = tNote(x);
+  return `<a class="card tkcard" href="#/tech/${x.id}">${x.imgs[0] ? `<img src="${esc(x.imgs[0])}" alt="" loading="lazy">` : ''}<div><b>🧰 ${esc(tName(x))}</b>${L === 'vi' && x.en && x.en !== x.name ? `<div class="small mut">${esc(x.en)}</div>` : ''}
+    ${n ? `<div class="small sub tkn">${esc(n.slice(0, 150))}${n.length > 150 ? '…' : ''}</div>` : ''}${techLinks(x).length ? `<div class="small mut">🔗 ${techLinks(x).length} link</div>` : ''}</div></a>`;
+}
+function techResults() {
+  const q = stripVN((state.tkQ || '').trim().toLowerCase()), part = state.tkPart || '';
+  const has = s => stripVN(String(s || '').toLowerCase()).includes(q);
+  const xs = (db.techs || []).filter(x => (!part || x.part === part) && (!q || has(x.name) || has(x.en) || has(x.aka) || has(x.note) || has(x.noteEn)));
+  if (!xs.length) return `<div class="card">${emptyBox('🧰', t('Không có kỹ thuật nào khớp.', 'No matching techniques.'), `<button class="btn p" type="button" data-a="tkNew">+ ${t('Kỹ thuật', 'Technique')}</button>`)}</div>`;
+  return PARTS.map(pt => ({ pt, a: xs.filter(x => x.part === pt.k).sort((u, v) => tName(u).localeCompare(tName(v))) })).filter(g => g.a.length)
+    .map(g => `<h3 class="tkgrp">${esc(lb(g.pt))} <span class="mut small">· ${g.a.length}</span></h3><div class="grid">${g.a.map(techCard).join('')}</div>`).join('');
+}
+VIEWS.techs = () => ({ title: t('Kỹ thuật', 'Techniques'), nav: 'techs', html: `<div class="stack">
+  <div class="alert soft small">🧰 ${t('Thư viện kỹ thuật dùng chung cho mọi dự án và pattern. Trong ghi chú row chỉ cần ghi tên (VD "German short rows", "M1L", "JSSBO") — app tự nhận ra và hiện nút 🧰 để xem giải thích, ảnh, link. Thêm từ khoá để tìm nhanh.', 'A technique library shared by all projects and patterns. In a row note just write the name (e.g. "German short rows", "M1L", "JSSBO") — the app recognises it and shows a 🧰 button with the explanation, images and links. Add keywords for quick search.')}</div>
+  <div class="row"><input class="inp" type="search" data-i="tkQ" value="${esc(state.tkQ || '')}" placeholder="🔍 ${t('Tìm: short rows, tăng mũi, nẹp…', 'Search: short rows, increase, band…')}" style="flex:1;min-width:180px"><button class="btn sm p" type="button" data-a="tkNew">+ ${t('Kỹ thuật', 'Technique')}</button></div>
+  <div class="chips">${[{ k: '', vi: 'Tất cả', en: 'All' }].concat(PARTS).map(x => `<button class="chip ${(state.tkPart || '') === x.k ? 'on' : ''}" type="button" data-a="tkPart" data-k="${x.k}">${esc(lb(x))}</button>`).join('')}</div>
+  <div id="tkRes" class="stack">${techResults()}</div></div>` });
+function techUsedIn(x) {
+  return db.projects.filter(p => p.rows.some(r => techsIn(r.t).includes(x)) || (p.pat && (Array.isArray(p.pat.techs) && p.pat.techs.includes(x.id) || techsIn(patText(p)).includes(x))));
+}
+VIEWS.tech = id => {
+  const x = TK(id);
+  if (!x) return { title: t('Không tìm thấy', 'Not found'), nav: 'techs', html: `<div class="card">${emptyBox('🔍', t('Kỹ thuật không tồn tại.', 'Technique not found.'), '<a class="btn" href="#/techs">←</a>')}</div>` };
+  const fi = (f, ph) => `<input class="inp" data-c="tkF" data-f="${f}" data-id="${x.id}" value="${esc(x[f])}" placeholder="${esc(ph || '')}">`;
+  const nf = noteField(x), used = techUsedIn(x);
+  return { title: tName(x), nav: 'techs', html: `<div class="stack">
+    <div class="row between"><a class="btn sm" href="#/techs">← ${t('Kỹ thuật', 'Techniques')}</a><button class="btn sm" type="button" data-a="tkDel" data-id="${x.id}">🗑 ${t('Xoá', 'Delete')}</button></div>
+    <div class="g2">
+      <div class="card"><h3>🧰 ${t('Kỹ thuật', 'Technique')}</h3>
+        <div class="f2">${fld(t('Tên (tiếng Việt)', 'Name (Vietnamese)'), fi('name', 'Hàng rút kiểu Đức'))}${fld(t('Tên tiếng Anh', 'English name'), fi('en', 'German short rows'))}</div>
+        ${fld(t('Phần áo', 'Garment part'), `<select class="inp" data-c="tkF" data-f="part" data-id="${x.id}">${PARTS.map(o => `<option value="${o.k}" ${o.k === x.part ? 'selected' : ''}>${esc(lb(o))}</option>`).join('')}</select>`)}
+        ${fld(t('Từ khoá / tên khác (cách nhau dấu phẩy)', 'Keywords / other names (comma separated)'), fi('aka', 'GSR, short rows, nâng cổ sau'))}
+        ${fld(t('Giải thích', 'Explanation') + (x.builtin ? ` <span class="mut small">(${L === 'en' ? 'English' : 'Tiếng Việt'})</span>` : ''), `<textarea class="inp" rows="6" data-c="tkF" data-f="${nf}" data-id="${x.id}">${esc(x[nf])}</textarea>`)}
+        ${fld(t('Link hướng dẫn — mỗi dòng 1 link (có thể ghi tên sau link)', 'Tutorial links — one per line (a title after the link is optional)'), `<textarea class="inp" rows="3" data-c="tkF" data-f="links" data-id="${x.id}" placeholder="https://youtube.com/… Video GSR">${esc(x.links)}</textarea>`)}
+        <p class="small mut">💡 ${t('Trong ghi chú row ghi tên hoặc từ khoá bất kỳ ở trên → app tự hiện nút', 'Write the name or any keyword above in a row note → the app shows the button')} <span class="tag tk">🧰 ${esc(tName(x))}</span></p>
+      </div>
+      <div class="stack">
+        <div class="card"><div class="sec-h"><h3>🖼 ${t('Ảnh minh hoạ', 'Images')}</h3>${x.imgs.length < 4 ? fileBtn('+ ' + t('Ảnh', 'Image'), `multiple data-c="tkImg" data-id="${x.id}"`) : ''}</div>
+          ${x.imgs.length ? `<div class="imgs">${x.imgs.map((s, i) => `<div class="im"><img src="${esc(s)}" alt="" data-a="zoom"><button type="button" data-a="tkImgDel" data-i="${i}" data-id="${x.id}" aria-label="delete">✕</button></div>`).join('')}</div>` : `<p class="small mut">${t('Tối đa 4 ảnh (chụp từng bước, sơ đồ…).', 'Up to 4 images (step photos, diagrams…).')}</p>`}</div>
+        <div class="card"><h3>🧶 ${t('Dùng ở', 'Used in')}</h3>${used.length ? used.map(p => `<a class="tag" href="#/project/${p.id}" style="text-decoration:none;margin:0 4px 4px 0">${esc(p.name)}</a>`).join('') : `<p class="small mut">—</p>`}</div>
+        ${techLinks(x).length ? `<div class="card"><h3>🔗 Link</h3><ul class="small" style="padding-left:18px;margin:0">${techLinks(x).map(l => `<li><a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)} ↗</a></li>`).join('')}</ul></div>` : ''}
+      </div>
+    </div></div>` };
+};
+/* ---------- Pattern Studio: kỹ thuật dùng trong mẫu (tự nhận + thêm tay), xuất kèm giải thích ---------- */
+function patTechs(p) {
+  const a = p.pat, off = Array.isArray(a.techOff) ? a.techOff : [];
+  const auto = techsIn([patText(p)].concat(p.rows.map(r => r.t)).join('\n'));
+  const out = [];
+  (Array.isArray(a.techs) ? a.techs : []).map(TK).filter(Boolean).concat(auto).forEach(x => { if (!out.includes(x) && !off.includes(x.id)) out.push(x); });
+  return { list: out, auto };
+}
+function studioTechCard(p) {
+  const a = p.pat, { list } = patTechs(p), chosen = new Set(a.techs || []);
+  const offs = (a.techOff || []).map(TK).filter(Boolean);
+  const avail = (db.techs || []).filter(x => !list.includes(x)).sort((u, v) => tName(u).localeCompare(tName(v)));
+  const groups = PARTS.map(pt => ({ pt, xs: list.filter(x => x.part === pt.k) })).filter(g => g.xs.length);
+  return `<div class="card"><h3>🧰 ${t('Kỹ thuật dùng trong mẫu', 'Techniques used')}</h3>
+    <p class="small mut">${t('Tự nhận ra (✨) tên kỹ thuật trong ghi chú row và các phần hướng dẫn; thêm tay nếu cần. File xuất sẽ có mục giải thích, chia theo phần áo.', 'Technique names in row notes and instructions are detected (✨); add others by hand. Exports get an explanation section grouped by garment part.')}</p>
+    ${groups.length ? groups.map(g => `<div class="small sub" style="margin:8px 0 4px"><b>${esc(lb(g.pt))}</b></div><div class="chips">${g.xs.map(x => `<span class="chip on">${chosen.has(x.id) ? '' : '✨ '}${esc(tName(x))} <button type="button" class="linkbtn" data-a="patTechRm" data-k="${x.id}" aria-label="remove" style="color:#fff;text-decoration:none">✕</button></span>`).join('')}</div>`).join('') : `<p class="mut small">—</p>`}
+    ${offs.length ? `<div class="small mut" style="margin-top:8px">${t('Đã ẩn', 'Hidden')}: ${offs.map(x => `<button class="chip off" type="button" data-a="patTechUnhide" data-k="${x.id}">${esc(tName(x))}</button>`).join(' ')}</div>` : ''}
+    <div class="row" style="margin-top:8px"><select class="inp" data-c="patTechAdd" style="flex:1;min-width:160px"><option value="">+ ${t('Thêm kỹ thuật…', 'Add a technique…')}</option>${avail.map(x => `<option value="${x.id}">${esc(tName(x))} · ${esc(lbl(PARTS, x.part))}</option>`).join('')}</select><a class="btn sm" href="#/techs">${t('Thư viện', 'Library')}</a></div>
+    <label class="chk"><input type="checkbox" data-c="patChk" data-f="inclTechs" ${a.inclTechs !== false ? 'checked' : ''}> ${t('Đưa mục "Kỹ thuật" vào file xuất', 'Include a "Techniques" section in exports')}</label></div>`;
+}
+function techExportList(p) { return p.pat.inclTechs === false ? [] : patTechs(p).list; }
+function techSection(p, lang) {
+  const list = techExportList(p); if (!list.length) return '';
+  const tp = tpf(lang);
+  const nm = x => (lang === 'en' ? x.en || x.name : x.name || x.en);
+  const nt = x => (lang === 'en' && x.noteEn ? x.noteEn : x.note);
+  return `<h2>${tp('Kỹ thuật', 'Techniques')}</h2>` + PARTS.map(pt => ({ pt, xs: list.filter(x => x.part === pt.k) })).filter(g => g.xs.length).map(g => `<h3>${esc(lang === 'vi' ? g.pt.vi : g.pt.en)}</h3>${g.xs.map(x => `<p><b>${esc(nm(x))}</b>${lang === 'vi' && x.en && x.en !== x.name ? ` <i>(${esc(x.en)})</i>` : ''}${nt(x) ? ' — ' + nl2br(nt(x)) : ''}${techLinks(x).map(l => ` · <a href="${esc(l.u)}">${esc(l.t)}</a>`).join('')}</p>`).join('')}`).join('');
+}
+function techTXT(p, lang, H) {
+  const list = techExportList(p); if (!list.length) return '';
+  const tp = tpf(lang);
+  return H(tp('Kỹ thuật', 'Techniques')) + list.map(x => { const nm = lang === 'en' ? x.en || x.name : x.name || x.en, nt = lang === 'en' && x.noteEn ? x.noteEn : x.note; return `- ${nm}${nt ? ': ' + nt.replace(/\n/g, ' ') : ''}${techLinks(x).map(l => ' ' + l.u).join('')}`; }).join('\n');
+}
+function rowTechSelect() {
+  if (!(db.techs || []).length) return '';
+  return `<select class="inp" id="rTk" style="margin:-4px 0 10px"><option value="">🧰 ${t('Chèn tên kỹ thuật vào ghi chú…', 'Insert a technique name into the note…')}</option>${db.techs.slice().sort((u, v) => tName(u).localeCompare(tName(v))).map(x => `<option value="${x.id}">${esc(tName(x))}</option>`).join('')}</select>`;
+}
+
+/* ---------- Ví dụ file pattern (văn bản tự viết) cho dữ liệu mẫu ---------- */
+function exampleDocHtml() {
+  const vi = L === 'vi';
+  return textToHtml(vi
+    ? '# Khăn gân sóng (file ví dụ)\n\nFile ví dụ để thử trình xem: vẽ, tô sáng, ghim ghi chú, thước dòng và gắn row.\n\n## Nguyên liệu\n- 200 g len DK\n- Que 4 mm\n\n## Cách đan\n1. Bắt 40 mũi bằng **Long-tail cast-on**.\n2. Hàng 1–6: bo gân K2, P2.\n3. Hàng 7–10: đan lặp *công thức A* (4 hàng).\n4. Lặp hàng 7–10 cho đến khi dài 150 cm.\n5. Hàng cuối: chốt mũi bằng **JSSBO** cho mép co giãn.\n\n## Hoàn thiện\n- Giấu đầu sợi, **blocking** nhẹ.'
+    : '# Wavy rib scarf (example file)\n\nAn example file to try the viewer: draw, highlight, pin notes, use the line ruler and link rows.\n\n## Materials\n- 200 g DK yarn\n- 4 mm needles\n\n## Instructions\n1. Cast on 40 sts with the **Long-tail cast-on**.\n2. Rows 1–6: K2, P2 rib.\n3. Rows 7–10: work *stitch pattern A* (4 rows).\n4. Repeat rows 7–10 until 150 cm long.\n5. Last row: bind off with **JSSBO** for a stretchy edge.\n\n## Finishing\n- Weave in ends, **blocking** lightly.', true);
+}
+async function addExamplePf(p) {
+  if ((db.pfiles || []).some(f => f.example)) return;
+  const html = exampleDocHtml();
+  const f = normPf({ kind: 'doc', example: true, name: L === 'vi' ? 'Khăn gân sóng (file ví dụ)' : 'Wavy rib scarf (example file)', src: 'YarnLoop', pages: [{ w: DOC_W, h: DOC_W * 1.4 }], marks: [{ id: uid(), pg: 0, y: 0.62, row: 1 }, { id: uid(), pg: 0, y: 0.66, row: 7 }] });
+  try { await blobSet(`pf:${f.id}:html`, html); } catch (e) { console.warn(e); return; }
+  PFC[f.id] = { pages: [], html, txt: [], ok: true };
+  db.pfiles.push(f);
+  if (p && !p.pfiles.includes(f.id)) p.pfiles.push(f.id);
+}
+
+/* =====================================================================
+   ACTIONS v1.2
+   ===================================================================== */
+Object.assign(A, {
+  settings: () => { openSettings(); gdPreload(); },
+  transfer: () => { closeAll(); backupForm('transfer'); },
+  gdOn: async () => {
+    const S = syncS();
+    try { S.on = true; S.err = ''; save(); await gdAuth(true); const st = await syncNow(true); toast('☁️ ' + t('Đã kết nối Google Drive ✓ ', 'Google Drive connected ✓ ') + (st ? mergeMsg(st) : '')); }
+    catch (e) { if (!S.last) S.on = false; save(); toast('⚠️ ' + (e.message || e)); }
+    syncUI(); reopenSettings();
+  },
+  gdOff: async () => {
+    const ok = await ask({ ic: '☁️', title: t('Ngắt đồng bộ Google Drive?', 'Disconnect Google Drive sync?'), desc: t('Dữ liệu trên máy này và trên Google Drive vẫn giữ nguyên. Có thể kết nối lại bất cứ lúc nào.', 'Data on this device and on Google Drive stays as it is. You can reconnect any time.'), ok: t('Ngắt kết nối', 'Disconnect'), safe: true });
+    if (!ok) return;
+    const S = syncS(); S.on = false; S.need = false; S.err = '';
+    try { if (GD.token && gisReady()) google.accounts.oauth2.revoke(GD.token, () => {}); } catch (e) {}
+    GD.token = ''; GD.exp = 0; GD.folder = ''; gdSaveToken(); clearTimeout(GD.t);
+    save(); syncUI(); reopenSettings(); toast(t('Đã ngắt đồng bộ', 'Sync disconnected'));
+  },
+  gdSync: async () => {
+    try { const st = await syncNow(true); if (st) toast('☁️ ' + t('Đã đồng bộ ✓ ', 'Synced ✓ ') + mergeMsg(st)); }
+    catch (e) { toast('⚠️ ' + (e.auth ? t('Cần đăng nhập Google lại', 'Please sign in to Google again') : e.message || e)); }
+    reopenSettings();
+  },
+  syncTap: () => A.gdSync(),
+  pfNew: el => { closeAll(); pfNewForm((el && el.dataset.id) || ''); },
+  pfUnlink: el => { const p = curP(el); p.pfiles = p.pfiles.filter(x => x !== el.dataset.f); touch(p); save(); renderView(); toast(t('Đã bỏ file khỏi dự án (file vẫn còn trong thư viện)', 'Detached (the file stays in the library)')); },
+  pfRename: async el => {
+    const f = PF(el.dataset.f); if (!f) return;
+    const r = await promptBox({ title: '✏️ ' + t('Đổi tên file', 'Rename file'), value: f.name });
+    if (r && r.v && r.v.trim()) { f.name = r.v.trim().slice(0, 120); save(); renderView(); }
+  },
+  pfDel: async el => {
+    const f = PF(el.dataset.f); if (!f) return;
+    const used = db.projects.filter(p => p.pfiles.includes(f.id));
+    const ink = Object.values(f.ink).reduce((s, a) => s + a.length, 0);
+    const ok = await ask({ title: t(`Xoá file "${f.name}"?`, `Delete file "${f.name}"?`), desc: t(`Mất ${f.kind === 'img' || f.kind === 'pdf' ? f.pages.length + ' trang, ' : ''}${f.pins.length} ghim / dấu, ${ink} nét vẽ, ${f.marks.length} mốc row.`, `Removes ${f.kind === 'img' || f.kind === 'pdf' ? f.pages.length + ' pages, ' : ''}${f.pins.length} pins / ticks, ${ink} strokes, ${f.marks.length} row marks.`) + (used.length ? ' ' + t(`${used.length} dự án sẽ bỏ liên kết.`, `${used.length} projects will be detached.`) : '') });
+    if (!ok) return;
+    doWithUndo(t('Đã xoá file pattern', 'Pattern file deleted'), () => { used.forEach(p => { p.pfiles = p.pfiles.filter(x => x !== f.id); touch(p); }); db.pfiles = db.pfiles.filter(x => x !== f); delete PFC[f.id]; if (state.route.name === 'pf') location.hash = '#/pfiles'; });
+  },
+  pvTool: el => { PV.tool = el.dataset.t; pvToolsUI(); },
+  pvCol: el => { PV.col[PV.tool] = el.dataset.col; pvToolsUI(); },
+  pvUndo: () => {
+    const f = PF(PV.fid), s = PV.undo.pop();
+    if (!f || !s) { toast(t('Không còn bước để hoàn tác', 'Nothing to undo')); return; }
+    const o = JSON.parse(s); f.ink = o.ink; f.pins = o.pins; f.marks = o.marks; f.ruler = o.ruler; save(); pvInkAll(f); pvOverlays(f);
+  },
+  pvZoom: el => {
+    const f = PF(PV.fid), sc = $('#pvScroll'); if (!f || !sc) return;
+    const fr = sc.scrollTop / Math.max(1, sc.scrollHeight);
+    PV.zoom = Math.max(0.5, Math.min(3, Math.round(PV.zoom * (+el.dataset.d > 0 ? 1.25 : 0.8) * 100) / 100));
+    pvLayout(f); sc.scrollTop = fr * sc.scrollHeight;
+    const z = $('#pvZ'); if (z) z.textContent = Math.round(PV.zoom * 100) + '%';
+  },
+  pvCnt: el => {
+    const p = P(PV.pid), f = PF(PV.fid); if (!p) return;
+    const nv = Math.max(0, p.counter + (+el.dataset.d)); if (nv === p.counter) return;
+    (state.cUndo[p.id] = state.cUndo[p.id] || []).push(p.counter); if (state.cUndo[p.id].length > 50) state.cUndo[p.id].shift();
+    p.counter = nv; touch(p); addLog('🧶', t('Đếm row: ', 'Counted row: ') + p.name + ' → ' + nv, { k: 'count', pid: p.id });
+    try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
+    save();
+    const r = $('#pvRow'); if (r) r.textContent = 'Row ' + nv;
+    const nw = $('#pvNow'); if (nw) nw.innerHTML = pvNowLine(p);
+    if (PV.follow && f) pvFollow(f, p);
+  },
+  pvRuler: el => {
+    const f = PF(PV.fid); if (!f || !f.ruler) return;
+    const d = +el.dataset.d;
+    pvPush(f);
+    if (!d) { f.ruler = null; save(); pvOverlays(f); return; }
+    const h = f.ruler.h || 0.035, pg = pvPageEl(f.ruler.pg), R = pvRatio(pg);
+    let y = f.ruler.y + d * h * 0.9, i = f.ruler.pg;
+    if (y > R - h / 2 && pvPageEl(i + 1)) { i++; y = h; } else if (y < h / 2 && i > 0 && pvPageEl(i - 1)) { i--; y = pvRatio(pvPageEl(i)) - h; }
+    f.ruler = { pg: i, y: r4(Math.max(h / 2, Math.min(pvRatio(pvPageEl(i)) - h / 2, y))), h };
+    save(); pvOverlays(f);
+    const sc = $('#pvScroll'), pe = pvPageEl(i);
+    if (sc && pe) { const top = pe.offsetTop + f.ruler.y * pe.clientWidth; if (top < sc.scrollTop + 40 || top > sc.scrollTop + sc.clientHeight - 60) pvScrollTo(i, f.ruler.y, true); }
+  },
+  pvPin: async el => {
+    const f = PF(PV.fid), pin = f && f.pins.find(p => p.id === el.dataset.m); if (!pin) return;
+    const r = await promptBox({ title: '📌 ' + t('Ghi chú', 'Note'), multi: true, value: pin.t, del: true });
+    if (!r) return;
+    pvPush(f);
+    if (r.del) f.pins = f.pins.filter(p => p !== pin); else pin.t = String(r.v || '').trim();
+    save(); pvOverlays(f);
+  },
+  pvMark: async el => {
+    const f = PF(PV.fid), m = f && f.marks.find(x => x.id === el.dataset.m); if (!m) return;
+    const r = await promptBox({ title: '🔗 ' + t('Row bắt đầu ở đây', 'Row that starts here'), type: 'number', value: m.row, del: true });
+    if (!r) return;
+    pvPush(f);
+    if (r.del) f.marks = f.marks.filter(x => x !== m);
+    else { const row = parseInt(r.v); if (row >= 1) { f.marks = f.marks.filter(x => x === m || x.row !== row); m.row = row; } }
+    save(); pvOverlays(f);
+  },
+  pvText: async () => {
+    const f = PF(PV.fid); if (!f) return;
+    const o = await pfLoad(f);
+    if (f.kind === 'doc') {
+      const sel = String(window.getSelection ? window.getSelection() : '').trim();
+      const d = $('#pvDoc .docx');
+      pvTextForm(sel || (d ? d.innerText : ''), sel ? t('Đoạn đang chọn', 'Selected text') : t('Toàn bộ văn bản (bôi đen một đoạn trước khi bấm để chỉ lấy đoạn đó)', 'Whole document (select a passage first to take only that part)'));
+    } else if (f.kind === 'pdf' && (o.txt || []).some(Boolean)) {
+      const i = pvCurPage();
+      pvTextForm(o.txt[i] || '', t(`Trang ${i + 1}/${f.pages.length} — sửa / xoá bớt rồi copy hoặc gửi đi`, `Page ${i + 1}/${f.pages.length} — trim it, then copy or send`));
+    } else toast(t('File ảnh / PDF scan không có lớp chữ để lấy (chưa hỗ trợ nhận dạng chữ).', 'Image / scanned files have no text layer to take (text recognition is not supported yet).'));
+  },
+  tkNew: () => { const x = normTech({ name: (state.tkQ || '').trim() }); db.techs.push(x); save(); go('tech/' + x.id); },
+  tkPart: el => { state.tkPart = el.dataset.k; renderView(); },
+  tkDel: async el => {
+    const x = TK(el.dataset.id); if (!x) return;
+    const ok = await ask({ title: t(`Xoá kỹ thuật "${tName(x)}"?`, `Delete technique "${tName(x)}"?`), desc: t('Ghi chú row có tên này vẫn giữ nguyên, chỉ không còn nút 🧰.', 'Row notes mentioning it stay as they are; they just lose the 🧰 button.') });
+    if (!ok) return;
+    doWithUndo(t('Đã xoá kỹ thuật', 'Technique deleted'), () => { db.techs = db.techs.filter(y => y !== x); location.hash = '#/techs'; });
+  },
+  tkImgDel: async el => {
+    const x = TK(el.dataset.id), i = +el.dataset.i;
+    const ok = await ask({ ic: '🖼', title: t('Xoá ảnh này?', 'Delete this image?'), desc: `<img src="${esc(x.imgs[i])}" alt="" style="max-height:140px;border-radius:10px">` });
+    if (!ok) return;
+    doWithUndo(t('Đã xoá ảnh', 'Image deleted'), () => { x.imgs.splice(i, 1); });
+  },
+  techShow: el => techModal(TK(el.dataset.id)),
+  patTechRm: el => {
+    const p = curP(), a = p.pat, id = el.dataset.k;
+    a.techs = (a.techs || []).filter(x => x !== id);
+    if (patTechs(p).auto.some(x => x.id === id)) { a.techOff = a.techOff || []; if (!a.techOff.includes(id)) a.techOff.push(id); }
+    save(); renderView();
+  },
+  patTechUnhide: el => { const a = curP().pat; a.techOff = (a.techOff || []).filter(x => x !== el.dataset.k); save(); renderView(); }
+});
+Object.assign(C, {
+  gCid: el => { db.settings.gClientId = el.value.trim(); save(); gdPreload(); reopenSettings(); },
+  pvProj: el => { if (el.value) go('pf/' + PV.fid + '.' + el.value); },
+  pvFollow: el => { PV.follow = el.checked; const f = PF(PV.fid), p = P(PV.pid); if (PV.follow && f && p) pvFollow(f, p); },
+  tkF: el => {
+    const x = TK(el.dataset.id); if (!x) return; const f = el.dataset.f;
+    x[f] = f === 'note' || f === 'noteEn' || f === 'links' ? el.value.replace(/\s+$/, '') : el.value.trim();
+    save(); if (['part', 'name', 'en', 'links'].includes(f)) softRender();
+  },
+  tkImg: async el => {
+    const x = TK(el.dataset.id); const room = 4 - x.imgs.length;
+    const imgs = await readImages(Array.from(el.files).slice(0, room), 1200); el.value = '';
+    if (!imgs.length) { toast(t('Không đọc được ảnh', 'Could not read image')); return; }
+    x.imgs = x.imgs.concat(imgs).slice(0, 4); save(); renderView();
+  },
+  patTechAdd: el => {
+    const p = curP(), a = p.pat, id = el.value; if (!id) return;
+    a.techs = a.techs || []; if (!a.techs.includes(id)) a.techs.push(id);
+    a.techOff = (a.techOff || []).filter(x => x !== id);
+    save(); renderView();
+  }
+});
+Object.assign(I, {
+  tkQ: el => { state.tkQ = el.value; const r = $('#tkRes'); if (r) r.innerHTML = techResults(); },
+  pfNote: el => { const f = PF(el.dataset.f); if (!f) return; f.note = el.value; clearTimeout(notesT); notesT = setTimeout(save, 400); }
+});
+
+
 function setLang(l) {
   if (l !== 'vi' && l !== 'en') return;
   const wn = $('#wName'); if (wn) db.settings.name = wn.value.trim();
@@ -2991,10 +4363,12 @@ window.addEventListener('appinstalled', () => { state.deferredPrompt = null; upd
   const st = document.createElement('style'); st.textContent = patCss(); document.head.appendChild(st);
   await storeInit();
   db = normalize(await storeLoad());
+  seedTechs(); resetTrack();
   if (db.settings.lang) L = db.settings.lang;
   state.g = { mode: 1, pS: '', pR: '', mS: '', mR: '', sizes: '', rows: '', mult: '', edge: '', widths: '', lengths: '' };
   state.route = parseHash();
   shell(); render();
+  syncBoot(); setTimeout(() => gcBlobs().catch(e => console.warn(e)), 4000);
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     navigator.serviceWorker.register('sw.js').catch(e => console.warn('SW', e));
   }
