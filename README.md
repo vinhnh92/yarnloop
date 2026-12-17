@@ -4,6 +4,14 @@ Nhật ký đan & móc len — web app chạy offline (PWA), dữ liệu chỉ l
 
 Mở app: xem mục GitHub Pages của repo này.
 
+## Có gì mới ở v1.3.0
+- **Bộ đếm theo đoạn** (🧩 Các đoạn trong trang dự án):
+  - Chia dự án thành các đoạn theo thứ tự: đan thẳng N hàng, hoặc **lặp k hàng × n lần** (vd: Tăng cổ: lặp 4 hàng × 27 lần).
+  - Bộ đếm vẫn đếm **tổng số hàng**, đồng thời hiện "hàng trong đoạn 9/108 · hàng mẫu lặp 1/4 · lần lặp 3/27". Xong đoạn thì tự sang đoạn sau và đếm lại từ hàng 1, không cần reset.
+  - Mỗi hàng trong mẫu lặp có ghi chú riêng và số mũi tăng (+) / giảm (−). App báo "⬆ Tăng 2 mũi ở hàng này", "Còn 1 hàng nữa tới hàng tăng mũi"; nhập số mũi bắt đầu thì app tính số mũi sau mỗi hàng.
+  - **Độ dài áng chừng** theo gauge hàng (rows / 10 cm): của đoạn đang đan và tổng đã đan.
+  - Nút "▶ Đến đoạn này", sắp xếp lại đoạn; trình xem file pattern cũng hiện đoạn đang đan. Xuất pattern có thêm mục "Các đoạn".
+
 ## Có gì mới ở v1.2.0
 - **File pattern** (📂): nạp pattern của người khác dạng ảnh, PDF, Word (.docx), .txt/.md, hoặc lưu link.
   - PDF được chuyển thành ảnh từng trang lúc nạp (vẫn lấy được chữ để gửi sang "Mẫu áo tham chiếu"); docx giữ tiêu đề, chữ đậm/màu, danh sách, bảng, ảnh, link.

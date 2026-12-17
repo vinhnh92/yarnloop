@@ -279,6 +279,17 @@ details>summary{cursor:pointer;font-weight:600;color:var(--tx2)}
 .pvcnt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--soft);border:1px solid var(--bdl);border-radius:12px;padding:6px 10px}
 .pvcb{width:40px;height:40px;border-radius:50%;border:1px solid var(--bd);background:#fff;color:var(--p);font-size:22px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 .pvcb.big{width:48px;height:48px;background:var(--p);color:#fff;border-color:var(--p)}
+.secw{background:rgba(255,255,255,.14);border-radius:12px;padding:10px;margin:10px 0 4px;text-align:left}
+.sec-n{font-weight:700;font-size:15px}.sec-n small{opacity:.85;font-weight:400}
+.sec-t{display:flex;gap:8px;margin-top:8px}.sec-t .st{flex:1;background:rgba(255,255,255,.95);color:var(--p);border-radius:10px;padding:6px 8px;text-align:center;min-width:0}.sec-t .st.alt{background:#E3ECFF;color:#2B4C9B}
+.sec-t small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;opacity:.8}.sec-t b{font-size:26px;font-variant-numeric:tabular-nums}
+.sec-bar{height:6px;background:rgba(255,255,255,.3);border-radius:9px;margin-top:8px;overflow:hidden}.sec-bar i{display:block;height:100%;background:#fff}
+.sec-len{font-size:12.5px;margin-top:6px;opacity:.95}
+.secnow{margin-bottom:8px}.secnow .secln{font-weight:600;margin-top:3px}
+.secmk{display:inline-block;padding:2px 9px;border-radius:999px;font-weight:700;font-size:12.5px}.secmk.up{background:#E6F6EA;color:#1E7A3A}.secmk.dn{background:#FFF1E0;color:#A35A00}
+.secl{display:flex;flex-direction:column;gap:6px}.secit{border:1px solid var(--bdl);border-radius:10px;padding:8px 10px}.secit.cur{border-color:var(--p);background:var(--soft)}.secit.done{opacity:.7}.secit-h{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.secfl{display:flex;gap:6px;align-items:center;margin-bottom:4px}.secfn{width:30px;font-size:12px;color:var(--mu);flex:none}.secfl .inp{flex:1;min-width:0}.secfl .secfd{flex:none;width:58px;text-align:center}
+.pvsec{display:block;font-size:11px;font-weight:600;opacity:.8}
 .pvrow{font-size:18px;min-width:76px;text-align:center}
 .pvnow{flex-basis:100%;max-height:44px;overflow:auto}
 .pvnow:empty{display:none}
@@ -343,7 +354,7 @@ const BRAND = {
   tagVi: 'Nhật ký đan & móc len',
   tagEn: 'Your knit & crochet journal',
   tiktok: 'https://www.tiktok.com/@lenmomam',
-  version: '1.2.0'
+  version: '1.3.0'
 };
 
 /* =====================================================================
@@ -605,7 +616,7 @@ const P_DEF = () => ({
   id: uid(), name: '', craft: 'knit', status: 'wip', patternName: '', patternUrl: '', yarnId: '', needle: '', size: '',
   pGaugeSts: '', pGaugeRows: '', myGaugeSts: '', myGaugeRows: '', totalRows: '', gramsUsed: '', startDate: '', endDate: '',
   counter: 0, rows: [], formulas: [], notes: '', patternImgs: [], photos: [], updated: Date.now(),
-  design: false, example: false, pat: null, yarnInfo: null, sharedFrom: '', charts: [], ref: null, autoCount: true, pfiles: []
+  design: false, example: false, pat: null, yarnInfo: null, sharedFrom: '', charts: [], ref: null, autoCount: true, pfiles: [], secs: [], secSts0: ''
 });
 const Y_DEF = () => ({
   id: uid(), brand: '', name: '', weight: '', fiber: '', color: '', hex: '#E8C5CB', skeins: '', gramsPerSkein: '',
@@ -647,6 +658,7 @@ function normProject(p) {
   p.ref = p.ref && p.ref.id ? { id: String(p.ref.id), si: parseInt(p.ref.si) || 0 } : null;
   p.autoCount = p.autoCount !== false;
   p.pfiles = (Array.isArray(p.pfiles) ? p.pfiles : []).filter(x => typeof x === 'string');
+  p.secs = (Array.isArray(p.secs) ? p.secs : []).map(normSec); p.secSts0 = String(p.secSts0 || '').replace(/\D/g, '').slice(0, 5);
   if (!p.updated) p.updated = Date.now();
   return p;
 }
@@ -681,7 +693,7 @@ function yarnOf(p) { return (p.yarnId && Y(p.yarnId)) || null; }
 function yarnGrams(y) { const g = num(y.gramsLeft); if (g !== '') return g; const s = num(y.skeins), gp = num(y.gramsPerSkein); return s !== '' && gp !== '' ? s * gp : 0; }
 function yarnMeters(y) { const g = yarnGrams(y), gp = num(y.gramsPerSkein), mp = num(y.metersPerSkein); return gp && mp ? Math.round(g / gp * mp) : ''; }
 function yarnTitle(y) { return [y.brand, y.name].filter(Boolean).join(' ') + (y.color ? ' – ' + y.color : ''); }
-function progress(p) { const tr = num(p.totalRows); return tr ? Math.min(100, Math.round(p.counter / tr * 100)) : null; }
+function progress(p) { const tr = num(p.totalRows) || secTotal(p); return tr ? Math.min(100, Math.round(p.counter / tr * 100)) : null; }
 function formulaLines(f) { return String(f && f.text || '').split('\n').map(s => s.trim()).filter(Boolean); }
 function fOf(p, id) { return id ? p.formulas.find(f => f.id === id) : null; }
 /* Vị trí trong công thức: dòng = ((X − from) mod k) + 1, lượt = floor((X − from)/k) + 1, tổng = ceil(n/k) */
@@ -1138,22 +1150,23 @@ function chartPosLine(p, r, X) {
 }
 function nowBox(p) {
   const X = Math.max(1, p.counter);
-  const rs = rowsAt(p, X);
+  const rs = rowsAt(p, X), sn = secNow(p);
   const body = rs.length ? rs.map(r => {
     const fp = formulaPos(p, r, X);
     return `<div class="cn-i"><div class="small"><b>${rowLabel(r)}</b>${r.sec ? ` · ${esc(lbl(SECTIONS, r.sec))}` : ''}${r.rtype ? ` · ${esc(lbl(RTYPES, r.rtype))}` : ''}${r.sts ? ` · → ${r.sts} sts` : ''}</div>
       ${fp ? `<div class="posl">▶ <b>Row ${X}</b> = ${t('dòng', 'line')} ${fp.line}/${fp.k} ${t('của công thức', 'of stitch pattern')} ${esc(fp.f.name)} · ${t('lượt', 'repeat')} ${fp.rep}/${fp.total}<div>${esc(fp.text)}</div></div>` : ''}
       ${chartPosLine(p, r, X)}
       ${r.t ? `<div class="rn-t">${nl2br(r.t)}</div>${techChips(techsIn(r.t))}` : ''}</div>`;
-  }).join('') : `<div class="mut small">${t('Chưa có ghi chú cho row này. Thêm ở mục "Ghi chú từng row".', 'No note for this row yet. Add one under "Row notes".')}</div>`;
-  return `<div class="cnow"><h4>📌 Row ${X} ${t('làm gì', '— what to do')}</h4>${body}</div>`;
+  }).join('') : sn ? '' : `<div class="mut small">${t('Chưa có ghi chú cho row này. Thêm ở mục "Ghi chú từng row".', 'No note for this row yet. Add one under "Row notes".')}</div>`;
+  return `<div class="cnow"><h4>📌 Row ${X} ${t('làm gì', '— what to do')}</h4>${sn}${body}</div>`;
 }
 function counterBox(p, big) {
   const pr = progress(p);
   return `<div class="counter">
     <div class="c-k">Row Counter${big ? ' · ' + esc(p.name) : ''}</div>
     <div class="cnum" id="cnum">${p.counter}</div>
-    <div class="c-sub">${pr != null ? `/ ${esc(p.totalRows)} rows · ${pr}%` : 'rows'}</div>
+    <div class="c-sub">${pr != null ? `/ ${num(p.totalRows) || secTotal(p)} rows · ${pr}%` : 'rows'}${p.counter && cmStr(p, p.counter) && !(p.secs && p.secs.length) ? ` · ≈ ${cmStr(p, p.counter)}` : ''}</div>
+    ${secBox(p)}
     <div class="cbtns">
       <button class="cbtn" type="button" data-a="cnt" data-d="-1" data-id="${p.id}" aria-label="minus">−</button>
       <button class="cbtn big" type="button" data-a="cnt" data-d="1" data-id="${p.id}" aria-label="plus">+</button>
@@ -1241,6 +1254,7 @@ VIEWS.project = id => {
         ${projRefCard(p)}
       </div>
     </div>
+    ${secCard(p)}
     ${pfProjCard(p)}
     ${chartsCard(p)}
     <div class="card"><div class="sec-h"><h3>📝 ${t('Ghi chú từng row', 'Row notes')}</h3><button class="btn sm p" type="button" data-a="rowNew" data-id="${p.id}">+ ${t('Ghi chú row', 'Row note')}</button></div>${rowNotes(p)}</div>
@@ -1935,6 +1949,7 @@ function patternHTML(p) {
   if (abbr.length || cab.length) h += `<h2>${tp('Viết tắt', 'Abbreviations')}</h2><table>${abbr.map(x => `<tr><td>${esc(x.k)}</td><td>${esc(lang === 'vi' ? x.vi : x.en)}</td></tr>`).join('')}${cab.map(x => `<tr><td>${esc(x.k)}</td><td>${esc(x.v)}</td></tr>`).join('')}</table>`;
   h += techSection(p, lang);
   if (forms.length) h += `<h2>Stitch patterns</h2>${forms.map(f => { const ls = formulaLines(f); return `<h3>Stitch pattern ${esc(f.name)}</h3><p><i>${tp(`(lặp mỗi ${ls.length} rows)`, `(repeat every ${ls.length} rows)`)}</i></p><ol>${ls.map(l => `<li>${esc(l)}</li>`).join('')}</ol>`; }).join('')}`;
+  if (a.inclFormulas) h += secHTML(p, tp);
   const charts = (p.charts || []).filter(c => c.cells.replace(/0/g, '').length);
   if (charts.length) h += `<h2>Charts</h2>${charts.map(c => `<h3>${esc(c.name)} <small>(${c.w} × ${c.h})</small></h3><img class="chartimg" src="${esc(chartPNG(p, c))}" alt=""><p class="note">${chartLegend(c, decCells(c)).filter(l => l.n).map(l => `■ ${esc(l.name)}`).join(' · ')} — ${tp('hàng 1 ở dưới, mũi 1 bên phải; ô trống = K, • = P', 'row 1 at the bottom, stitch 1 on the right; blank = K, • = P')}${c.flat ? '' : tp(' · đan vòng: đọc mọi hàng từ phải sang trái', ' · in the round: read every row right to left')}</p>${c.notes ? `<p>${esc(c.notes)}</p>` : ''}`).join('')}`;
   if (a.sections.length) h += `<h2>${tp('Hướng dẫn', 'Instructions')}</h2><div class="ins">${a.sections.map(s => `${s.title ? `<h3>${esc(s.title)}</h3>` : ''}${paras(s.body)}`).join('')}</div>`;
@@ -1962,6 +1977,7 @@ function patternTXT(p) {
   const forms = a.inclFormulas ? p.formulas.filter(f => formulaLines(f).length) : [];
   o += techTXT(p, lang, H);
   if (forms.length) o += H('Stitch patterns') + forms.map(f => { const ls = formulaLines(f); return `Stitch pattern ${f.name} (${tp('lặp mỗi', 'repeat every')} ${ls.length} rows)\n` + ls.map((l, i) => `  ${i + 1}. ${l}`).join('\n'); }).join('\n\n');
+  if (a.inclFormulas) o += secTXT(p, tp, H);
   if (a.sections.length) o += H(tp('Hướng dẫn', 'Instructions')) + a.sections.map(s => (s.title ? `-- ${s.title} --\n` : '') + s.body.trim()).join('\n\n');
   if (a.notes) o += H(tp('Ghi chú & mẹo', 'Notes & tips')) + a.notes;
   o += '\n\n---\n' + (a.ptype === 'notes' ? tp('Bản quyền thuộc tác giả pattern gốc.', 'Copyright belongs to the original designer.') : a.ptype === 'credit' ? tp('Chia sẻ miễn phí, vui lòng ghi nguồn.', 'Free to share with credit.') : tp('Chỉ dùng cá nhân.', 'Personal use only.')) + '\nMade with YarnLoop · @lenmomam\n';
@@ -2049,7 +2065,7 @@ VIEWS.studio = id => {
         ${fld(t('Phụ kiện (notions) — mỗi dòng 1 món', 'Notions — one per line'), pt('notions', t('6 cúc gỗ 18 mm\n4 stitch marker\nKim khâu len', '6 wooden buttons 18 mm\n4 stitch markers\nTapestry needle'), 3))}
       </div>
       <div class="card"><div class="sec-h"><h3>📋 ${t('Các phần hướng dẫn', 'Instruction sections')}</h3><button class="btn sm p" type="button" data-a="secDraft" data-id="${p.id}">✨ ${t('Tạo nháp từ ghi chú row', 'Draft from row notes')}</button></div>
-        <label class="chk"><input type="checkbox" data-c="patChk" data-f="inclFormulas" ${a.inclFormulas ? 'checked' : ''}> ${t('Đưa công thức lặp vào pattern (mục Stitch patterns)', 'Include repeat formulas (Stitch patterns section)')}</label>
+        <label class="chk"><input type="checkbox" data-c="patChk" data-f="inclFormulas" ${a.inclFormulas ? 'checked' : ''}> ${t('Đưa công thức lặp và các đoạn vào pattern', 'Include repeat formulas and sections')}</label>
         ${a.sections.map((s, i) => `<div class="secd"><div class="row"><input class="inp" data-i="secT" data-s="${i}" value="${esc(s.title)}" placeholder="${t('Tên phần', 'Section title')}"><button class="ib" type="button" data-a="secMove" data-s="${i}" data-d="-1" ${i === 0 ? 'disabled' : ''}>↑</button><button class="ib" type="button" data-a="secMove" data-s="${i}" data-d="1" ${i === a.sections.length - 1 ? 'disabled' : ''}>↓</button><button class="ib" type="button" data-a="secDel" data-s="${i}">✕</button></div><textarea class="inp" rows="6" data-i="secB" data-s="${i}">${esc(s.body)}</textarea></div>`).join('')}
         <button class="btn sm" type="button" data-a="secAdd" style="margin-top:10px">+ ${t('Thêm phần', 'Add section')}</button>
       </div>
@@ -3719,8 +3735,10 @@ function pvHint(tool) {
 }
 function pvNowLine(p) {
   const X = Math.max(1, p.counter), rs = rowsAt(p, X);
-  if (!rs.length) return '';
-  return rs.map(r => { const fp = formulaPos(p, r, X); return `${rowLabel(r)}${fp ? ` · ${esc(fp.f.name)} ${fp.line}/${fp.k}: ${esc(fp.text)}` : ''}${r.t ? ' · ' + esc(r.t.split('\n')[0].slice(0, 120)) : ''}`; }).join(' <br>');
+  const a = p.secs && p.secs.length ? secAt(p, X) : null;
+  const sl = a && !a.over ? `🧩 ${esc(secShort(p))}${a.ln && a.ln.t ? ': ' + esc(a.ln.t) : ''}${a.ln && a.ln.d ? ' · <b>' + dTxt(a.ln.d) + '</b>' : ''}` : '';
+  if (!rs.length) return sl;
+  return (sl ? sl + ' <br>' : '') + rs.map(r => { const fp = formulaPos(p, r, X); return `${rowLabel(r)}${fp ? ` · ${esc(fp.f.name)} ${fp.line}/${fp.k}: ${esc(fp.text)}` : ''}${r.t ? ' · ' + esc(r.t.split('\n')[0].slice(0, 120)) : ''}`; }).join(' <br>');
 }
 VIEWS.pf = id => {
   const [fid, pid] = String(id || '').split('.');
@@ -3750,7 +3768,7 @@ VIEWS.pf = id => {
     <div class="pvbar pvtools"><div class="chips" id="pvTools">${PV_TOOLS().map(([k, ic, l]) => `<button class="chip ${PV.tool === k ? 'on' : ''}" type="button" data-a="pvTool" data-t="${k}" title="${esc(l)}">${ic}<span class="pvl"> ${esc(l)}</span></button>`).join('')}</div>
       <span class="pvcols" id="pvCols"></span><span class="grow"></span>
       <button class="ib" type="button" data-a="pvUndo" title="${t('Hoàn tác', 'Undo')}">↩</button><button class="ib" type="button" data-a="pvZoom" data-d="-1" aria-label="zoom out">−</button><span class="small mut" id="pvZ">${Math.round(PV.zoom * 100)}%</span><button class="ib" type="button" data-a="pvZoom" data-d="1" aria-label="zoom in">+</button></div>
-    ${p ? `<div class="pvcnt"><span class="small b">🔢 ${esc(p.name)}</span><button class="pvcb" type="button" data-a="pvCnt" data-d="-1" aria-label="minus">−</button><b id="pvRow" class="pvrow">Row ${p.counter}</b><button class="pvcb big" type="button" data-a="pvCnt" data-d="1" aria-label="plus">+</button>
+    ${p ? `<div class="pvcnt"><span class="small b">🔢 ${esc(p.name)}</span><button class="pvcb" type="button" data-a="pvCnt" data-d="-1" aria-label="minus">−</button><b id="pvRow" class="pvrow">Row ${p.counter}${p.secs.length ? `<small class="pvsec">${esc(secShort(p))}</small>` : ''}</b><button class="pvcb big" type="button" data-a="pvCnt" data-d="1" aria-label="plus">+</button>
       <label class="chk small" style="margin:0"><input type="checkbox" data-c="pvFollow" ${PV.follow ? 'checked' : ''}> ${t('Tự nhảy theo row', 'Follow the row')}</label>${f.marks.length ? '' : `<span class="small mut">· ${t('dùng 🔗 để gắn row với vị trí trên trang', 'use 🔗 to link rows to page positions')}</span>`}
       <div class="small sub pvnow" id="pvNow">${pvNowLine(p)}</div></div>` : ''}
     <div class="small mut" id="pvHint">${esc(pvHint(PV.tool))}</div>
@@ -4343,6 +4361,226 @@ Object.assign(I, {
   pfNote: el => { const f = PF(el.dataset.f); if (!f) return; f.note = el.value; clearTimeout(notesT); notesT = setTimeout(save, 400); }
 });
 
+
+/* =====================================================================
+   v1.3 — Bộ đếm theo đoạn (section): đoạn thẳng hoặc mẫu lặp k hàng × n lần,
+   tự sang đoạn sau, báo hàng tăng/giảm mũi, độ dài áng chừng theo gauge hàng
+   ===================================================================== */
+const SEC_NAMES = () => [t('Bo cổ', 'Neckband'), t('Tăng cổ / raglan', 'Raglan increases'), t('Thân', 'Body'), t('Tay', 'Sleeve'), t('Bo gấu', 'Hem ribbing'), t('Đan thẳng', 'Straight'), t('Giảm', 'Decreases')];
+function normSecLine(l) { l = l && typeof l === 'object' ? l : { t: l }; return { t: String(l.t || '').slice(0, 400), d: parseInt(l.d) || 0 }; }
+function normSec(s) {
+  s = Object.assign({ id: uid(), name: '', rep: false, k: 1, n: 1, note: '', lines: [] }, s || {});
+  s.id = String(s.id); s.name = String(s.name || '').slice(0, 80); s.note = String(s.note || '');
+  s.rep = !!s.rep; s.k = Math.min(9999, Math.max(1, parseInt(s.k) || 1)); s.n = s.rep ? Math.min(999, Math.max(1, parseInt(s.n) || 1)) : 1;
+  s.lines = s.rep ? (Array.isArray(s.lines) ? s.lines : []).slice(0, s.k).map(normSecLine) : [];
+  return s;
+}
+const secLen = s => s.k * (s.rep ? s.n : 1);
+function secMap(p) { let at = 1; return (p.secs || []).map((s, i) => { const o = { s, i, start: at, end: at + secLen(s) - 1 }; at = o.end + 1; return o; }); }
+function secTotal(p) { return (p.secs || []).reduce((a, s) => a + secLen(s), 0); }
+function lineD(s, li) { const l = s.rep && s.lines[li - 1]; return l ? l.d : 0; }
+/* Vị trí của hàng X: đoạn nào, hàng mấy trong đoạn, dòng mấy của mẫu lặp, lần lặp thứ mấy */
+function secAt(p, X) {
+  const m = secMap(p); if (!m.length) return null;
+  const o = m.find(x => X >= x.start && X <= x.end);
+  if (!o) return { over: true, total: m[m.length - 1].end, count: m.length };
+  const s = o.s, r = X - o.start + 1, len = o.end - o.start + 1;
+  const line = s.rep ? ((r - 1) % s.k) + 1 : r, rep = s.rep ? Math.floor((r - 1) / s.k) + 1 : 1;
+  const ln = s.rep ? s.lines[line - 1] || null : null;
+  let next = 0; /* còn bao nhiêu hàng nữa tới hàng tăng/giảm mũi kế tiếp trong đoạn */
+  if (s.rep && s.lines.some(l => l.d)) for (let j = 1; X + j <= o.end && j <= s.k; j++) { if (lineD(s, ((r - 1 + j) % s.k) + 1)) { next = j; break; } }
+  return { s, i: o.i, count: m.length, start: o.start, end: o.end, r, len, line, rep, ln, next };
+}
+function rowGauge(p) { return num(p.myGaugeRows) || num(p.pGaugeRows) || ''; }
+function cmStr(p, rows) { const g = rowGauge(p); if (!g) return ''; const v = rows / g * 10; return fmt(v, v < 100 ? 1 : 0).replace('.', L === 'vi' ? ',' : '.') + ' cm'; }
+/* Số mũi sau khi đan xong hàng X (nếu đã nhập số mũi bắt đầu) */
+function stsAfter(p, X) {
+  const s0 = num(p.secSts0); if (s0 === '') return '';
+  let v = s0;
+  for (const o of secMap(p)) {
+    if (o.start > X) break;
+    const s = o.s; if (!s.rep || !s.lines.some(l => l.d)) continue;
+    const upto = Math.min(X, o.end) - o.start + 1, per = s.lines.reduce((a, l) => a + l.d, 0);
+    const full = Math.floor(upto / s.k), rest = upto % s.k;
+    v += full * per; for (let j = 1; j <= rest; j++) v += lineD(s, j);
+  }
+  return v;
+}
+const dTxt = d => d > 0 ? t(`Tăng ${d} mũi`, `Increase ${d} sts`) : t(`Giảm ${-d} mũi`, `Decrease ${-d} sts`);
+
+/* Ô đoạn trong Row Counter */
+function secBox(p) {
+  if (!p.secs || !p.secs.length) return '';
+  const X = Math.max(1, p.counter), a = secAt(p, X);
+  const tot = p.counter ? cmStr(p, p.counter) : '';
+  if (a.over) return `<div class="secw"><div class="sec-n">✅ ${t(`Đã xong cả ${a.count} đoạn`, `All ${a.count} sections done`)} <small>· ${a.total} ${t('hàng', 'rows')}</small></div>${tot ? `<div class="sec-len">📏 ${t('Tổng đã đan', 'Total knitted')} ≈ ${tot}</div>` : ''}</div>`;
+  const s = a.s, pct = Math.round((a.r - 1) / a.len * 100);
+  const segLen = cmStr(p, a.len), segDone = cmStr(p, a.r).replace(' cm', '');
+  return `<div class="secw">
+    <div class="sec-n">🧩 ${esc(s.name || t('Đoạn', 'Section') + ' ' + (a.i + 1))} <small>· ${t('đoạn', 'section')} ${a.i + 1}/${a.count}</small></div>
+    <div class="sec-t">
+      <div class="st"><small>${t('Hàng trong đoạn', 'Row in section')}</small><b id="secR">${a.r}/${a.len}</b></div>
+      ${s.rep ? `<div class="st"><small>${t('Hàng mẫu lặp', 'Repeat row')}</small><b id="secL">${a.line}/${s.k}</b></div><div class="st alt"><small>${t('Lần lặp', 'Repeat')}</small><b id="secRep">${a.rep}/${s.n}</b></div>` : ''}
+    </div>
+    <div class="sec-bar"><i style="width:${pct}%"></i></div>
+    <div class="sec-len">${segLen ? `📏 ${t('Đoạn', 'Section')} ≈ ${segDone} / ${segLen}${tot ? ` · ${t('Tổng', 'Total')} ≈ ${tot}` : ''}` : `<button class="linkbtn" type="button" data-a="editProject" data-id="${p.id}">📏 ${t('Nhập gauge hàng (rows / 10 cm) để xem độ dài áng chừng', 'Enter row gauge (rows / 10 cm) to see approximate length')}</button>`}</div>
+  </div>`;
+}
+/* Dòng "làm gì" cho hàng hiện tại theo đoạn (đặt trên cùng ô 📌) */
+function secNow(p) {
+  if (!p.secs || !p.secs.length) return '';
+  const X = Math.max(1, p.counter), a = secAt(p, X); if (a.over) return '';
+  const s = a.s, ln = a.ln, st = stsAfter(p, X);
+  const mk = ln && ln.d ? `<span class="secmk ${ln.d > 0 ? 'up' : 'dn'}">${ln.d > 0 ? '⬆' : '⬇'} ${dTxt(ln.d)} ${t('ở hàng này', 'on this row')}</span>` : a.next ? `<span class="small mut">${t(`Còn ${a.next} hàng nữa tới hàng tăng/giảm mũi`, `${a.next} more row(s) to the next shaping row`)}</span>` : '';
+  return `<div class="posl secnow">🧩 <b>Row ${X}</b> = ${s.rep ? `${t('hàng', 'row')} ${a.line}/${s.k} · ${t('lần lặp', 'repeat')} ${a.rep}/${s.n}` : `${t('hàng', 'row')} ${a.r}/${a.len}`} ${t('của', 'of')} <b>${esc(s.name || t('đoạn', 'section') + ' ' + (a.i + 1))}</b>
+    ${ln && ln.t ? `<div class="secln">${esc(ln.t)}</div>` : ''}${s.note && (!s.rep || a.rep === 1 && a.line === 1 || !ln || !ln.t) ? `<div class="small">${nl2br(s.note)}</div>` : ''}
+    ${mk ? `<div style="margin-top:4px">${mk}</div>` : ''}${st !== '' ? `<div class="small mut">${t('Sau hàng này', 'After this row')}: <b>${st}</b> ${t('mũi', 'sts')}</div>` : ''}
+    ${techChips(techsIn((ln && ln.t || '') + '\n' + s.note))}</div>`;
+}
+function secShort(p) {
+  if (!p.secs || !p.secs.length) return '';
+  const a = secAt(p, Math.max(1, p.counter)); if (a.over) return '✅';
+  return `${a.s.name || '#' + (a.i + 1)} ${a.s.rep ? `${a.line}/${a.s.k} · ×${a.rep}/${a.s.n}` : `${a.r}/${a.len}`}${a.ln && a.ln.d ? (a.ln.d > 0 ? ' ⬆' : ' ⬇') : ''}`;
+}
+
+/* Thẻ "Các đoạn" trong trang dự án */
+function secCard(p) {
+  const m = secMap(p), X = Math.max(1, p.counter), tot = secTotal(p);
+  const list = m.map(o => {
+    const s = o.s, cur = X >= o.start && X <= o.end, per = s.rep ? s.lines.reduce((a, l) => a + l.d, 0) : 0;
+    const done = X > o.end;
+    return `<div class="secit ${cur ? 'cur' : ''} ${done ? 'done' : ''}">
+      <div class="secit-h"><b>${o.i + 1}. ${esc(s.name || t('Đoạn', 'Section') + ' ' + (o.i + 1))}</b>${cur ? `<span class="tag">▶ ${t('đang đan', 'now')}</span>` : done ? '<span class="tag">✓</span>' : ''}</div>
+      <div class="small mut">R${o.start}–${o.end} · ${s.rep ? `${s.k} ${t('hàng', 'rows')} × ${s.n} ${t('lần', 'times')}` : `${s.k} ${t('hàng', 'rows')}`}${per ? ` · ${per > 0 ? '+' : ''}${per} ${t('mũi mỗi lần lặp', 'sts per repeat')}` : ''}${cmStr(p, secLen(s)) ? ' · ≈ ' + cmStr(p, secLen(s)) : ''}</div>
+      ${s.note ? `<div class="small">${esc(s.note.split('\n')[0].slice(0, 140))}</div>` : ''}
+      <div class="row" style="gap:4px;margin-top:4px">
+        ${cur ? '' : `<button class="btn sm" type="button" data-a="secGo" data-id="${p.id}" data-k="${s.id}">▶ ${t('Đến đoạn này', 'Go here')}</button>`}
+        <button class="ib" type="button" data-a="secEdit" data-id="${p.id}" data-k="${s.id}" aria-label="edit">✏️</button>
+        <button class="ib" type="button" data-a="secMove" data-id="${p.id}" data-k="${s.id}" data-d="-1" aria-label="up" ${o.i ? '' : 'disabled'}>▲</button>
+        <button class="ib" type="button" data-a="secMove" data-id="${p.id}" data-k="${s.id}" data-d="1" aria-label="down" ${o.i < m.length - 1 ? '' : 'disabled'}>▼</button>
+        <button class="ib" type="button" data-a="secDel" data-id="${p.id}" data-k="${s.id}" aria-label="delete">🗑</button>
+      </div></div>`;
+  }).join('');
+  return `<div class="card" id="secCard"><div class="sec-h"><h3>🧩 ${t('Các đoạn', 'Sections')}</h3><button class="btn sm p" type="button" data-a="secNew" data-id="${p.id}">+ ${t('Đoạn', 'Section')}</button></div>
+    ${m.length ? `<div class="secl">${list}</div>
+      <div class="row between small" style="margin-top:8px"><span>${t('Tổng', 'Total')}: <b>${tot}</b> ${t('hàng', 'rows')}${cmStr(p, tot) ? ' ≈ ' + cmStr(p, tot) : ''}</span>
+      <label class="row" style="gap:6px">${t('Số mũi bắt đầu', 'Starting sts')} <input class="inp" style="width:84px" inputmode="numeric" data-c="secSts0" data-id="${p.id}" value="${esc(p.secSts0 || '')}" placeholder="—"></label></div>`
+    : `<p class="mut small">${t('Chia dự án thành các đoạn (vd: Bo cổ 8 hàng → Tăng cổ: lặp 2 hàng × 27 lần → Thân 120 hàng). Bộ đếm vẫn đếm tổng số hàng, đồng thời hiện hàng mấy trong đoạn, lần lặp thứ mấy và báo hàng nào tăng mũi — sang đoạn mới tự đếm lại từ hàng 1, không cần reset.', 'Split the project into sections (e.g. Neckband 8 rows → Raglan: repeat 2 rows × 27 → Body 120 rows). The counter keeps the total, and also shows the row within the section, the repeat number and which rows to increase on — a new section starts again at row 1 without resetting.')}</p>`}
+  </div>`;
+}
+
+function secForm(p, sid) {
+  const s0 = sid ? (p.secs || []).find(s => s.id === sid) : null;
+  const w = s0 ? clone(s0) : normSec({ name: '', k: 10 });
+  const ov = modal(`${mHead('🧩 ' + (s0 ? t('Sửa đoạn', 'Edit section') : t('Đoạn mới', 'New section')))}
+    <form novalidate>
+      ${fld(t('Tên đoạn', 'Section name'), inp('name', w.name, `list="secNames" maxlength="80" autofocus placeholder="${esc(t('vd: Tăng cổ', 'e.g. Raglan increases'))}"`))}
+      <datalist id="secNames">${SEC_NAMES().map(n => `<option value="${esc(n)}">`).join('')}</datalist>
+      <div class="chips" style="margin:4px 0 8px"><button type="button" class="chip ${w.rep ? '' : 'on'}" data-x="plain">${t('Đan thẳng N hàng', 'N straight rows')}</button><button type="button" class="chip ${w.rep ? 'on' : ''}" data-x="rep">🔁 ${t('Lặp k hàng × n lần', 'Repeat k rows × n times')}</button></div>
+      <div class="g2">
+        ${fld(`<span id="sKl">${w.rep ? t('Số hàng mỗi lần lặp', 'Rows per repeat') : t('Số hàng', 'Rows')}</span>`, inp('k', w.k, 'type="number" min="1" inputmode="numeric"'))}
+        <div id="sNw" ${w.rep ? '' : 'hidden'}>${fld(t('Số lần lặp', 'Times'), inp('n', w.n, 'type="number" min="1" inputmode="numeric"'))}</div>
+      </div>
+      <div id="sLen" class="small mut"></div>
+      <div id="sLines"></div>
+      ${fld(t('Ghi chú chung cho đoạn', 'Section note'), `<textarea class="inp" name="note" rows="3" placeholder="${esc(t('vd: Đan mặt phải, bắt đầu từ mặt trái…', 'e.g. Work in stockinette, start on WS…'))}">${esc(w.note)}</textarea>`)}
+      <div class="errm" id="sErr"></div>
+      <div class="acts"><button class="btn" type="button" data-a="close">${t('Huỷ', 'Cancel')}</button><button class="btn p" type="submit">${t('Lưu', 'Save')}</button></div>
+    </form>`);
+  const F = ov.querySelector('form');
+  const keep = () => { $$('#sLines [data-ln]', ov).forEach(el => { const i = +el.dataset.ln; w.lines[i] = { t: el.querySelector('input[name^=lt]').value, d: parseInt(el.querySelector('input[name^=ld]').value) || 0 }; }); };
+  const draw = () => {
+    w.k = Math.max(1, parseInt(F.k.value) || 1); w.n = Math.max(1, parseInt(F.n.value) || 1);
+    ov.querySelector('#sKl').textContent = w.rep ? t('Số hàng mỗi lần lặp', 'Rows per repeat') : t('Số hàng', 'Rows');
+    ov.querySelector('#sNw').hidden = !w.rep;
+    const len = w.k * (w.rep ? w.n : 1), cm = cmStr(p, len);
+    ov.querySelector('#sLen').textContent = `= ${len} ${t('hàng', 'rows')}${cm ? ' ≈ ' + cm : ''}`;
+    const box = ov.querySelector('#sLines');
+    if (!w.rep) { box.innerHTML = ''; return; }
+    if (w.k > 40) { box.innerHTML = `<p class="small mut">${t('Mẫu lặp dài hơn 40 hàng: ghi chú từng hàng bị ẩn, hãy dùng ghi chú chung.', 'Repeats longer than 40 rows: per-row notes are hidden, use the section note.')}</p>`; return; }
+    const per = w.lines.slice(0, w.k).reduce((a, l) => a + (l ? parseInt(l.d) || 0 : 0), 0);
+    box.innerHTML = `<div class="small b" style="margin:6px 0 4px">${t('Từng hàng trong mẫu lặp', 'Each row of the repeat')} <span class="mut" style="font-weight:400">· ${t('ô ± = số mũi tăng (+) / giảm (−) ở hàng đó', '± = stitches increased (+) / decreased (−) on that row')}</span></div>
+      ${Array.from({ length: w.k }, (_, i) => { const l = w.lines[i] || { t: '', d: 0 }; return `<div class="secfl" data-ln="${i}"><span class="secfn">${t('H', 'R')}${i + 1}</span><input class="inp" name="lt${i}" value="${esc(l.t)}" placeholder="${esc(i === 0 ? t('vd: K1, M1L, đan tới 1 mũi trước marker, M1R…', 'e.g. K1, M1L, knit to 1 st before marker, M1R…') : t('vd: Đan mặt trái', 'e.g. Purl across'))}"><input class="inp secfd" name="ld${i}" value="${l.d > 0 ? '+' + l.d : l.d || ''}" inputmode="numeric" placeholder="±" aria-label="±"></div>`; }).join('')}
+      <div class="small mut" id="sPer">${per ? `${t('Mỗi lần lặp', 'Per repeat')}: ${per > 0 ? '+' : ''}${per} ${t('mũi', 'sts')} → ${t('cả đoạn', 'whole section')}: ${per > 0 ? '+' : ''}${per * w.n}` : ''}</div>`;
+  };
+  ov.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { keep(); w.rep = b.dataset.x === 'rep'; ov.querySelectorAll('[data-x]').forEach(x => x.classList.toggle('on', x === b)); if (w.rep && s0 == null && (+F.k.value || 0) > 12) F.k.value = 2; draw(); });
+  F.k.oninput = F.n.oninput = () => { keep(); draw(); };
+  ov.querySelector('#sLines').addEventListener('input', e => { if (e.target.name && e.target.name.startsWith('ld')) { keep(); const per = w.lines.slice(0, w.k).reduce((a, l) => a + (l ? l.d : 0), 0); const el = ov.querySelector('#sPer'); if (el) el.textContent = per ? `${t('Mỗi lần lặp', 'Per repeat')}: ${per > 0 ? '+' : ''}${per} ${t('mũi', 'sts')} → ${t('cả đoạn', 'whole section')}: ${per > 0 ? '+' : ''}${per * w.n}` : ''; } });
+  draw();
+  F.onsubmit = e => {
+    e.preventDefault(); keep();
+    const f = formData(F);
+    const k = parseInt(f.k), n = parseInt(f.n);
+    if (!(k >= 1)) { ov.querySelector('#sErr').textContent = t('Số hàng phải ≥ 1.', 'Rows must be ≥ 1.'); return; }
+    if (w.rep && !(n >= 1)) { ov.querySelector('#sErr').textContent = t('Số lần lặp phải ≥ 1.', 'Times must be ≥ 1.'); return; }
+    const lines = w.rep && k <= 40 ? Array.from({ length: k }, (_, i) => w.lines[i] || { t: '', d: 0 }) : (w.rep ? (s0 ? s0.lines : []) : []);
+    const ns = normSec({ id: s0 ? s0.id : uid(), name: f.name, rep: w.rep, k, n, note: f.note, lines });
+    if (s0) Object.assign(s0, ns); else p.secs.push(ns);
+    touch(p); save(); ov._close(); render(); toast(t('Đã lưu đoạn ✓', 'Section saved ✓'));
+  };
+}
+
+/* Thông báo khi bộ đếm sang đoạn mới / gặp hàng tăng giảm mũi */
+function secNotice(p, before) {
+  if (!p.secs || !p.secs.length) return;
+  const a = secAt(p, Math.max(1, p.counter));
+  if (before && !before.over && !a.over && a.i > before.i && a.r === 1) toast(`✓ ${t('Xong đoạn', 'Finished')} “${before.s.name || before.i + 1}” → ${t('bắt đầu', 'start')} “${a.s.name || a.i + 1}” · ${t('hàng 1', 'row 1')}`);
+  else if (before && !before.over && a.over) toast('🎉 ' + t('Đã xong đoạn cuối cùng!', 'Last section finished!'));
+  try { if (a.ln && a.ln.d && navigator.vibrate) navigator.vibrate([20, 60, 20]); } catch (e) {}
+}
+{
+  const _cnt = A.cnt;
+  A.cnt = el => { const p = curP(el); const b = p && p.secs && p.secs.length ? secAt(p, Math.max(1, p.counter)) : null; _cnt(el); if (p && +el.dataset.d > 0) secNotice(p, b); };
+  const _pvCnt = A.pvCnt;
+  A.pvCnt = el => {
+    const p = P(PV.pid); const b = p && p.secs && p.secs.length ? secAt(p, Math.max(1, p.counter)) : null;
+    _pvCnt(el);
+    if (!p) return;
+    if (+el.dataset.d > 0) secNotice(p, b);
+    const r = $('#pvRow'); if (r && p.secs.length) r.innerHTML = `Row ${p.counter}<small class="pvsec">${esc(secShort(p))}</small>`;
+  };
+}
+Object.assign(A, {
+  secNew: el => secForm(curP(el)),
+  secEdit: el => secForm(curP(el), el.dataset.k),
+  secMove: el => {
+    const p = curP(el), i = p.secs.findIndex(s => s.id === el.dataset.k), j = i + (+el.dataset.d);
+    if (i < 0 || j < 0 || j >= p.secs.length) return;
+    const [s] = p.secs.splice(i, 1); p.secs.splice(j, 0, s); touch(p); save(); render();
+  },
+  secDel: async el => {
+    const p = curP(el), s = p.secs.find(x => x.id === el.dataset.k); if (!s) return;
+    const ok = await ask({ title: t(`Xoá đoạn “${s.name || '?'}”?`, `Delete section “${s.name || '?'}”?`), desc: t('Các đoạn sau sẽ dồn lên. Bộ đếm tổng không đổi.', 'Later sections move up. The total counter is unchanged.') });
+    if (!ok) return;
+    doWithUndo(t('Đã xoá đoạn', 'Section deleted'), () => { p.secs = p.secs.filter(x => x !== s); touch(p); });
+  },
+  secGo: el => {
+    const p = curP(el), o = secMap(p).find(x => x.s.id === el.dataset.k); if (!o) return;
+    (state.cUndo[p.id] = state.cUndo[p.id] || []).push(p.counter);
+    p.counter = o.start; touch(p); save(); render();
+    toast(t(`Bộ đếm → row ${o.start} (hàng 1 của “${o.s.name || o.i + 1}”) · bấm ↩ để quay lại`, `Counter → row ${o.start} (row 1 of “${o.s.name || o.i + 1}”) · tap ↩ to undo`));
+  }
+});
+Object.assign(C, {
+  secSts0: el => { const p = curP(el); p.secSts0 = String(el.value || '').replace(/[^\d]/g, '').slice(0, 5); touch(p); save(); render(); }
+});
+function secTXT(p, tp, H) {
+  if (!p.secs || !p.secs.length) return '';
+  return H(tp('Các đoạn', 'Sections')) + secMap(p).map(o => {
+    const s = o.s;
+    let x = `${o.i + 1}. ${s.name || tp('Đoạn', 'Section') + ' ' + (o.i + 1)} — R${o.start}–${o.end}: ${s.rep ? `${tp('lặp', 'repeat')} ${s.k} rows × ${s.n}` : `${s.k} rows`}`;
+    if (s.note) x += '\n   ' + s.note.replace(/\n/g, '\n   ');
+    if (s.rep) s.lines.forEach((l, i) => { if (l.t || l.d) x += `\n   ${tp('Hàng', 'Row')} ${i + 1}: ${l.t}${l.d ? ` (${l.d > 0 ? '+' : ''}${l.d} sts)` : ''}`; });
+    return x;
+  }).join('\n');
+}
+function secHTML(p, tp) {
+  if (!p.secs || !p.secs.length) return '';
+  return `<h2>${tp('Các đoạn', 'Sections')}</h2>` + secMap(p).map(o => {
+    const s = o.s, ls = s.rep ? s.lines.map((l, i) => ({ l, i })).filter(x => x.l.t || x.l.d) : [];
+    return `<h3>${o.i + 1}. ${esc(s.name || tp('Đoạn', 'Section') + ' ' + (o.i + 1))} <small>(R${o.start}–${o.end} · ${s.rep ? `${tp('lặp', 'repeat')} ${s.k} rows × ${s.n}` : `${s.k} rows`})</small></h3>${s.note ? s.note.split('\n').filter(Boolean).map(l => `<p>${esc(l)}</p>`).join('') : ''}${ls.length ? `<ol>${ls.map(x => `<li value="${x.i + 1}">${esc(x.l.t)}${x.l.d ? ` <b>(${x.l.d > 0 ? '+' : ''}${x.l.d} sts)</b>` : ''}</li>`).join('')}</ol>` : ''}`;
+  }).join('');
+}
 
 function setLang(l) {
   if (l !== 'vi' && l !== 'en') return;
