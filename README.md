@@ -4,6 +4,10 @@ Nhật ký đan & móc len — web app chạy offline (PWA), dữ liệu chỉ l
 
 Mở app: xem mục GitHub Pages của repo này.
 
+## Có gì mới ở v1.4.1
+- Ghi chú kỹ thuật **M1L / M1R** viết lại theo kiểu "Từ mặt phải / Từ mặt trái" (tiếng Anh: "From the RS / From the WS"). Hộp "Về cách tăng mũi" trong pattern hiện từng dòng rõ ràng.
+- Máy đã cài bản cũ sẽ tự đổi sang ghi chú mới, trừ khi bạn đã tự sửa ghi chú này.
+
 ## Có gì mới ở v1.4.0
 - **Xuất pattern bố cục kiểu PetiteKnit** từ "Các đoạn":
   - Mỗi đoạn có thêm **Phần áo** (Thân sau, Vai phải, Thân trước, Vai trước trái…). Các đoạn liền nhau cùng phần áo được gom dưới một tiêu đề.

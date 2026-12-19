@@ -361,7 +361,7 @@ const BRAND = {
   tagVi: 'Nhật ký đan & móc len',
   tagEn: 'Your knit & crochet journal',
   tiktok: 'https://www.tiktok.com/@lenmomam',
-  version: '1.4.0'
+  version: '1.4.1'
 };
 
 /* =====================================================================
@@ -2016,7 +2016,7 @@ function patCss() {
 .yl-pat h3.sub{color:#2D1B1E;font-size:14.5px;margin:12px 0 3px}
 .yl-pat p.rw{display:grid;grid-template-columns:max-content 1fr;column-gap:12px;margin:3px 0}.yl-pat p.rw b{white-space:nowrap}
 .yl-pat p.note2{color:#7A4A52;font-style:italic}
-.yl-pat .about{border:1px solid #E8C5CB;background:#FFF8F9;border-radius:8px;padding:6px 12px;margin:10px 0}.yl-pat .about h3{margin:6px 0 4px}
+.yl-pat .about{border:1px solid #E8C5CB;background:#FFF8F9;border-radius:8px;padding:6px 12px;margin:10px 0}.yl-pat .about h3{margin:6px 0 4px}.yl-pat .about p{margin:3px 0}.yl-pat .about p.ab2{margin-left:12px}
 .yl-pat .pbreak{break-after:page}
 .yl-pat footer{margin-top:26px;padding-top:10px;border-top:1px solid #E8C5CB;font-size:12.5px;color:#A67880;text-align:center}
 @media print{.yl-pat{font-size:11.5pt;max-width:none}.yl-pat h2,.yl-pat h3{break-after:avoid}.yl-pat img,.yl-pat tr{break-inside:avoid}.noprint{display:none!important}}`;
@@ -4030,9 +4030,9 @@ const TECH_SEED = [
   ['tk-ltco', 'gen', 'Bắt mũi đuôi dài', 'Long-tail cast-on', 'long tail cast on, LTCO',
     'Bắt mũi bằng 2 sợi (đuôi + sợi cuộn) trên ngón cái và ngón trỏ. Chắc, đều, hơi co giãn — dùng được cho hầu hết pattern. Ước lượng đuôi ≈ 3–4 lần chiều rộng.',
     'Cast on with two strands (tail + ball yarn) over thumb and index finger. Firm, even and slightly elastic — fits most patterns. Allow a tail about 3–4 × the width.'],
-  ['tk-m1', 'gen', 'Tăng mũi M1L / M1R', 'M1L / M1R increase', 'M1L, M1R, make one, tăng mũi, nhặt sợi ngang',
-    'Nhặt sợi ngang giữa 2 mũi rồi đan xoắn: M1L nghiêng trái (nhặt từ trước ra sau, đan vòng sau), M1R nghiêng phải (nhặt từ sau ra trước, đan vòng trước). Gần như không lỗ.',
-    'Lift the bar between two stitches and knit it twisted: M1L leans left (lift front to back, knit through the back loop), M1R leans right (lift back to front, knit through the front loop). Almost invisible.'],
+  ['tk-m1', 'gen', 'Tăng mũi M1L / M1R', 'M1L / M1R increase', 'M1L, M1R, M1LP, M1RP, make one, tăng mũi, nhặt sợi ngang',
+    'Nhặt sợi ngang nằm giữa 2 mũi rồi đan xoắn để không bị lỗ.\nM1L (tăng nghiêng trái)\nTừ mặt phải: dùng que trái nhặt sợi ngang từ trước ra sau, đan mũi lên qua vòng sau.\nTừ mặt trái: dùng que trái nhặt sợi ngang từ sau ra trước, đan mũi xuống qua vòng trước.\nM1R (tăng nghiêng phải)\nTừ mặt phải: dùng que trái nhặt sợi ngang từ sau ra trước, đan mũi lên qua vòng trước.\nTừ mặt trái: dùng que trái nhặt sợi ngang từ trước ra sau, đan mũi xuống qua vòng sau.',
+    'Lift the strand between two stitches and work it twisted so no hole forms.\nM1L (make 1 left)\nFrom the RS: with the left needle, lift the strand from front to back and knit it through the back loop.\nFrom the WS: with the left needle, lift the strand from back to front and purl it through the front loop.\nM1R (make 1 right)\nFrom the RS: with the left needle, lift the strand from back to front and knit it through the front loop.\nFrom the WS: with the left needle, lift the strand from front to back and purl it through the back loop.'],
   ['tk-kfb', 'gen', 'Tăng mũi KFB', 'KFB increase', 'kfb, knit front and back',
     'Đan vào vòng trước rồi vòng sau của cùng 1 mũi = thêm 1 mũi. Để lại 1 gạch ngang nhỏ ở mặt phải.',
     'Knit into the front and then the back loop of the same stitch = one extra stitch. Leaves a small purl bump on the right side.'],
@@ -4082,8 +4082,20 @@ function normTech(x) {
   x.builtin = !!x.builtin;
   return x;
 }
+const TECH_OLD = { 'tk-m1': ['Nhặt sợi ngang giữa 2 mũi rồi đan xoắn: M1L nghiêng trái (nhặt từ trước ra sau, đan vòng sau), M1R nghiêng phải (nhặt từ sau ra trước, đan vòng trước). Gần như không lỗ.', 'Lift the bar between two stitches and knit it twisted: M1L leans left (lift front to back, knit through the back loop), M1R leans right (lift back to front, knit through the front loop). Almost invisible.'] };
+function upgradeTechs() {
+  Object.keys(TECH_OLD).forEach(id => {
+    const x = (db.techs || []).find(t => t.id === id), s = TECH_SEED.find(r => r[0] === id); if (!x || !s) return;
+    let ch = false;
+    if (x.note === TECH_OLD[id][0]) { x.note = s[5]; ch = true; }
+    if (x.noteEn === TECH_OLD[id][1]) { x.noteEn = s[6]; ch = true; }
+    if (ch) { x.aka = s[4]; x.updated = Date.now(); state.techUp = true; }
+  });
+}
 function seedTechs() {
-  if (!db || db.settings.techSeeded) return;
+  if (!db) return;
+  if (Array.isArray(db.techs)) upgradeTechs();
+  if (db.settings.techSeeded) return;
   if (!Array.isArray(db.techs)) db.techs = [];
   TECH_SEED.forEach(s => {
     if (db.techs.some(x => x.id === s[0]) || (db.deleted && db.deleted[s[0]])) return;
@@ -4702,7 +4714,9 @@ function aboutTechs(p) {
 function aboutHTML(p, lang) {
   const a = aboutTechs(p), tp = tpf(lang);
   const nm = x => (lang === 'en' ? x.en || x.name : x.name || x.en), nt = x => (lang === 'en' && x.noteEn ? x.noteEn : x.note);
-  const box = (h, xs) => xs.length ? `<div class="about"><h3>${h}</h3>${xs.map(x => `<p><b>${esc(nm(x))}:</b> ${esc(nt(x) || '')}</p>`).join('')}</div>` : '';
+  const one = x => { const ls = String(nt(x) || '').split('\n').map(l => l.trim()).filter(Boolean); if (ls.length < 2) return `<p><b>${esc(nm(x))}:</b> ${esc(ls[0] || '')}</p>`;
+    return ls.map(l => { const m = l.match(/^([^:]{1,30}):\s+(.+)$/); return m ? `<p class="ab2"><i>${esc(m[1])}:</i> ${esc(m[2])}</p>` : /[.!]$/.test(l) ? `<p>${esc(l)}</p>` : `<p><b>${esc(l)}</b></p>`; }).join(''); };
+  const box = (h, xs) => xs.length ? `<div class="about"><h3>${h}</h3>${xs.map(one).join('')}</div>` : '';
   return box(tp('Về cách tăng mũi', 'About increases'), a.inc) + box(tp('Về cách giảm mũi', 'About decreases'), a.dec);
 }
 /* Bảng thông tin trang bìa */
@@ -4811,6 +4825,7 @@ window.addEventListener('appinstalled', () => { state.deferredPrompt = null; upd
   await storeInit();
   db = normalize(await storeLoad());
   seedTechs(); resetTrack();
+  if (state.techUp) { state.techUp = false; save(); }
   if (db.settings.lang) L = db.settings.lang;
   state.g = { mode: 1, pS: '', pR: '', mS: '', mR: '', sizes: '', rows: '', mult: '', edge: '', widths: '', lengths: '' };
   state.route = parseHash();
