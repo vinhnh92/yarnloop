@@ -4,6 +4,15 @@ Nhật ký đan & móc len — web app chạy offline (PWA), dữ liệu chỉ l
 
 Mở app: xem mục GitHub Pages của repo này.
 
+## Có gì mới ở v1.4.0
+- **Xuất pattern bố cục kiểu PetiteKnit** từ "Các đoạn":
+  - Mỗi đoạn có thêm **Phần áo** (Thân sau, Vai phải, Thân trước, Vai trước trái…). Các đoạn liền nhau cùng phần áo được gom dưới một tiêu đề.
+  - Mẫu lặp ghi thành "Hàng 1 (mặt phải): … (đã tăng 2 mũi)" rồi "Lặp lại hàng 1 và 2 tổng cộng 10 lần. Lúc này trên que có tổng cộng 78 mũi." (bản tiếng Anh: "Row 1 (RS)…", "Work Rows 1 and 2 a total of 10 times…").
+  - Mỗi đoạn chọn được mặt phải/trái: tự động, hàng đầu RS, hàng đầu WS, hoặc đan vòng. Có thêm số mũi đầu đoạn (khi bắt hoặc nhặt mũi mới) và ghi chú cuối đoạn ("Cắt sợi, để mũi chờ…").
+  - PDF có trang bìa (ảnh, size, nguyên liệu, gauge), hộp "Về cách tăng/giảm mũi" lấy từ thư viện Kỹ thuật, và tên mẫu + số trang ở chân mỗi trang A4.
+  - Pattern Studio có nút **📄 Xem trang** để xem trước từng trang trước khi in hoặc lưu PDF.
+- Bộ đếm hiện hàng đang đan là mặt phải hay mặt trái.
+
 ## Có gì mới ở v1.3.0
 - **Bộ đếm theo đoạn** (🧩 Các đoạn trong trang dự án):
   - Chia dự án thành các đoạn theo thứ tự: đan thẳng N hàng, hoặc **lặp k hàng × n lần** (vd: Tăng cổ: lặp 4 hàng × 27 lần).
