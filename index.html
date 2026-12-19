@@ -273,6 +273,7 @@ details>summary{cursor:pointer;font-weight:600;color:var(--tx2)}
 .pvname{min-width:0;max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pvsel{width:auto;max-width:210px;min-height:32px;padding:4px 8px;font-size:13px}
 .pvtools .chip{padding:5px 10px}
+.partchips{margin:-2px 0 10px;gap:6px}.partchips .chip{padding:4px 10px;font-size:12.5px}.partchips .chip.cust{border-style:dashed}.partchips .pdel{margin-left:6px;color:var(--tx3,#999);font-weight:700;padding:0 2px}
 .pvcols{display:inline-flex;gap:4px;align-items:center}
 .pvcol{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--bd);cursor:pointer;padding:0}
 .pvcol.on{box-shadow:0 0 0 2px var(--p)}
@@ -361,7 +362,7 @@ const BRAND = {
   tagVi: 'Nhật ký đan & móc len',
   tagEn: 'Your knit & crochet journal',
   tiktok: 'https://www.tiktok.com/@lenmomam',
-  version: '1.4.1'
+  version: '1.4.2'
 };
 
 /* =====================================================================
@@ -629,7 +630,7 @@ const Y_DEF = () => ({
   id: uid(), brand: '', name: '', weight: '', fiber: '', color: '', hex: '#E8C5CB', skeins: '', gramsPerSkein: '',
   metersPerSkein: '', gramsLeft: '', gaugeSts: '', needle: '', shop: '', note: '', ideas: [], photos: [], domHex: ''
 });
-const emptyDB = () => ({ v: DB_VERSION, settings: { name: '', lang: null, onboarded: false, lastBackup: null, techSeeded: false, gClientId: '', sync: { on: false, last: 0, err: '', need: false, ever: false } }, log: [], customLib: [], yarns: [], projects: [], refs: [], techs: [], pfiles: [], deleted: {} });
+const emptyDB = () => ({ v: DB_VERSION, settings: { name: '', lang: null, onboarded: false, lastBackup: null, techSeeded: false, partsCustom: [], gClientId: '', sync: { on: false, last: 0, err: '', need: false, ever: false } }, log: [], customLib: [], yarns: [], projects: [], refs: [], techs: [], pfiles: [], deleted: {} });
 
 function normRow(r) {
   r = Object.assign({ from: '', to: '', sec: '', sts: '', rtype: '', f: '', t: '', done: false, ch: '', ms: '' }, r || {});
@@ -4514,8 +4515,9 @@ function secForm(p, sid) {
   const w = s0 ? clone(s0) : normSec({ name: '', k: 10, part: p.secs.length ? p.secs[p.secs.length - 1].part : '' });
   const ov = modal(`${mHead('🧩 ' + (s0 ? t('Sửa đoạn', 'Edit section') : t('Đoạn mới', 'New section')))}
     <form novalidate>
-      ${fld(t('Phần áo (gom các đoạn cùng phần dưới 1 tiêu đề khi xuất pattern)', 'Garment part (sections with the same part share one heading in the pattern)'), inp('part', w.part, `list="partNames" maxlength="80" placeholder="${esc(t('vd: Thân sau, Vai trước trái', 'e.g. Back yoke, Left front shoulder'))}"`))}
+      ${fld(t('Phần áo (gom các đoạn cùng phần dưới 1 tiêu đề khi xuất pattern)', 'Garment part (sections with the same part share one heading in the pattern)'), inp('part', w.part, `list="partNames" maxlength="80" placeholder="${esc(t('Chọn bên dưới hoặc tự gõ, vd: Nẹp áo (Button band)', 'Pick below or type your own'))}"`))}
       <datalist id="partNames">${PART_NAMES().map(n => `<option value="${esc(n)}">`).join('')}</datalist>
+      <div class="chips partchips" id="sParts">${partChips()}</div>
       ${fld(t('Tên đoạn', 'Section name'), inp('name', w.name, `list="secNames" maxlength="80" autofocus placeholder="${esc(t('vd: Tăng cổ', 'e.g. Raglan increases'))}"`))}
       <datalist id="secNames">${SEC_NAMES().map(n => `<option value="${esc(n)}">`).join('')}</datalist>
       <div class="chips" style="margin:4px 0 8px"><button type="button" class="chip ${w.rep ? '' : 'on'}" data-x="plain">${t('Đan thẳng N hàng', 'N straight rows')}</button><button type="button" class="chip ${w.rep ? 'on' : ''}" data-x="rep">🔁 ${t('Lặp k hàng × n lần', 'Repeat k rows × n times')}</button></div>
@@ -4552,6 +4554,13 @@ function secForm(p, sid) {
   };
   ov.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { keep(); w.rep = b.dataset.x === 'rep'; ov.querySelectorAll('[data-x]').forEach(x => x.classList.toggle('on', x === b)); if (w.rep && s0 == null && (+F.k.value || 0) > 12) F.k.value = 2; draw(); });
   F.k.oninput = F.n.oninput = () => { keep(); draw(); };
+  const pc = ov.querySelector('#sParts'), markPart = () => $$('[data-pp]', pc).forEach(b => b.classList.toggle('on', partKey(b.dataset.pp) === partKey(F.part.value)));
+  pc.onclick = e => {
+    const d = e.target.closest('[data-pdel]');
+    if (d) { e.stopPropagation(); db.settings.partsCustom = partCustom().filter(v => v !== d.dataset.pdel); save(); pc.innerHTML = partChips(); markPart(); toast(t('Đã bỏ khỏi danh sách', 'Removed from the list')); return; }
+    const b = e.target.closest('[data-pp]'); if (b) { F.part.value = b.dataset.pp; markPart(); }
+  };
+  F.part.addEventListener('input', markPart); markPart();
   ov.querySelector('#sLines').addEventListener('input', e => { if (e.target.name && e.target.name.startsWith('ld')) { keep(); const per = w.lines.slice(0, w.k).reduce((a, l) => a + (l ? l.d : 0), 0); const el = ov.querySelector('#sPer'); if (el) el.textContent = per ? `${t('Mỗi lần lặp', 'Per repeat')}: ${per > 0 ? '+' : ''}${per} ${t('mũi', 'sts')} → ${t('cả đoạn', 'whole section')}: ${per > 0 ? '+' : ''}${per * w.n}` : ''; } });
   draw();
   F.onsubmit = e => {
@@ -4563,10 +4572,15 @@ function secForm(p, sid) {
     const lines = w.rep && k <= 40 ? Array.from({ length: k }, (_, i) => w.lines[i] || { t: '', d: 0 }) : (w.rep ? (s0 ? s0.lines : []) : []);
     const ns = normSec({ id: s0 ? s0.id : uid(), name: f.name, rep: w.rep, k, n, note: f.note, lines, part: f.part, side: f.side, sts0: f.sts0, after: f.after });
     if (s0) Object.assign(s0, ns); else p.secs.push(ns);
+    partRemember(ns.part);
     touch(p); save(); ov._close(); render(); toast(t('Đã lưu đoạn ✓', 'Section saved ✓'));
   };
 }
 
+function partChips() {
+  return PART_BASE.map(b => `<button type="button" class="chip" data-pp="${esc(partFull(b))}">${esc(partFull(b))}</button>`).join('')
+    + partCustom().map(v => `<button type="button" class="chip cust" data-pp="${esc(v)}">${esc(v)}<span class="pdel" data-pdel="${esc(v)}" title="${esc(t('Bỏ khỏi danh sách', 'Remove from list'))}">×</span></button>`).join('');
+}
 /* Thông báo khi bộ đếm sang đoạn mới / gặp hàng tăng giảm mũi */
 function secNotice(p, before) {
   if (!p.secs || !p.secs.length) return;
@@ -4634,7 +4648,24 @@ function secHTML(p, tp) {
    "Work Rows 1 and 2 a total of N times", hộp About increases/decreases,
    trang bìa, chia trang A4 có số trang + tên mẫu
    ===================================================================== */
-const PART_NAMES = () => [t('Thân sau', 'Back'), t('Cầu vai sau', 'Back yoke'), t('Vai phải', 'Right shoulder'), t('Vai trái', 'Left shoulder'), t('Vai trước phải', 'Right front shoulder'), t('Vai trước trái', 'Left front shoulder'), t('Thân trước', 'Front'), t('Thân trước phải', 'Right front'), t('Thân trước trái', 'Left front'), t('Cầu vai', 'Yoke'), t('Thân', 'Body'), t('Tay', 'Sleeves'), t('Bo cổ', 'Neckband'), t('Nẹp áo', 'Button bands'), t('Hoàn thiện', 'Finishing')];
+const PART_BASE = [['Cầu vai sau', 'Back yoke'], ['Vai phải', 'Right shoulder'], ['Vai trái', 'Left shoulder'], ['Cầu vai', 'Yoke'], ['Thân', 'Body'], ['Tay áo', 'Sleeves'], ['Viền cổ', 'Neck edge'], ['Hoàn thiện', 'Finish']];
+const partFull = b => L === 'en' ? b[1] : `${b[0]} (${b[1]})`;
+const partCustom = () => (Array.isArray(db.settings.partsCustom) ? db.settings.partsCustom : []);
+const partKey = x => stripVN(String(x || '')).toLowerCase().replace(/\s+/g, ' ').trim();
+const PART_NAMES = () => PART_BASE.map(partFull).concat(partCustom());
+const isBasePart = x => PART_BASE.some(b => [b[1], `${b[0]} (${b[1]})`, b[0]].some(v => partKey(v) === partKey(x)));
+function partRemember(x) {
+  x = String(x || '').trim(); if (!x || isBasePart(x)) return;
+  const c = partCustom().filter(v => partKey(v) !== partKey(x)); c.unshift(x); db.settings.partsCustom = c.slice(0, 40);
+}
+/* Tên phần áo khi xuất pattern: tiếng Anh lấy tên trong ngoặc, tiếng Việt thêm tên Anh trong ngoặc cho phần có sẵn */
+function partLabel(x, lang) {
+  x = String(x || '').trim(); if (!x) return '';
+  const m = x.match(/^(.*\S)\s*\(([^()]+)\)$/);
+  const b = PART_BASE.find(b => [b[1], `${b[0]} (${b[1]})`, b[0]].some(v => partKey(v) === partKey(x)));
+  if (lang === 'en') return b ? b[1] : m ? m[2].trim() : x;
+  return b ? `${b[0]} (${b[1]})` : x;
+}
 const SIDES = [{ k: 'auto', vi: 'Tự động (hàng lẻ = RS)', en: 'Auto (odd rows = RS)' }, { k: 'rs', vi: 'Hàng đầu là mặt phải (RS)', en: 'First row is RS' }, { k: 'ws', vi: 'Hàng đầu là mặt trái (WS)', en: 'First row is WS' }, { k: 'rnd', vi: 'Đan vòng (Rnd)', en: 'In the round (Rnd)' }];
 /* Mặt của hàng r (tính trong đoạn o): 'rs' | 'ws' | 'rnd' */
 function rowSide(o, r) {
@@ -4660,7 +4691,7 @@ function secInstr(p, lang) {
   const tp = tpf(lang), out = [];
   const RW = (rnd, many) => rnd ? tp('Vòng', many ? 'Rnds' : 'Rnd') : tp('Hàng', many ? 'Rows' : 'Row');
   secGroups(p).forEach((g, gi) => {
-    const G = { title: g.part || g.items[0].s.name || tp('Phần', 'Part') + ' ' + (gi + 1), blocks: [] };
+    const G = { title: partLabel(g.part, lang) || g.items[0].s.name || tp('Phần', 'Part') + ' ' + (gi + 1), blocks: [] };
     g.items.forEach(o => {
       const s = o.s, rnd = s.side === 'rnd', B = [];
       if (g.items.length > 1 && s.name && s.name !== G.title) B.push({ h: s.name });

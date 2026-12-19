@@ -1,6 +1,6 @@
 /* YarnLoop service worker — network-first, fallback to cache when offline.
    Tăng số version của CACHE mỗi lần cập nhật app để người dùng nhận bản mới. */
-const CACHE = 'yarnloop-v1.4.1';
+const CACHE = 'yarnloop-v1.4.2';
 const FILES = [
   './',
   './index.html',

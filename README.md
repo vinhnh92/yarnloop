@@ -4,6 +4,11 @@ Nhật ký đan & móc len — web app chạy offline (PWA), dữ liệu chỉ l
 
 Mở app: xem mục GitHub Pages của repo này.
 
+## Có gì mới ở v1.4.2
+- **Phần áo** có sẵn danh sách để chọn nhanh: Cầu vai sau (Back yoke), Vai phải (Right shoulder), Vai trái (Left shoulder), Cầu vai (Yoke), Thân (Body), Tay áo (Sleeves), Viền cổ (Neck edge), Hoàn thiện (Finish).
+- Tên tự gõ được lưu vào danh sách để lần sau chọn lại. Bấm × để bỏ tên khỏi danh sách.
+- Khi xuất pattern tiếng Anh, tiêu đề phần chỉ lấy tên tiếng Anh. Tên tự gõ dạng "Nẹp áo (Button band)" sẽ thành "Button band".
+
 ## Có gì mới ở v1.4.1
 - Ghi chú kỹ thuật **M1L / M1R** viết lại theo kiểu "Từ mặt phải / Từ mặt trái" (tiếng Anh: "From the RS / From the WS"). Hộp "Về cách tăng mũi" trong pattern hiện từng dòng rõ ràng.
 - Máy đã cài bản cũ sẽ tự đổi sang ghi chú mới, trừ khi bạn đã tự sửa ghi chú này.
