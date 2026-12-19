@@ -354,7 +354,7 @@ const BRAND = {
   tagVi: 'Nhật ký đan & móc len',
   tagEn: 'Your knit & crochet journal',
   tiktok: 'https://www.tiktok.com/@lenmomam',
-  version: '1.3.0'
+  version: '1.3.1'
 };
 
 /* =====================================================================
@@ -4456,9 +4456,9 @@ function secCard(p) {
       <div class="row" style="gap:4px;margin-top:4px">
         ${cur ? '' : `<button class="btn sm" type="button" data-a="secGo" data-id="${p.id}" data-k="${s.id}">▶ ${t('Đến đoạn này', 'Go here')}</button>`}
         <button class="ib" type="button" data-a="secEdit" data-id="${p.id}" data-k="${s.id}" aria-label="edit">✏️</button>
-        <button class="ib" type="button" data-a="secMove" data-id="${p.id}" data-k="${s.id}" data-d="-1" aria-label="up" ${o.i ? '' : 'disabled'}>▲</button>
-        <button class="ib" type="button" data-a="secMove" data-id="${p.id}" data-k="${s.id}" data-d="1" aria-label="down" ${o.i < m.length - 1 ? '' : 'disabled'}>▼</button>
-        <button class="ib" type="button" data-a="secDel" data-id="${p.id}" data-k="${s.id}" aria-label="delete">🗑</button>
+        <button class="ib" type="button" data-a="segMove" data-id="${p.id}" data-k="${s.id}" data-d="-1" aria-label="up" ${o.i ? '' : 'disabled'}>▲</button>
+        <button class="ib" type="button" data-a="segMove" data-id="${p.id}" data-k="${s.id}" data-d="1" aria-label="down" ${o.i < m.length - 1 ? '' : 'disabled'}>▼</button>
+        <button class="ib" type="button" data-a="segDel" data-id="${p.id}" data-k="${s.id}" aria-label="delete">🗑</button>
       </div></div>`;
   }).join('');
   return `<div class="card" id="secCard"><div class="sec-h"><h3>🧩 ${t('Các đoạn', 'Sections')}</h3><button class="btn sm p" type="button" data-a="secNew" data-id="${p.id}">+ ${t('Đoạn', 'Section')}</button></div>
@@ -4543,12 +4543,12 @@ function secNotice(p, before) {
 Object.assign(A, {
   secNew: el => secForm(curP(el)),
   secEdit: el => secForm(curP(el), el.dataset.k),
-  secMove: el => {
+  segMove: el => {
     const p = curP(el), i = p.secs.findIndex(s => s.id === el.dataset.k), j = i + (+el.dataset.d);
     if (i < 0 || j < 0 || j >= p.secs.length) return;
     const [s] = p.secs.splice(i, 1); p.secs.splice(j, 0, s); touch(p); save(); render();
   },
-  secDel: async el => {
+  segDel: async el => {
     const p = curP(el), s = p.secs.find(x => x.id === el.dataset.k); if (!s) return;
     const ok = await ask({ title: t(`Xoá đoạn “${s.name || '?'}”?`, `Delete section “${s.name || '?'}”?`), desc: t('Các đoạn sau sẽ dồn lên. Bộ đếm tổng không đổi.', 'Later sections move up. The total counter is unchanged.') });
     if (!ok) return;
